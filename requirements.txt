@@ -1,0 +1,15 @@
+# Stage 1 stack. Versions are resolved at install time and logged to
+# reports/versions.txt (see README -> Reproducibility).
+ucimlrepo
+pandas
+numpy
+scikit-learn
+imbalanced-learn
+xgboost
+shap
+matplotlib
+pyyaml
+requests
+# Not in the original list but required: the UCI 411 data ships as .xlsx and
+# pandas needs openpyxl to read it.
+openpyxl

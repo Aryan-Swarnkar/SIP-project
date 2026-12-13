@@ -1,0 +1,24 @@
+Stage 1 environment
+captured_at: 2026-12-12T23:00:10+05:30
+random_seed: 42
+python: 3.11.15 (C:\Users\swarn\Desktop\CARP\.venv\Scripts\python.exe)
+platform: Windows-10-10.0.26200-SP0
+
+packages:
+  ucimlrepo: 0.0.7
+  pandas: 3.1.2
+  numpy: 2.4.6
+  scikit-learn: 1.9.1
+  imbalanced-learn: 0.14.2
+  xgboost: 3.2.0
+  shap: 0.51.0
+  matplotlib: 3.11.2
+  PyYAML: 6.0.4
+  requests: 2.34.2
+  openpyxl: 3.1.5
+
+data files (sha256 is over the bytes on disk):
+  data\raw\zas_raw.csv: sha256=c396758f9c8aa821347f43b24713535902c4ba5330d485ec0bfbaf9c2e93362b bytes=59678 shape=303x59
+  data\raw\hd_raw.csv: sha256=f11a7dcaa16f00c375302096c81222e64f9cf460bc46a991653cc10193096cfe bytes=59186 shape=920x15
+  data\processed\zas_clean.csv: sha256=e422bd1d7f6f1b805424e95ff2e907f5e4ef0abbc5d39e10f4ee6e2a068ac414 bytes=51618 shape=303x56
+  data\processed\hd_clean.csv: sha256=3a07351e4441ec2dd525e0d0d4e5aee9d402b71148a37779e0fadfc8905459ed bytes=59189 shape=920x15
