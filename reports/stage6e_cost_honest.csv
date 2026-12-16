@@ -1,0 +1,2 @@
+evaluation,expected_cost_per_patient,ci_low,ci_high,thresholds
+rotating_honest,0.287128713,0.204620462,0.382838284,"0.066, 0.066, 0.270, 0.303, 0.270"

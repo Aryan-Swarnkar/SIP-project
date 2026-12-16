@@ -1,0 +1,3 @@
+model,mean_shuffled_auc,auc_low,auc_high,mean_spearman,mean_top10_overlap,n_shuffles
+logreg,0.498227667,0.302842377,0.792894057,0.547758338,3.264000000,125
+random_forest,0.486417402,0.279343365,0.736606143,0.566979652,2.552000000,125

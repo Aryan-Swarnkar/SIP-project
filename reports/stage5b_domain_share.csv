@@ -1,0 +1,9 @@
+model,model_label,domain,domain_label,n_features,mean_share,ci_low,ci_high,fold_min,fold_max,n_folds
+logreg,LogReg,demographics,Demographics,17,0.299517,0.261667,0.353825,0.259308,0.354180,25
+logreg,LogReg,symptoms_exam,Symptoms/exam,13,0.283985,0.245374,0.315076,0.233076,0.317881,25
+logreg,LogReg,ecg,ECG,7,0.111751,0.098263,0.125485,0.095701,0.126181,25
+logreg,LogReg,lab_echo,Lab/echo,17,0.304748,0.274369,0.360738,0.270142,0.362377,25
+random_forest,RandomForest,demographics,Demographics,17,0.201190,0.170384,0.230347,0.167618,0.230718,25
+random_forest,RandomForest,symptoms_exam,Symptoms/exam,13,0.411505,0.381644,0.459135,0.380817,0.464772,25
+random_forest,RandomForest,ecg,ECG,7,0.043775,0.029942,0.056839,0.027620,0.058056,25
+random_forest,RandomForest,lab_echo,Lab/echo,17,0.343529,0.300573,0.381081,0.300121,0.389246,25

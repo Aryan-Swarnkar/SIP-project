@@ -1,0 +1,970 @@
+row_id,tier,top_domain,uncertain,category,domain,text
+0,High,ecg,False,tier,,Prioritise clinical review of this patient.
+0,High,ecg,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+0,High,ecg,False,domain,ecg,Review the ECG findings that the model weighted most strongly.
+1,High,lab_echo,False,tier,,Prioritise clinical review of this patient.
+1,High,lab_echo,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+1,High,lab_echo,False,domain,lab_echo,Review the laboratory and echocardiographic values that the model weighted most strongly.
+2,High,symptoms_exam,False,tier,,Prioritise clinical review of this patient.
+2,High,symptoms_exam,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+2,High,symptoms_exam,False,domain,symptoms_exam,Review the symptom and examination findings that the model weighted most strongly.
+3,High,symptoms_exam,False,tier,,Prioritise clinical review of this patient.
+3,High,symptoms_exam,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+3,High,symptoms_exam,False,domain,symptoms_exam,Review the symptom and examination findings that the model weighted most strongly.
+4,Low,demographics,False,tier,,Low model risk does not exclude disease; continue routine clinical assessment.
+4,Low,demographics,False,tier,,Record that the model placed this patient in the Low tier.
+4,Low,demographics,False,domain,demographics,Review the demographic and risk-factor inputs that the model weighted most strongly.
+5,High,symptoms_exam,False,tier,,Prioritise clinical review of this patient.
+5,High,symptoms_exam,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+5,High,symptoms_exam,False,domain,symptoms_exam,Review the symptom and examination findings that the model weighted most strongly.
+6,High,ecg,False,tier,,Prioritise clinical review of this patient.
+6,High,ecg,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+6,High,ecg,False,domain,ecg,Review the ECG findings that the model weighted most strongly.
+7,High,demographics,False,tier,,Prioritise clinical review of this patient.
+7,High,demographics,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+7,High,demographics,False,domain,demographics,Review the demographic and risk-factor inputs that the model weighted most strongly.
+8,Low,symptoms_exam,False,tier,,Low model risk does not exclude disease; continue routine clinical assessment.
+8,Low,symptoms_exam,False,tier,,Record that the model placed this patient in the Low tier.
+8,Low,symptoms_exam,False,domain,symptoms_exam,Review the symptom and examination findings that the model weighted most strongly.
+9,High,symptoms_exam,False,tier,,Prioritise clinical review of this patient.
+9,High,symptoms_exam,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+9,High,symptoms_exam,False,domain,symptoms_exam,Review the symptom and examination findings that the model weighted most strongly.
+10,High,symptoms_exam,False,tier,,Prioritise clinical review of this patient.
+10,High,symptoms_exam,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+10,High,symptoms_exam,False,domain,symptoms_exam,Review the symptom and examination findings that the model weighted most strongly.
+11,High,symptoms_exam,False,tier,,Prioritise clinical review of this patient.
+11,High,symptoms_exam,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+11,High,symptoms_exam,False,domain,symptoms_exam,Review the symptom and examination findings that the model weighted most strongly.
+12,High,lab_echo,False,tier,,Prioritise clinical review of this patient.
+12,High,lab_echo,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+12,High,lab_echo,False,domain,lab_echo,Review the laboratory and echocardiographic values that the model weighted most strongly.
+13,High,demographics,False,tier,,Prioritise clinical review of this patient.
+13,High,demographics,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+13,High,demographics,False,domain,demographics,Review the demographic and risk-factor inputs that the model weighted most strongly.
+14,High,demographics,False,tier,,Prioritise clinical review of this patient.
+14,High,demographics,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+14,High,demographics,False,domain,demographics,Review the demographic and risk-factor inputs that the model weighted most strongly.
+15,High,lab_echo,False,tier,,Prioritise clinical review of this patient.
+15,High,lab_echo,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+15,High,lab_echo,False,domain,lab_echo,Review the laboratory and echocardiographic values that the model weighted most strongly.
+16,Low,demographics,False,tier,,Low model risk does not exclude disease; continue routine clinical assessment.
+16,Low,demographics,False,tier,,Record that the model placed this patient in the Low tier.
+16,Low,demographics,False,domain,demographics,Review the demographic and risk-factor inputs that the model weighted most strongly.
+17,Moderate,symptoms_exam,True,tier,,Review the clinical picture and consider whether additional information would change the assessment.
+17,Moderate,symptoms_exam,True,tier,,Record that the model placed this patient in the Moderate tier.
+17,Moderate,symptoms_exam,True,domain,symptoms_exam,Review the symptom and examination findings that the model weighted most strongly.
+17,Moderate,symptoms_exam,True,uncertain,,The conformal prediction set is uncertain; consider whether more information is needed before relying on the model output.
+18,High,demographics,False,tier,,Prioritise clinical review of this patient.
+18,High,demographics,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+18,High,demographics,False,domain,demographics,Review the demographic and risk-factor inputs that the model weighted most strongly.
+19,High,symptoms_exam,False,tier,,Prioritise clinical review of this patient.
+19,High,symptoms_exam,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+19,High,symptoms_exam,False,domain,symptoms_exam,Review the symptom and examination findings that the model weighted most strongly.
+20,Low,demographics,False,tier,,Low model risk does not exclude disease; continue routine clinical assessment.
+20,Low,demographics,False,tier,,Record that the model placed this patient in the Low tier.
+20,Low,demographics,False,domain,demographics,Review the demographic and risk-factor inputs that the model weighted most strongly.
+21,High,symptoms_exam,False,tier,,Prioritise clinical review of this patient.
+21,High,symptoms_exam,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+21,High,symptoms_exam,False,domain,symptoms_exam,Review the symptom and examination findings that the model weighted most strongly.
+22,High,demographics,False,tier,,Prioritise clinical review of this patient.
+22,High,demographics,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+22,High,demographics,False,domain,demographics,Review the demographic and risk-factor inputs that the model weighted most strongly.
+23,High,demographics,False,tier,,Prioritise clinical review of this patient.
+23,High,demographics,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+23,High,demographics,False,domain,demographics,Review the demographic and risk-factor inputs that the model weighted most strongly.
+24,High,symptoms_exam,False,tier,,Prioritise clinical review of this patient.
+24,High,symptoms_exam,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+24,High,symptoms_exam,False,domain,symptoms_exam,Review the symptom and examination findings that the model weighted most strongly.
+25,High,lab_echo,False,tier,,Prioritise clinical review of this patient.
+25,High,lab_echo,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+25,High,lab_echo,False,domain,lab_echo,Review the laboratory and echocardiographic values that the model weighted most strongly.
+26,Moderate,lab_echo,False,tier,,Review the clinical picture and consider whether additional information would change the assessment.
+26,Moderate,lab_echo,False,tier,,Record that the model placed this patient in the Moderate tier.
+26,Moderate,lab_echo,False,domain,lab_echo,Review the laboratory and echocardiographic values that the model weighted most strongly.
+27,Moderate,symptoms_exam,True,tier,,Review the clinical picture and consider whether additional information would change the assessment.
+27,Moderate,symptoms_exam,True,tier,,Record that the model placed this patient in the Moderate tier.
+27,Moderate,symptoms_exam,True,domain,symptoms_exam,Review the symptom and examination findings that the model weighted most strongly.
+27,Moderate,symptoms_exam,True,uncertain,,The conformal prediction set is uncertain; consider whether more information is needed before relying on the model output.
+28,High,lab_echo,False,tier,,Prioritise clinical review of this patient.
+28,High,lab_echo,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+28,High,lab_echo,False,domain,lab_echo,Review the laboratory and echocardiographic values that the model weighted most strongly.
+29,High,symptoms_exam,False,tier,,Prioritise clinical review of this patient.
+29,High,symptoms_exam,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+29,High,symptoms_exam,False,domain,symptoms_exam,Review the symptom and examination findings that the model weighted most strongly.
+30,High,symptoms_exam,False,tier,,Prioritise clinical review of this patient.
+30,High,symptoms_exam,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+30,High,symptoms_exam,False,domain,symptoms_exam,Review the symptom and examination findings that the model weighted most strongly.
+31,High,symptoms_exam,False,tier,,Prioritise clinical review of this patient.
+31,High,symptoms_exam,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+31,High,symptoms_exam,False,domain,symptoms_exam,Review the symptom and examination findings that the model weighted most strongly.
+32,High,symptoms_exam,False,tier,,Prioritise clinical review of this patient.
+32,High,symptoms_exam,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+32,High,symptoms_exam,False,domain,symptoms_exam,Review the symptom and examination findings that the model weighted most strongly.
+33,High,demographics,False,tier,,Prioritise clinical review of this patient.
+33,High,demographics,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+33,High,demographics,False,domain,demographics,Review the demographic and risk-factor inputs that the model weighted most strongly.
+34,High,lab_echo,False,tier,,Prioritise clinical review of this patient.
+34,High,lab_echo,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+34,High,lab_echo,False,domain,lab_echo,Review the laboratory and echocardiographic values that the model weighted most strongly.
+35,Low,symptoms_exam,True,tier,,Low model risk does not exclude disease; continue routine clinical assessment.
+35,Low,symptoms_exam,True,tier,,Record that the model placed this patient in the Low tier.
+35,Low,symptoms_exam,True,domain,symptoms_exam,Review the symptom and examination findings that the model weighted most strongly.
+35,Low,symptoms_exam,True,uncertain,,The conformal prediction set is uncertain; consider whether more information is needed before relying on the model output.
+36,High,lab_echo,False,tier,,Prioritise clinical review of this patient.
+36,High,lab_echo,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+36,High,lab_echo,False,domain,lab_echo,Review the laboratory and echocardiographic values that the model weighted most strongly.
+37,High,lab_echo,False,tier,,Prioritise clinical review of this patient.
+37,High,lab_echo,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+37,High,lab_echo,False,domain,lab_echo,Review the laboratory and echocardiographic values that the model weighted most strongly.
+38,High,lab_echo,False,tier,,Prioritise clinical review of this patient.
+38,High,lab_echo,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+38,High,lab_echo,False,domain,lab_echo,Review the laboratory and echocardiographic values that the model weighted most strongly.
+39,High,ecg,False,tier,,Prioritise clinical review of this patient.
+39,High,ecg,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+39,High,ecg,False,domain,ecg,Review the ECG findings that the model weighted most strongly.
+40,High,lab_echo,False,tier,,Prioritise clinical review of this patient.
+40,High,lab_echo,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+40,High,lab_echo,False,domain,lab_echo,Review the laboratory and echocardiographic values that the model weighted most strongly.
+41,Low,demographics,False,tier,,Low model risk does not exclude disease; continue routine clinical assessment.
+41,Low,demographics,False,tier,,Record that the model placed this patient in the Low tier.
+41,Low,demographics,False,domain,demographics,Review the demographic and risk-factor inputs that the model weighted most strongly.
+42,Moderate,lab_echo,False,tier,,Review the clinical picture and consider whether additional information would change the assessment.
+42,Moderate,lab_echo,False,tier,,Record that the model placed this patient in the Moderate tier.
+42,Moderate,lab_echo,False,domain,lab_echo,Review the laboratory and echocardiographic values that the model weighted most strongly.
+43,High,symptoms_exam,True,tier,,Prioritise clinical review of this patient.
+43,High,symptoms_exam,True,tier,,Review the factors that raised the model output and check them against the clinical record.
+43,High,symptoms_exam,True,domain,symptoms_exam,Review the symptom and examination findings that the model weighted most strongly.
+43,High,symptoms_exam,True,uncertain,,The conformal prediction set is uncertain; consider whether more information is needed before relying on the model output.
+44,High,demographics,False,tier,,Prioritise clinical review of this patient.
+44,High,demographics,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+44,High,demographics,False,domain,demographics,Review the demographic and risk-factor inputs that the model weighted most strongly.
+45,High,lab_echo,False,tier,,Prioritise clinical review of this patient.
+45,High,lab_echo,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+45,High,lab_echo,False,domain,lab_echo,Review the laboratory and echocardiographic values that the model weighted most strongly.
+46,High,symptoms_exam,False,tier,,Prioritise clinical review of this patient.
+46,High,symptoms_exam,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+46,High,symptoms_exam,False,domain,symptoms_exam,Review the symptom and examination findings that the model weighted most strongly.
+47,High,symptoms_exam,False,tier,,Prioritise clinical review of this patient.
+47,High,symptoms_exam,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+47,High,symptoms_exam,False,domain,symptoms_exam,Review the symptom and examination findings that the model weighted most strongly.
+48,Moderate,demographics,False,tier,,Review the clinical picture and consider whether additional information would change the assessment.
+48,Moderate,demographics,False,tier,,Record that the model placed this patient in the Moderate tier.
+48,Moderate,demographics,False,domain,demographics,Review the demographic and risk-factor inputs that the model weighted most strongly.
+49,High,symptoms_exam,False,tier,,Prioritise clinical review of this patient.
+49,High,symptoms_exam,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+49,High,symptoms_exam,False,domain,symptoms_exam,Review the symptom and examination findings that the model weighted most strongly.
+50,High,symptoms_exam,False,tier,,Prioritise clinical review of this patient.
+50,High,symptoms_exam,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+50,High,symptoms_exam,False,domain,symptoms_exam,Review the symptom and examination findings that the model weighted most strongly.
+51,High,symptoms_exam,False,tier,,Prioritise clinical review of this patient.
+51,High,symptoms_exam,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+51,High,symptoms_exam,False,domain,symptoms_exam,Review the symptom and examination findings that the model weighted most strongly.
+52,High,lab_echo,False,tier,,Prioritise clinical review of this patient.
+52,High,lab_echo,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+52,High,lab_echo,False,domain,lab_echo,Review the laboratory and echocardiographic values that the model weighted most strongly.
+53,High,symptoms_exam,False,tier,,Prioritise clinical review of this patient.
+53,High,symptoms_exam,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+53,High,symptoms_exam,False,domain,symptoms_exam,Review the symptom and examination findings that the model weighted most strongly.
+54,Moderate,symptoms_exam,True,tier,,Review the clinical picture and consider whether additional information would change the assessment.
+54,Moderate,symptoms_exam,True,tier,,Record that the model placed this patient in the Moderate tier.
+54,Moderate,symptoms_exam,True,domain,symptoms_exam,Review the symptom and examination findings that the model weighted most strongly.
+54,Moderate,symptoms_exam,True,uncertain,,The conformal prediction set is uncertain; consider whether more information is needed before relying on the model output.
+55,High,symptoms_exam,False,tier,,Prioritise clinical review of this patient.
+55,High,symptoms_exam,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+55,High,symptoms_exam,False,domain,symptoms_exam,Review the symptom and examination findings that the model weighted most strongly.
+56,High,symptoms_exam,False,tier,,Prioritise clinical review of this patient.
+56,High,symptoms_exam,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+56,High,symptoms_exam,False,domain,symptoms_exam,Review the symptom and examination findings that the model weighted most strongly.
+57,High,symptoms_exam,False,tier,,Prioritise clinical review of this patient.
+57,High,symptoms_exam,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+57,High,symptoms_exam,False,domain,symptoms_exam,Review the symptom and examination findings that the model weighted most strongly.
+58,High,demographics,False,tier,,Prioritise clinical review of this patient.
+58,High,demographics,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+58,High,demographics,False,domain,demographics,Review the demographic and risk-factor inputs that the model weighted most strongly.
+59,High,symptoms_exam,False,tier,,Prioritise clinical review of this patient.
+59,High,symptoms_exam,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+59,High,symptoms_exam,False,domain,symptoms_exam,Review the symptom and examination findings that the model weighted most strongly.
+60,Moderate,demographics,True,tier,,Review the clinical picture and consider whether additional information would change the assessment.
+60,Moderate,demographics,True,tier,,Record that the model placed this patient in the Moderate tier.
+60,Moderate,demographics,True,domain,demographics,Review the demographic and risk-factor inputs that the model weighted most strongly.
+60,Moderate,demographics,True,uncertain,,The conformal prediction set is uncertain; consider whether more information is needed before relying on the model output.
+61,High,lab_echo,False,tier,,Prioritise clinical review of this patient.
+61,High,lab_echo,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+61,High,lab_echo,False,domain,lab_echo,Review the laboratory and echocardiographic values that the model weighted most strongly.
+62,Moderate,symptoms_exam,True,tier,,Review the clinical picture and consider whether additional information would change the assessment.
+62,Moderate,symptoms_exam,True,tier,,Record that the model placed this patient in the Moderate tier.
+62,Moderate,symptoms_exam,True,domain,symptoms_exam,Review the symptom and examination findings that the model weighted most strongly.
+62,Moderate,symptoms_exam,True,uncertain,,The conformal prediction set is uncertain; consider whether more information is needed before relying on the model output.
+63,High,demographics,False,tier,,Prioritise clinical review of this patient.
+63,High,demographics,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+63,High,demographics,False,domain,demographics,Review the demographic and risk-factor inputs that the model weighted most strongly.
+64,Low,symptoms_exam,True,tier,,Low model risk does not exclude disease; continue routine clinical assessment.
+64,Low,symptoms_exam,True,tier,,Record that the model placed this patient in the Low tier.
+64,Low,symptoms_exam,True,domain,symptoms_exam,Review the symptom and examination findings that the model weighted most strongly.
+64,Low,symptoms_exam,True,uncertain,,The conformal prediction set is uncertain; consider whether more information is needed before relying on the model output.
+65,High,symptoms_exam,False,tier,,Prioritise clinical review of this patient.
+65,High,symptoms_exam,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+65,High,symptoms_exam,False,domain,symptoms_exam,Review the symptom and examination findings that the model weighted most strongly.
+66,High,ecg,False,tier,,Prioritise clinical review of this patient.
+66,High,ecg,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+66,High,ecg,False,domain,ecg,Review the ECG findings that the model weighted most strongly.
+67,High,demographics,True,tier,,Prioritise clinical review of this patient.
+67,High,demographics,True,tier,,Review the factors that raised the model output and check them against the clinical record.
+67,High,demographics,True,domain,demographics,Review the demographic and risk-factor inputs that the model weighted most strongly.
+67,High,demographics,True,uncertain,,The conformal prediction set is uncertain; consider whether more information is needed before relying on the model output.
+68,Moderate,symptoms_exam,True,tier,,Review the clinical picture and consider whether additional information would change the assessment.
+68,Moderate,symptoms_exam,True,tier,,Record that the model placed this patient in the Moderate tier.
+68,Moderate,symptoms_exam,True,domain,symptoms_exam,Review the symptom and examination findings that the model weighted most strongly.
+68,Moderate,symptoms_exam,True,uncertain,,The conformal prediction set is uncertain; consider whether more information is needed before relying on the model output.
+69,High,ecg,False,tier,,Prioritise clinical review of this patient.
+69,High,ecg,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+69,High,ecg,False,domain,ecg,Review the ECG findings that the model weighted most strongly.
+70,Moderate,lab_echo,True,tier,,Review the clinical picture and consider whether additional information would change the assessment.
+70,Moderate,lab_echo,True,tier,,Record that the model placed this patient in the Moderate tier.
+70,Moderate,lab_echo,True,domain,lab_echo,Review the laboratory and echocardiographic values that the model weighted most strongly.
+70,Moderate,lab_echo,True,uncertain,,The conformal prediction set is uncertain; consider whether more information is needed before relying on the model output.
+71,High,symptoms_exam,False,tier,,Prioritise clinical review of this patient.
+71,High,symptoms_exam,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+71,High,symptoms_exam,False,domain,symptoms_exam,Review the symptom and examination findings that the model weighted most strongly.
+72,High,symptoms_exam,False,tier,,Prioritise clinical review of this patient.
+72,High,symptoms_exam,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+72,High,symptoms_exam,False,domain,symptoms_exam,Review the symptom and examination findings that the model weighted most strongly.
+73,High,symptoms_exam,False,tier,,Prioritise clinical review of this patient.
+73,High,symptoms_exam,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+73,High,symptoms_exam,False,domain,symptoms_exam,Review the symptom and examination findings that the model weighted most strongly.
+74,High,lab_echo,False,tier,,Prioritise clinical review of this patient.
+74,High,lab_echo,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+74,High,lab_echo,False,domain,lab_echo,Review the laboratory and echocardiographic values that the model weighted most strongly.
+75,Moderate,demographics,False,tier,,Review the clinical picture and consider whether additional information would change the assessment.
+75,Moderate,demographics,False,tier,,Record that the model placed this patient in the Moderate tier.
+75,Moderate,demographics,False,domain,demographics,Review the demographic and risk-factor inputs that the model weighted most strongly.
+76,High,symptoms_exam,False,tier,,Prioritise clinical review of this patient.
+76,High,symptoms_exam,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+76,High,symptoms_exam,False,domain,symptoms_exam,Review the symptom and examination findings that the model weighted most strongly.
+77,High,demographics,False,tier,,Prioritise clinical review of this patient.
+77,High,demographics,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+77,High,demographics,False,domain,demographics,Review the demographic and risk-factor inputs that the model weighted most strongly.
+78,High,symptoms_exam,False,tier,,Prioritise clinical review of this patient.
+78,High,symptoms_exam,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+78,High,symptoms_exam,False,domain,symptoms_exam,Review the symptom and examination findings that the model weighted most strongly.
+79,Low,symptoms_exam,True,tier,,Low model risk does not exclude disease; continue routine clinical assessment.
+79,Low,symptoms_exam,True,tier,,Record that the model placed this patient in the Low tier.
+79,Low,symptoms_exam,True,domain,symptoms_exam,Review the symptom and examination findings that the model weighted most strongly.
+79,Low,symptoms_exam,True,uncertain,,The conformal prediction set is uncertain; consider whether more information is needed before relying on the model output.
+80,High,lab_echo,False,tier,,Prioritise clinical review of this patient.
+80,High,lab_echo,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+80,High,lab_echo,False,domain,lab_echo,Review the laboratory and echocardiographic values that the model weighted most strongly.
+81,High,lab_echo,False,tier,,Prioritise clinical review of this patient.
+81,High,lab_echo,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+81,High,lab_echo,False,domain,lab_echo,Review the laboratory and echocardiographic values that the model weighted most strongly.
+82,High,demographics,False,tier,,Prioritise clinical review of this patient.
+82,High,demographics,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+82,High,demographics,False,domain,demographics,Review the demographic and risk-factor inputs that the model weighted most strongly.
+83,High,lab_echo,False,tier,,Prioritise clinical review of this patient.
+83,High,lab_echo,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+83,High,lab_echo,False,domain,lab_echo,Review the laboratory and echocardiographic values that the model weighted most strongly.
+84,High,ecg,False,tier,,Prioritise clinical review of this patient.
+84,High,ecg,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+84,High,ecg,False,domain,ecg,Review the ECG findings that the model weighted most strongly.
+85,High,lab_echo,False,tier,,Prioritise clinical review of this patient.
+85,High,lab_echo,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+85,High,lab_echo,False,domain,lab_echo,Review the laboratory and echocardiographic values that the model weighted most strongly.
+86,High,demographics,False,tier,,Prioritise clinical review of this patient.
+86,High,demographics,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+86,High,demographics,False,domain,demographics,Review the demographic and risk-factor inputs that the model weighted most strongly.
+87,High,symptoms_exam,False,tier,,Prioritise clinical review of this patient.
+87,High,symptoms_exam,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+87,High,symptoms_exam,False,domain,symptoms_exam,Review the symptom and examination findings that the model weighted most strongly.
+88,High,demographics,False,tier,,Prioritise clinical review of this patient.
+88,High,demographics,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+88,High,demographics,False,domain,demographics,Review the demographic and risk-factor inputs that the model weighted most strongly.
+89,High,ecg,False,tier,,Prioritise clinical review of this patient.
+89,High,ecg,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+89,High,ecg,False,domain,ecg,Review the ECG findings that the model weighted most strongly.
+90,High,demographics,False,tier,,Prioritise clinical review of this patient.
+90,High,demographics,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+90,High,demographics,False,domain,demographics,Review the demographic and risk-factor inputs that the model weighted most strongly.
+91,High,lab_echo,True,tier,,Prioritise clinical review of this patient.
+91,High,lab_echo,True,tier,,Review the factors that raised the model output and check them against the clinical record.
+91,High,lab_echo,True,domain,lab_echo,Review the laboratory and echocardiographic values that the model weighted most strongly.
+91,High,lab_echo,True,uncertain,,The conformal prediction set is uncertain; consider whether more information is needed before relying on the model output.
+92,High,demographics,False,tier,,Prioritise clinical review of this patient.
+92,High,demographics,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+92,High,demographics,False,domain,demographics,Review the demographic and risk-factor inputs that the model weighted most strongly.
+93,High,demographics,False,tier,,Prioritise clinical review of this patient.
+93,High,demographics,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+93,High,demographics,False,domain,demographics,Review the demographic and risk-factor inputs that the model weighted most strongly.
+94,High,ecg,False,tier,,Prioritise clinical review of this patient.
+94,High,ecg,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+94,High,ecg,False,domain,ecg,Review the ECG findings that the model weighted most strongly.
+95,High,demographics,False,tier,,Prioritise clinical review of this patient.
+95,High,demographics,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+95,High,demographics,False,domain,demographics,Review the demographic and risk-factor inputs that the model weighted most strongly.
+96,High,ecg,False,tier,,Prioritise clinical review of this patient.
+96,High,ecg,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+96,High,ecg,False,domain,ecg,Review the ECG findings that the model weighted most strongly.
+97,High,symptoms_exam,False,tier,,Prioritise clinical review of this patient.
+97,High,symptoms_exam,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+97,High,symptoms_exam,False,domain,symptoms_exam,Review the symptom and examination findings that the model weighted most strongly.
+98,High,symptoms_exam,False,tier,,Prioritise clinical review of this patient.
+98,High,symptoms_exam,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+98,High,symptoms_exam,False,domain,symptoms_exam,Review the symptom and examination findings that the model weighted most strongly.
+99,High,lab_echo,False,tier,,Prioritise clinical review of this patient.
+99,High,lab_echo,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+99,High,lab_echo,False,domain,lab_echo,Review the laboratory and echocardiographic values that the model weighted most strongly.
+100,High,demographics,False,tier,,Prioritise clinical review of this patient.
+100,High,demographics,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+100,High,demographics,False,domain,demographics,Review the demographic and risk-factor inputs that the model weighted most strongly.
+101,High,demographics,False,tier,,Prioritise clinical review of this patient.
+101,High,demographics,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+101,High,demographics,False,domain,demographics,Review the demographic and risk-factor inputs that the model weighted most strongly.
+102,Low,symptoms_exam,True,tier,,Low model risk does not exclude disease; continue routine clinical assessment.
+102,Low,symptoms_exam,True,tier,,Record that the model placed this patient in the Low tier.
+102,Low,symptoms_exam,True,domain,symptoms_exam,Review the symptom and examination findings that the model weighted most strongly.
+102,Low,symptoms_exam,True,uncertain,,The conformal prediction set is uncertain; consider whether more information is needed before relying on the model output.
+103,High,ecg,False,tier,,Prioritise clinical review of this patient.
+103,High,ecg,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+103,High,ecg,False,domain,ecg,Review the ECG findings that the model weighted most strongly.
+104,High,symptoms_exam,False,tier,,Prioritise clinical review of this patient.
+104,High,symptoms_exam,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+104,High,symptoms_exam,False,domain,symptoms_exam,Review the symptom and examination findings that the model weighted most strongly.
+105,High,symptoms_exam,False,tier,,Prioritise clinical review of this patient.
+105,High,symptoms_exam,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+105,High,symptoms_exam,False,domain,symptoms_exam,Review the symptom and examination findings that the model weighted most strongly.
+106,High,symptoms_exam,False,tier,,Prioritise clinical review of this patient.
+106,High,symptoms_exam,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+106,High,symptoms_exam,False,domain,symptoms_exam,Review the symptom and examination findings that the model weighted most strongly.
+107,High,symptoms_exam,True,tier,,Prioritise clinical review of this patient.
+107,High,symptoms_exam,True,tier,,Review the factors that raised the model output and check them against the clinical record.
+107,High,symptoms_exam,True,domain,symptoms_exam,Review the symptom and examination findings that the model weighted most strongly.
+107,High,symptoms_exam,True,uncertain,,The conformal prediction set is uncertain; consider whether more information is needed before relying on the model output.
+108,Low,symptoms_exam,True,tier,,Low model risk does not exclude disease; continue routine clinical assessment.
+108,Low,symptoms_exam,True,tier,,Record that the model placed this patient in the Low tier.
+108,Low,symptoms_exam,True,domain,symptoms_exam,Review the symptom and examination findings that the model weighted most strongly.
+108,Low,symptoms_exam,True,uncertain,,The conformal prediction set is uncertain; consider whether more information is needed before relying on the model output.
+109,High,symptoms_exam,False,tier,,Prioritise clinical review of this patient.
+109,High,symptoms_exam,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+109,High,symptoms_exam,False,domain,symptoms_exam,Review the symptom and examination findings that the model weighted most strongly.
+110,Moderate,symptoms_exam,True,tier,,Review the clinical picture and consider whether additional information would change the assessment.
+110,Moderate,symptoms_exam,True,tier,,Record that the model placed this patient in the Moderate tier.
+110,Moderate,symptoms_exam,True,domain,symptoms_exam,Review the symptom and examination findings that the model weighted most strongly.
+110,Moderate,symptoms_exam,True,uncertain,,The conformal prediction set is uncertain; consider whether more information is needed before relying on the model output.
+111,High,demographics,False,tier,,Prioritise clinical review of this patient.
+111,High,demographics,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+111,High,demographics,False,domain,demographics,Review the demographic and risk-factor inputs that the model weighted most strongly.
+112,High,demographics,False,tier,,Prioritise clinical review of this patient.
+112,High,demographics,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+112,High,demographics,False,domain,demographics,Review the demographic and risk-factor inputs that the model weighted most strongly.
+113,Low,demographics,False,tier,,Low model risk does not exclude disease; continue routine clinical assessment.
+113,Low,demographics,False,tier,,Record that the model placed this patient in the Low tier.
+113,Low,demographics,False,domain,demographics,Review the demographic and risk-factor inputs that the model weighted most strongly.
+114,High,lab_echo,False,tier,,Prioritise clinical review of this patient.
+114,High,lab_echo,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+114,High,lab_echo,False,domain,lab_echo,Review the laboratory and echocardiographic values that the model weighted most strongly.
+115,High,symptoms_exam,False,tier,,Prioritise clinical review of this patient.
+115,High,symptoms_exam,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+115,High,symptoms_exam,False,domain,symptoms_exam,Review the symptom and examination findings that the model weighted most strongly.
+116,High,symptoms_exam,False,tier,,Prioritise clinical review of this patient.
+116,High,symptoms_exam,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+116,High,symptoms_exam,False,domain,symptoms_exam,Review the symptom and examination findings that the model weighted most strongly.
+117,High,symptoms_exam,False,tier,,Prioritise clinical review of this patient.
+117,High,symptoms_exam,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+117,High,symptoms_exam,False,domain,symptoms_exam,Review the symptom and examination findings that the model weighted most strongly.
+118,High,symptoms_exam,False,tier,,Prioritise clinical review of this patient.
+118,High,symptoms_exam,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+118,High,symptoms_exam,False,domain,symptoms_exam,Review the symptom and examination findings that the model weighted most strongly.
+119,High,demographics,False,tier,,Prioritise clinical review of this patient.
+119,High,demographics,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+119,High,demographics,False,domain,demographics,Review the demographic and risk-factor inputs that the model weighted most strongly.
+120,High,demographics,False,tier,,Prioritise clinical review of this patient.
+120,High,demographics,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+120,High,demographics,False,domain,demographics,Review the demographic and risk-factor inputs that the model weighted most strongly.
+121,High,demographics,False,tier,,Prioritise clinical review of this patient.
+121,High,demographics,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+121,High,demographics,False,domain,demographics,Review the demographic and risk-factor inputs that the model weighted most strongly.
+122,High,symptoms_exam,False,tier,,Prioritise clinical review of this patient.
+122,High,symptoms_exam,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+122,High,symptoms_exam,False,domain,symptoms_exam,Review the symptom and examination findings that the model weighted most strongly.
+123,High,symptoms_exam,False,tier,,Prioritise clinical review of this patient.
+123,High,symptoms_exam,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+123,High,symptoms_exam,False,domain,symptoms_exam,Review the symptom and examination findings that the model weighted most strongly.
+124,High,lab_echo,False,tier,,Prioritise clinical review of this patient.
+124,High,lab_echo,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+124,High,lab_echo,False,domain,lab_echo,Review the laboratory and echocardiographic values that the model weighted most strongly.
+125,High,symptoms_exam,False,tier,,Prioritise clinical review of this patient.
+125,High,symptoms_exam,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+125,High,symptoms_exam,False,domain,symptoms_exam,Review the symptom and examination findings that the model weighted most strongly.
+126,High,ecg,False,tier,,Prioritise clinical review of this patient.
+126,High,ecg,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+126,High,ecg,False,domain,ecg,Review the ECG findings that the model weighted most strongly.
+127,High,symptoms_exam,False,tier,,Prioritise clinical review of this patient.
+127,High,symptoms_exam,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+127,High,symptoms_exam,False,domain,symptoms_exam,Review the symptom and examination findings that the model weighted most strongly.
+128,High,lab_echo,False,tier,,Prioritise clinical review of this patient.
+128,High,lab_echo,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+128,High,lab_echo,False,domain,lab_echo,Review the laboratory and echocardiographic values that the model weighted most strongly.
+129,Moderate,symptoms_exam,False,tier,,Review the clinical picture and consider whether additional information would change the assessment.
+129,Moderate,symptoms_exam,False,tier,,Record that the model placed this patient in the Moderate tier.
+129,Moderate,symptoms_exam,False,domain,symptoms_exam,Review the symptom and examination findings that the model weighted most strongly.
+130,Low,lab_echo,False,tier,,Low model risk does not exclude disease; continue routine clinical assessment.
+130,Low,lab_echo,False,tier,,Record that the model placed this patient in the Low tier.
+130,Low,lab_echo,False,domain,lab_echo,Review the laboratory and echocardiographic values that the model weighted most strongly.
+131,High,lab_echo,False,tier,,Prioritise clinical review of this patient.
+131,High,lab_echo,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+131,High,lab_echo,False,domain,lab_echo,Review the laboratory and echocardiographic values that the model weighted most strongly.
+132,High,ecg,False,tier,,Prioritise clinical review of this patient.
+132,High,ecg,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+132,High,ecg,False,domain,ecg,Review the ECG findings that the model weighted most strongly.
+133,High,symptoms_exam,False,tier,,Prioritise clinical review of this patient.
+133,High,symptoms_exam,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+133,High,symptoms_exam,False,domain,symptoms_exam,Review the symptom and examination findings that the model weighted most strongly.
+134,High,demographics,False,tier,,Prioritise clinical review of this patient.
+134,High,demographics,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+134,High,demographics,False,domain,demographics,Review the demographic and risk-factor inputs that the model weighted most strongly.
+135,High,symptoms_exam,False,tier,,Prioritise clinical review of this patient.
+135,High,symptoms_exam,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+135,High,symptoms_exam,False,domain,symptoms_exam,Review the symptom and examination findings that the model weighted most strongly.
+136,Moderate,symptoms_exam,True,tier,,Review the clinical picture and consider whether additional information would change the assessment.
+136,Moderate,symptoms_exam,True,tier,,Record that the model placed this patient in the Moderate tier.
+136,Moderate,symptoms_exam,True,domain,symptoms_exam,Review the symptom and examination findings that the model weighted most strongly.
+136,Moderate,symptoms_exam,True,uncertain,,The conformal prediction set is uncertain; consider whether more information is needed before relying on the model output.
+137,Low,symptoms_exam,True,tier,,Low model risk does not exclude disease; continue routine clinical assessment.
+137,Low,symptoms_exam,True,tier,,Record that the model placed this patient in the Low tier.
+137,Low,symptoms_exam,True,domain,symptoms_exam,Review the symptom and examination findings that the model weighted most strongly.
+137,Low,symptoms_exam,True,uncertain,,The conformal prediction set is uncertain; consider whether more information is needed before relying on the model output.
+138,High,symptoms_exam,False,tier,,Prioritise clinical review of this patient.
+138,High,symptoms_exam,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+138,High,symptoms_exam,False,domain,symptoms_exam,Review the symptom and examination findings that the model weighted most strongly.
+139,High,demographics,False,tier,,Prioritise clinical review of this patient.
+139,High,demographics,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+139,High,demographics,False,domain,demographics,Review the demographic and risk-factor inputs that the model weighted most strongly.
+140,High,demographics,False,tier,,Prioritise clinical review of this patient.
+140,High,demographics,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+140,High,demographics,False,domain,demographics,Review the demographic and risk-factor inputs that the model weighted most strongly.
+141,High,symptoms_exam,False,tier,,Prioritise clinical review of this patient.
+141,High,symptoms_exam,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+141,High,symptoms_exam,False,domain,symptoms_exam,Review the symptom and examination findings that the model weighted most strongly.
+142,Moderate,symptoms_exam,True,tier,,Review the clinical picture and consider whether additional information would change the assessment.
+142,Moderate,symptoms_exam,True,tier,,Record that the model placed this patient in the Moderate tier.
+142,Moderate,symptoms_exam,True,domain,symptoms_exam,Review the symptom and examination findings that the model weighted most strongly.
+142,Moderate,symptoms_exam,True,uncertain,,The conformal prediction set is uncertain; consider whether more information is needed before relying on the model output.
+143,Low,symptoms_exam,False,tier,,Low model risk does not exclude disease; continue routine clinical assessment.
+143,Low,symptoms_exam,False,tier,,Record that the model placed this patient in the Low tier.
+143,Low,symptoms_exam,False,domain,symptoms_exam,Review the symptom and examination findings that the model weighted most strongly.
+144,High,demographics,False,tier,,Prioritise clinical review of this patient.
+144,High,demographics,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+144,High,demographics,False,domain,demographics,Review the demographic and risk-factor inputs that the model weighted most strongly.
+145,High,symptoms_exam,False,tier,,Prioritise clinical review of this patient.
+145,High,symptoms_exam,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+145,High,symptoms_exam,False,domain,symptoms_exam,Review the symptom and examination findings that the model weighted most strongly.
+146,High,lab_echo,False,tier,,Prioritise clinical review of this patient.
+146,High,lab_echo,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+146,High,lab_echo,False,domain,lab_echo,Review the laboratory and echocardiographic values that the model weighted most strongly.
+147,High,lab_echo,False,tier,,Prioritise clinical review of this patient.
+147,High,lab_echo,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+147,High,lab_echo,False,domain,lab_echo,Review the laboratory and echocardiographic values that the model weighted most strongly.
+148,High,demographics,False,tier,,Prioritise clinical review of this patient.
+148,High,demographics,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+148,High,demographics,False,domain,demographics,Review the demographic and risk-factor inputs that the model weighted most strongly.
+149,High,ecg,False,tier,,Prioritise clinical review of this patient.
+149,High,ecg,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+149,High,ecg,False,domain,ecg,Review the ECG findings that the model weighted most strongly.
+150,High,demographics,True,tier,,Prioritise clinical review of this patient.
+150,High,demographics,True,tier,,Review the factors that raised the model output and check them against the clinical record.
+150,High,demographics,True,domain,demographics,Review the demographic and risk-factor inputs that the model weighted most strongly.
+150,High,demographics,True,uncertain,,The conformal prediction set is uncertain; consider whether more information is needed before relying on the model output.
+151,Moderate,lab_echo,True,tier,,Review the clinical picture and consider whether additional information would change the assessment.
+151,Moderate,lab_echo,True,tier,,Record that the model placed this patient in the Moderate tier.
+151,Moderate,lab_echo,True,domain,lab_echo,Review the laboratory and echocardiographic values that the model weighted most strongly.
+151,Moderate,lab_echo,True,uncertain,,The conformal prediction set is uncertain; consider whether more information is needed before relying on the model output.
+152,High,symptoms_exam,False,tier,,Prioritise clinical review of this patient.
+152,High,symptoms_exam,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+152,High,symptoms_exam,False,domain,symptoms_exam,Review the symptom and examination findings that the model weighted most strongly.
+153,High,demographics,False,tier,,Prioritise clinical review of this patient.
+153,High,demographics,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+153,High,demographics,False,domain,demographics,Review the demographic and risk-factor inputs that the model weighted most strongly.
+154,High,ecg,False,tier,,Prioritise clinical review of this patient.
+154,High,ecg,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+154,High,ecg,False,domain,ecg,Review the ECG findings that the model weighted most strongly.
+155,High,symptoms_exam,False,tier,,Prioritise clinical review of this patient.
+155,High,symptoms_exam,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+155,High,symptoms_exam,False,domain,symptoms_exam,Review the symptom and examination findings that the model weighted most strongly.
+156,High,demographics,False,tier,,Prioritise clinical review of this patient.
+156,High,demographics,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+156,High,demographics,False,domain,demographics,Review the demographic and risk-factor inputs that the model weighted most strongly.
+157,Moderate,symptoms_exam,True,tier,,Review the clinical picture and consider whether additional information would change the assessment.
+157,Moderate,symptoms_exam,True,tier,,Record that the model placed this patient in the Moderate tier.
+157,Moderate,symptoms_exam,True,domain,symptoms_exam,Review the symptom and examination findings that the model weighted most strongly.
+157,Moderate,symptoms_exam,True,uncertain,,The conformal prediction set is uncertain; consider whether more information is needed before relying on the model output.
+158,Moderate,symptoms_exam,True,tier,,Review the clinical picture and consider whether additional information would change the assessment.
+158,Moderate,symptoms_exam,True,tier,,Record that the model placed this patient in the Moderate tier.
+158,Moderate,symptoms_exam,True,domain,symptoms_exam,Review the symptom and examination findings that the model weighted most strongly.
+158,Moderate,symptoms_exam,True,uncertain,,The conformal prediction set is uncertain; consider whether more information is needed before relying on the model output.
+159,High,symptoms_exam,False,tier,,Prioritise clinical review of this patient.
+159,High,symptoms_exam,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+159,High,symptoms_exam,False,domain,symptoms_exam,Review the symptom and examination findings that the model weighted most strongly.
+160,High,lab_echo,False,tier,,Prioritise clinical review of this patient.
+160,High,lab_echo,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+160,High,lab_echo,False,domain,lab_echo,Review the laboratory and echocardiographic values that the model weighted most strongly.
+161,High,symptoms_exam,False,tier,,Prioritise clinical review of this patient.
+161,High,symptoms_exam,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+161,High,symptoms_exam,False,domain,symptoms_exam,Review the symptom and examination findings that the model weighted most strongly.
+162,High,symptoms_exam,False,tier,,Prioritise clinical review of this patient.
+162,High,symptoms_exam,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+162,High,symptoms_exam,False,domain,symptoms_exam,Review the symptom and examination findings that the model weighted most strongly.
+163,High,lab_echo,False,tier,,Prioritise clinical review of this patient.
+163,High,lab_echo,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+163,High,lab_echo,False,domain,lab_echo,Review the laboratory and echocardiographic values that the model weighted most strongly.
+164,High,symptoms_exam,False,tier,,Prioritise clinical review of this patient.
+164,High,symptoms_exam,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+164,High,symptoms_exam,False,domain,symptoms_exam,Review the symptom and examination findings that the model weighted most strongly.
+165,High,symptoms_exam,False,tier,,Prioritise clinical review of this patient.
+165,High,symptoms_exam,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+165,High,symptoms_exam,False,domain,symptoms_exam,Review the symptom and examination findings that the model weighted most strongly.
+166,Moderate,lab_echo,False,tier,,Review the clinical picture and consider whether additional information would change the assessment.
+166,Moderate,lab_echo,False,tier,,Record that the model placed this patient in the Moderate tier.
+166,Moderate,lab_echo,False,domain,lab_echo,Review the laboratory and echocardiographic values that the model weighted most strongly.
+167,High,symptoms_exam,False,tier,,Prioritise clinical review of this patient.
+167,High,symptoms_exam,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+167,High,symptoms_exam,False,domain,symptoms_exam,Review the symptom and examination findings that the model weighted most strongly.
+168,Moderate,symptoms_exam,False,tier,,Review the clinical picture and consider whether additional information would change the assessment.
+168,Moderate,symptoms_exam,False,tier,,Record that the model placed this patient in the Moderate tier.
+168,Moderate,symptoms_exam,False,domain,symptoms_exam,Review the symptom and examination findings that the model weighted most strongly.
+169,Low,symptoms_exam,True,tier,,Low model risk does not exclude disease; continue routine clinical assessment.
+169,Low,symptoms_exam,True,tier,,Record that the model placed this patient in the Low tier.
+169,Low,symptoms_exam,True,domain,symptoms_exam,Review the symptom and examination findings that the model weighted most strongly.
+169,Low,symptoms_exam,True,uncertain,,The conformal prediction set is uncertain; consider whether more information is needed before relying on the model output.
+170,Moderate,symptoms_exam,True,tier,,Review the clinical picture and consider whether additional information would change the assessment.
+170,Moderate,symptoms_exam,True,tier,,Record that the model placed this patient in the Moderate tier.
+170,Moderate,symptoms_exam,True,domain,symptoms_exam,Review the symptom and examination findings that the model weighted most strongly.
+170,Moderate,symptoms_exam,True,uncertain,,The conformal prediction set is uncertain; consider whether more information is needed before relying on the model output.
+171,High,symptoms_exam,False,tier,,Prioritise clinical review of this patient.
+171,High,symptoms_exam,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+171,High,symptoms_exam,False,domain,symptoms_exam,Review the symptom and examination findings that the model weighted most strongly.
+172,High,symptoms_exam,False,tier,,Prioritise clinical review of this patient.
+172,High,symptoms_exam,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+172,High,symptoms_exam,False,domain,symptoms_exam,Review the symptom and examination findings that the model weighted most strongly.
+173,High,demographics,False,tier,,Prioritise clinical review of this patient.
+173,High,demographics,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+173,High,demographics,False,domain,demographics,Review the demographic and risk-factor inputs that the model weighted most strongly.
+174,High,lab_echo,False,tier,,Prioritise clinical review of this patient.
+174,High,lab_echo,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+174,High,lab_echo,False,domain,lab_echo,Review the laboratory and echocardiographic values that the model weighted most strongly.
+175,High,lab_echo,True,tier,,Prioritise clinical review of this patient.
+175,High,lab_echo,True,tier,,Review the factors that raised the model output and check them against the clinical record.
+175,High,lab_echo,True,domain,lab_echo,Review the laboratory and echocardiographic values that the model weighted most strongly.
+175,High,lab_echo,True,uncertain,,The conformal prediction set is uncertain; consider whether more information is needed before relying on the model output.
+176,Moderate,symptoms_exam,False,tier,,Review the clinical picture and consider whether additional information would change the assessment.
+176,Moderate,symptoms_exam,False,tier,,Record that the model placed this patient in the Moderate tier.
+176,Moderate,symptoms_exam,False,domain,symptoms_exam,Review the symptom and examination findings that the model weighted most strongly.
+177,High,demographics,False,tier,,Prioritise clinical review of this patient.
+177,High,demographics,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+177,High,demographics,False,domain,demographics,Review the demographic and risk-factor inputs that the model weighted most strongly.
+178,High,lab_echo,False,tier,,Prioritise clinical review of this patient.
+178,High,lab_echo,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+178,High,lab_echo,False,domain,lab_echo,Review the laboratory and echocardiographic values that the model weighted most strongly.
+179,Moderate,symptoms_exam,True,tier,,Review the clinical picture and consider whether additional information would change the assessment.
+179,Moderate,symptoms_exam,True,tier,,Record that the model placed this patient in the Moderate tier.
+179,Moderate,symptoms_exam,True,domain,symptoms_exam,Review the symptom and examination findings that the model weighted most strongly.
+179,Moderate,symptoms_exam,True,uncertain,,The conformal prediction set is uncertain; consider whether more information is needed before relying on the model output.
+180,Low,symptoms_exam,True,tier,,Low model risk does not exclude disease; continue routine clinical assessment.
+180,Low,symptoms_exam,True,tier,,Record that the model placed this patient in the Low tier.
+180,Low,symptoms_exam,True,domain,symptoms_exam,Review the symptom and examination findings that the model weighted most strongly.
+180,Low,symptoms_exam,True,uncertain,,The conformal prediction set is uncertain; consider whether more information is needed before relying on the model output.
+181,High,symptoms_exam,False,tier,,Prioritise clinical review of this patient.
+181,High,symptoms_exam,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+181,High,symptoms_exam,False,domain,symptoms_exam,Review the symptom and examination findings that the model weighted most strongly.
+182,High,demographics,False,tier,,Prioritise clinical review of this patient.
+182,High,demographics,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+182,High,demographics,False,domain,demographics,Review the demographic and risk-factor inputs that the model weighted most strongly.
+183,High,lab_echo,True,tier,,Prioritise clinical review of this patient.
+183,High,lab_echo,True,tier,,Review the factors that raised the model output and check them against the clinical record.
+183,High,lab_echo,True,domain,lab_echo,Review the laboratory and echocardiographic values that the model weighted most strongly.
+183,High,lab_echo,True,uncertain,,The conformal prediction set is uncertain; consider whether more information is needed before relying on the model output.
+184,High,ecg,False,tier,,Prioritise clinical review of this patient.
+184,High,ecg,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+184,High,ecg,False,domain,ecg,Review the ECG findings that the model weighted most strongly.
+185,High,symptoms_exam,True,tier,,Prioritise clinical review of this patient.
+185,High,symptoms_exam,True,tier,,Review the factors that raised the model output and check them against the clinical record.
+185,High,symptoms_exam,True,domain,symptoms_exam,Review the symptom and examination findings that the model weighted most strongly.
+185,High,symptoms_exam,True,uncertain,,The conformal prediction set is uncertain; consider whether more information is needed before relying on the model output.
+186,High,symptoms_exam,False,tier,,Prioritise clinical review of this patient.
+186,High,symptoms_exam,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+186,High,symptoms_exam,False,domain,symptoms_exam,Review the symptom and examination findings that the model weighted most strongly.
+187,High,symptoms_exam,False,tier,,Prioritise clinical review of this patient.
+187,High,symptoms_exam,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+187,High,symptoms_exam,False,domain,symptoms_exam,Review the symptom and examination findings that the model weighted most strongly.
+188,Moderate,symptoms_exam,False,tier,,Review the clinical picture and consider whether additional information would change the assessment.
+188,Moderate,symptoms_exam,False,tier,,Record that the model placed this patient in the Moderate tier.
+188,Moderate,symptoms_exam,False,domain,symptoms_exam,Review the symptom and examination findings that the model weighted most strongly.
+189,High,symptoms_exam,False,tier,,Prioritise clinical review of this patient.
+189,High,symptoms_exam,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+189,High,symptoms_exam,False,domain,symptoms_exam,Review the symptom and examination findings that the model weighted most strongly.
+190,High,demographics,False,tier,,Prioritise clinical review of this patient.
+190,High,demographics,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+190,High,demographics,False,domain,demographics,Review the demographic and risk-factor inputs that the model weighted most strongly.
+191,High,symptoms_exam,False,tier,,Prioritise clinical review of this patient.
+191,High,symptoms_exam,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+191,High,symptoms_exam,False,domain,symptoms_exam,Review the symptom and examination findings that the model weighted most strongly.
+192,Low,symptoms_exam,True,tier,,Low model risk does not exclude disease; continue routine clinical assessment.
+192,Low,symptoms_exam,True,tier,,Record that the model placed this patient in the Low tier.
+192,Low,symptoms_exam,True,domain,symptoms_exam,Review the symptom and examination findings that the model weighted most strongly.
+192,Low,symptoms_exam,True,uncertain,,The conformal prediction set is uncertain; consider whether more information is needed before relying on the model output.
+193,High,symptoms_exam,False,tier,,Prioritise clinical review of this patient.
+193,High,symptoms_exam,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+193,High,symptoms_exam,False,domain,symptoms_exam,Review the symptom and examination findings that the model weighted most strongly.
+194,Moderate,symptoms_exam,True,tier,,Review the clinical picture and consider whether additional information would change the assessment.
+194,Moderate,symptoms_exam,True,tier,,Record that the model placed this patient in the Moderate tier.
+194,Moderate,symptoms_exam,True,domain,symptoms_exam,Review the symptom and examination findings that the model weighted most strongly.
+194,Moderate,symptoms_exam,True,uncertain,,The conformal prediction set is uncertain; consider whether more information is needed before relying on the model output.
+195,High,symptoms_exam,False,tier,,Prioritise clinical review of this patient.
+195,High,symptoms_exam,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+195,High,symptoms_exam,False,domain,symptoms_exam,Review the symptom and examination findings that the model weighted most strongly.
+196,Low,symptoms_exam,False,tier,,Low model risk does not exclude disease; continue routine clinical assessment.
+196,Low,symptoms_exam,False,tier,,Record that the model placed this patient in the Low tier.
+196,Low,symptoms_exam,False,domain,symptoms_exam,Review the symptom and examination findings that the model weighted most strongly.
+197,High,demographics,False,tier,,Prioritise clinical review of this patient.
+197,High,demographics,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+197,High,demographics,False,domain,demographics,Review the demographic and risk-factor inputs that the model weighted most strongly.
+198,High,symptoms_exam,False,tier,,Prioritise clinical review of this patient.
+198,High,symptoms_exam,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+198,High,symptoms_exam,False,domain,symptoms_exam,Review the symptom and examination findings that the model weighted most strongly.
+199,Moderate,symptoms_exam,True,tier,,Review the clinical picture and consider whether additional information would change the assessment.
+199,Moderate,symptoms_exam,True,tier,,Record that the model placed this patient in the Moderate tier.
+199,Moderate,symptoms_exam,True,domain,symptoms_exam,Review the symptom and examination findings that the model weighted most strongly.
+199,Moderate,symptoms_exam,True,uncertain,,The conformal prediction set is uncertain; consider whether more information is needed before relying on the model output.
+200,High,symptoms_exam,False,tier,,Prioritise clinical review of this patient.
+200,High,symptoms_exam,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+200,High,symptoms_exam,False,domain,symptoms_exam,Review the symptom and examination findings that the model weighted most strongly.
+201,High,symptoms_exam,False,tier,,Prioritise clinical review of this patient.
+201,High,symptoms_exam,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+201,High,symptoms_exam,False,domain,symptoms_exam,Review the symptom and examination findings that the model weighted most strongly.
+202,High,symptoms_exam,False,tier,,Prioritise clinical review of this patient.
+202,High,symptoms_exam,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+202,High,symptoms_exam,False,domain,symptoms_exam,Review the symptom and examination findings that the model weighted most strongly.
+203,Moderate,symptoms_exam,True,tier,,Review the clinical picture and consider whether additional information would change the assessment.
+203,Moderate,symptoms_exam,True,tier,,Record that the model placed this patient in the Moderate tier.
+203,Moderate,symptoms_exam,True,domain,symptoms_exam,Review the symptom and examination findings that the model weighted most strongly.
+203,Moderate,symptoms_exam,True,uncertain,,The conformal prediction set is uncertain; consider whether more information is needed before relying on the model output.
+204,Moderate,demographics,True,tier,,Review the clinical picture and consider whether additional information would change the assessment.
+204,Moderate,demographics,True,tier,,Record that the model placed this patient in the Moderate tier.
+204,Moderate,demographics,True,domain,demographics,Review the demographic and risk-factor inputs that the model weighted most strongly.
+204,Moderate,demographics,True,uncertain,,The conformal prediction set is uncertain; consider whether more information is needed before relying on the model output.
+205,High,lab_echo,False,tier,,Prioritise clinical review of this patient.
+205,High,lab_echo,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+205,High,lab_echo,False,domain,lab_echo,Review the laboratory and echocardiographic values that the model weighted most strongly.
+206,High,demographics,False,tier,,Prioritise clinical review of this patient.
+206,High,demographics,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+206,High,demographics,False,domain,demographics,Review the demographic and risk-factor inputs that the model weighted most strongly.
+207,High,demographics,False,tier,,Prioritise clinical review of this patient.
+207,High,demographics,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+207,High,demographics,False,domain,demographics,Review the demographic and risk-factor inputs that the model weighted most strongly.
+208,High,symptoms_exam,False,tier,,Prioritise clinical review of this patient.
+208,High,symptoms_exam,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+208,High,symptoms_exam,False,domain,symptoms_exam,Review the symptom and examination findings that the model weighted most strongly.
+209,High,symptoms_exam,False,tier,,Prioritise clinical review of this patient.
+209,High,symptoms_exam,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+209,High,symptoms_exam,False,domain,symptoms_exam,Review the symptom and examination findings that the model weighted most strongly.
+210,Low,demographics,False,tier,,Low model risk does not exclude disease; continue routine clinical assessment.
+210,Low,demographics,False,tier,,Record that the model placed this patient in the Low tier.
+210,Low,demographics,False,domain,demographics,Review the demographic and risk-factor inputs that the model weighted most strongly.
+211,High,demographics,False,tier,,Prioritise clinical review of this patient.
+211,High,demographics,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+211,High,demographics,False,domain,demographics,Review the demographic and risk-factor inputs that the model weighted most strongly.
+212,Low,symptoms_exam,False,tier,,Low model risk does not exclude disease; continue routine clinical assessment.
+212,Low,symptoms_exam,False,tier,,Record that the model placed this patient in the Low tier.
+212,Low,symptoms_exam,False,domain,symptoms_exam,Review the symptom and examination findings that the model weighted most strongly.
+213,High,symptoms_exam,False,tier,,Prioritise clinical review of this patient.
+213,High,symptoms_exam,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+213,High,symptoms_exam,False,domain,symptoms_exam,Review the symptom and examination findings that the model weighted most strongly.
+214,High,lab_echo,True,tier,,Prioritise clinical review of this patient.
+214,High,lab_echo,True,tier,,Review the factors that raised the model output and check them against the clinical record.
+214,High,lab_echo,True,domain,lab_echo,Review the laboratory and echocardiographic values that the model weighted most strongly.
+214,High,lab_echo,True,uncertain,,The conformal prediction set is uncertain; consider whether more information is needed before relying on the model output.
+215,High,symptoms_exam,False,tier,,Prioritise clinical review of this patient.
+215,High,symptoms_exam,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+215,High,symptoms_exam,False,domain,symptoms_exam,Review the symptom and examination findings that the model weighted most strongly.
+216,High,symptoms_exam,False,tier,,Prioritise clinical review of this patient.
+216,High,symptoms_exam,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+216,High,symptoms_exam,False,domain,symptoms_exam,Review the symptom and examination findings that the model weighted most strongly.
+217,Moderate,lab_echo,True,tier,,Review the clinical picture and consider whether additional information would change the assessment.
+217,Moderate,lab_echo,True,tier,,Record that the model placed this patient in the Moderate tier.
+217,Moderate,lab_echo,True,domain,lab_echo,Review the laboratory and echocardiographic values that the model weighted most strongly.
+217,Moderate,lab_echo,True,uncertain,,The conformal prediction set is uncertain; consider whether more information is needed before relying on the model output.
+218,Moderate,symptoms_exam,True,tier,,Review the clinical picture and consider whether additional information would change the assessment.
+218,Moderate,symptoms_exam,True,tier,,Record that the model placed this patient in the Moderate tier.
+218,Moderate,symptoms_exam,True,domain,symptoms_exam,Review the symptom and examination findings that the model weighted most strongly.
+218,Moderate,symptoms_exam,True,uncertain,,The conformal prediction set is uncertain; consider whether more information is needed before relying on the model output.
+219,Low,symptoms_exam,True,tier,,Low model risk does not exclude disease; continue routine clinical assessment.
+219,Low,symptoms_exam,True,tier,,Record that the model placed this patient in the Low tier.
+219,Low,symptoms_exam,True,domain,symptoms_exam,Review the symptom and examination findings that the model weighted most strongly.
+219,Low,symptoms_exam,True,uncertain,,The conformal prediction set is uncertain; consider whether more information is needed before relying on the model output.
+220,High,symptoms_exam,False,tier,,Prioritise clinical review of this patient.
+220,High,symptoms_exam,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+220,High,symptoms_exam,False,domain,symptoms_exam,Review the symptom and examination findings that the model weighted most strongly.
+221,High,demographics,True,tier,,Prioritise clinical review of this patient.
+221,High,demographics,True,tier,,Review the factors that raised the model output and check them against the clinical record.
+221,High,demographics,True,domain,demographics,Review the demographic and risk-factor inputs that the model weighted most strongly.
+221,High,demographics,True,uncertain,,The conformal prediction set is uncertain; consider whether more information is needed before relying on the model output.
+222,High,lab_echo,False,tier,,Prioritise clinical review of this patient.
+222,High,lab_echo,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+222,High,lab_echo,False,domain,lab_echo,Review the laboratory and echocardiographic values that the model weighted most strongly.
+223,High,demographics,False,tier,,Prioritise clinical review of this patient.
+223,High,demographics,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+223,High,demographics,False,domain,demographics,Review the demographic and risk-factor inputs that the model weighted most strongly.
+224,High,symptoms_exam,False,tier,,Prioritise clinical review of this patient.
+224,High,symptoms_exam,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+224,High,symptoms_exam,False,domain,symptoms_exam,Review the symptom and examination findings that the model weighted most strongly.
+225,High,demographics,False,tier,,Prioritise clinical review of this patient.
+225,High,demographics,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+225,High,demographics,False,domain,demographics,Review the demographic and risk-factor inputs that the model weighted most strongly.
+226,High,demographics,False,tier,,Prioritise clinical review of this patient.
+226,High,demographics,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+226,High,demographics,False,domain,demographics,Review the demographic and risk-factor inputs that the model weighted most strongly.
+227,High,demographics,False,tier,,Prioritise clinical review of this patient.
+227,High,demographics,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+227,High,demographics,False,domain,demographics,Review the demographic and risk-factor inputs that the model weighted most strongly.
+228,High,lab_echo,False,tier,,Prioritise clinical review of this patient.
+228,High,lab_echo,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+228,High,lab_echo,False,domain,lab_echo,Review the laboratory and echocardiographic values that the model weighted most strongly.
+229,High,lab_echo,False,tier,,Prioritise clinical review of this patient.
+229,High,lab_echo,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+229,High,lab_echo,False,domain,lab_echo,Review the laboratory and echocardiographic values that the model weighted most strongly.
+230,High,lab_echo,False,tier,,Prioritise clinical review of this patient.
+230,High,lab_echo,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+230,High,lab_echo,False,domain,lab_echo,Review the laboratory and echocardiographic values that the model weighted most strongly.
+231,High,lab_echo,False,tier,,Prioritise clinical review of this patient.
+231,High,lab_echo,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+231,High,lab_echo,False,domain,lab_echo,Review the laboratory and echocardiographic values that the model weighted most strongly.
+232,High,lab_echo,False,tier,,Prioritise clinical review of this patient.
+232,High,lab_echo,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+232,High,lab_echo,False,domain,lab_echo,Review the laboratory and echocardiographic values that the model weighted most strongly.
+233,Moderate,symptoms_exam,True,tier,,Review the clinical picture and consider whether additional information would change the assessment.
+233,Moderate,symptoms_exam,True,tier,,Record that the model placed this patient in the Moderate tier.
+233,Moderate,symptoms_exam,True,domain,symptoms_exam,Review the symptom and examination findings that the model weighted most strongly.
+233,Moderate,symptoms_exam,True,uncertain,,The conformal prediction set is uncertain; consider whether more information is needed before relying on the model output.
+234,Moderate,symptoms_exam,True,tier,,Review the clinical picture and consider whether additional information would change the assessment.
+234,Moderate,symptoms_exam,True,tier,,Record that the model placed this patient in the Moderate tier.
+234,Moderate,symptoms_exam,True,domain,symptoms_exam,Review the symptom and examination findings that the model weighted most strongly.
+234,Moderate,symptoms_exam,True,uncertain,,The conformal prediction set is uncertain; consider whether more information is needed before relying on the model output.
+235,High,lab_echo,False,tier,,Prioritise clinical review of this patient.
+235,High,lab_echo,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+235,High,lab_echo,False,domain,lab_echo,Review the laboratory and echocardiographic values that the model weighted most strongly.
+236,High,symptoms_exam,False,tier,,Prioritise clinical review of this patient.
+236,High,symptoms_exam,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+236,High,symptoms_exam,False,domain,symptoms_exam,Review the symptom and examination findings that the model weighted most strongly.
+237,High,demographics,False,tier,,Prioritise clinical review of this patient.
+237,High,demographics,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+237,High,demographics,False,domain,demographics,Review the demographic and risk-factor inputs that the model weighted most strongly.
+238,Moderate,lab_echo,False,tier,,Review the clinical picture and consider whether additional information would change the assessment.
+238,Moderate,lab_echo,False,tier,,Record that the model placed this patient in the Moderate tier.
+238,Moderate,lab_echo,False,domain,lab_echo,Review the laboratory and echocardiographic values that the model weighted most strongly.
+239,High,lab_echo,False,tier,,Prioritise clinical review of this patient.
+239,High,lab_echo,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+239,High,lab_echo,False,domain,lab_echo,Review the laboratory and echocardiographic values that the model weighted most strongly.
+240,High,demographics,False,tier,,Prioritise clinical review of this patient.
+240,High,demographics,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+240,High,demographics,False,domain,demographics,Review the demographic and risk-factor inputs that the model weighted most strongly.
+241,High,symptoms_exam,False,tier,,Prioritise clinical review of this patient.
+241,High,symptoms_exam,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+241,High,symptoms_exam,False,domain,symptoms_exam,Review the symptom and examination findings that the model weighted most strongly.
+242,High,lab_echo,False,tier,,Prioritise clinical review of this patient.
+242,High,lab_echo,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+242,High,lab_echo,False,domain,lab_echo,Review the laboratory and echocardiographic values that the model weighted most strongly.
+243,High,lab_echo,False,tier,,Prioritise clinical review of this patient.
+243,High,lab_echo,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+243,High,lab_echo,False,domain,lab_echo,Review the laboratory and echocardiographic values that the model weighted most strongly.
+244,High,demographics,False,tier,,Prioritise clinical review of this patient.
+244,High,demographics,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+244,High,demographics,False,domain,demographics,Review the demographic and risk-factor inputs that the model weighted most strongly.
+245,High,symptoms_exam,False,tier,,Prioritise clinical review of this patient.
+245,High,symptoms_exam,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+245,High,symptoms_exam,False,domain,symptoms_exam,Review the symptom and examination findings that the model weighted most strongly.
+246,High,lab_echo,False,tier,,Prioritise clinical review of this patient.
+246,High,lab_echo,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+246,High,lab_echo,False,domain,lab_echo,Review the laboratory and echocardiographic values that the model weighted most strongly.
+247,Moderate,symptoms_exam,True,tier,,Review the clinical picture and consider whether additional information would change the assessment.
+247,Moderate,symptoms_exam,True,tier,,Record that the model placed this patient in the Moderate tier.
+247,Moderate,symptoms_exam,True,domain,symptoms_exam,Review the symptom and examination findings that the model weighted most strongly.
+247,Moderate,symptoms_exam,True,uncertain,,The conformal prediction set is uncertain; consider whether more information is needed before relying on the model output.
+248,High,lab_echo,False,tier,,Prioritise clinical review of this patient.
+248,High,lab_echo,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+248,High,lab_echo,False,domain,lab_echo,Review the laboratory and echocardiographic values that the model weighted most strongly.
+249,High,lab_echo,False,tier,,Prioritise clinical review of this patient.
+249,High,lab_echo,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+249,High,lab_echo,False,domain,lab_echo,Review the laboratory and echocardiographic values that the model weighted most strongly.
+250,High,demographics,False,tier,,Prioritise clinical review of this patient.
+250,High,demographics,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+250,High,demographics,False,domain,demographics,Review the demographic and risk-factor inputs that the model weighted most strongly.
+251,High,demographics,True,tier,,Prioritise clinical review of this patient.
+251,High,demographics,True,tier,,Review the factors that raised the model output and check them against the clinical record.
+251,High,demographics,True,domain,demographics,Review the demographic and risk-factor inputs that the model weighted most strongly.
+251,High,demographics,True,uncertain,,The conformal prediction set is uncertain; consider whether more information is needed before relying on the model output.
+252,High,demographics,True,tier,,Prioritise clinical review of this patient.
+252,High,demographics,True,tier,,Review the factors that raised the model output and check them against the clinical record.
+252,High,demographics,True,domain,demographics,Review the demographic and risk-factor inputs that the model weighted most strongly.
+252,High,demographics,True,uncertain,,The conformal prediction set is uncertain; consider whether more information is needed before relying on the model output.
+253,High,symptoms_exam,True,tier,,Prioritise clinical review of this patient.
+253,High,symptoms_exam,True,tier,,Review the factors that raised the model output and check them against the clinical record.
+253,High,symptoms_exam,True,domain,symptoms_exam,Review the symptom and examination findings that the model weighted most strongly.
+253,High,symptoms_exam,True,uncertain,,The conformal prediction set is uncertain; consider whether more information is needed before relying on the model output.
+254,High,demographics,False,tier,,Prioritise clinical review of this patient.
+254,High,demographics,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+254,High,demographics,False,domain,demographics,Review the demographic and risk-factor inputs that the model weighted most strongly.
+255,Low,demographics,False,tier,,Low model risk does not exclude disease; continue routine clinical assessment.
+255,Low,demographics,False,tier,,Record that the model placed this patient in the Low tier.
+255,Low,demographics,False,domain,demographics,Review the demographic and risk-factor inputs that the model weighted most strongly.
+256,Moderate,symptoms_exam,False,tier,,Review the clinical picture and consider whether additional information would change the assessment.
+256,Moderate,symptoms_exam,False,tier,,Record that the model placed this patient in the Moderate tier.
+256,Moderate,symptoms_exam,False,domain,symptoms_exam,Review the symptom and examination findings that the model weighted most strongly.
+257,Low,symptoms_exam,True,tier,,Low model risk does not exclude disease; continue routine clinical assessment.
+257,Low,symptoms_exam,True,tier,,Record that the model placed this patient in the Low tier.
+257,Low,symptoms_exam,True,domain,symptoms_exam,Review the symptom and examination findings that the model weighted most strongly.
+257,Low,symptoms_exam,True,uncertain,,The conformal prediction set is uncertain; consider whether more information is needed before relying on the model output.
+258,Low,symptoms_exam,False,tier,,Low model risk does not exclude disease; continue routine clinical assessment.
+258,Low,symptoms_exam,False,tier,,Record that the model placed this patient in the Low tier.
+258,Low,symptoms_exam,False,domain,symptoms_exam,Review the symptom and examination findings that the model weighted most strongly.
+259,High,lab_echo,False,tier,,Prioritise clinical review of this patient.
+259,High,lab_echo,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+259,High,lab_echo,False,domain,lab_echo,Review the laboratory and echocardiographic values that the model weighted most strongly.
+260,High,lab_echo,False,tier,,Prioritise clinical review of this patient.
+260,High,lab_echo,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+260,High,lab_echo,False,domain,lab_echo,Review the laboratory and echocardiographic values that the model weighted most strongly.
+261,Low,symptoms_exam,False,tier,,Low model risk does not exclude disease; continue routine clinical assessment.
+261,Low,symptoms_exam,False,tier,,Record that the model placed this patient in the Low tier.
+261,Low,symptoms_exam,False,domain,symptoms_exam,Review the symptom and examination findings that the model weighted most strongly.
+262,High,lab_echo,False,tier,,Prioritise clinical review of this patient.
+262,High,lab_echo,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+262,High,lab_echo,False,domain,lab_echo,Review the laboratory and echocardiographic values that the model weighted most strongly.
+263,Low,lab_echo,False,tier,,Low model risk does not exclude disease; continue routine clinical assessment.
+263,Low,lab_echo,False,tier,,Record that the model placed this patient in the Low tier.
+263,Low,lab_echo,False,domain,lab_echo,Review the laboratory and echocardiographic values that the model weighted most strongly.
+264,Moderate,symptoms_exam,False,tier,,Review the clinical picture and consider whether additional information would change the assessment.
+264,Moderate,symptoms_exam,False,tier,,Record that the model placed this patient in the Moderate tier.
+264,Moderate,symptoms_exam,False,domain,symptoms_exam,Review the symptom and examination findings that the model weighted most strongly.
+265,High,symptoms_exam,False,tier,,Prioritise clinical review of this patient.
+265,High,symptoms_exam,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+265,High,symptoms_exam,False,domain,symptoms_exam,Review the symptom and examination findings that the model weighted most strongly.
+266,High,symptoms_exam,False,tier,,Prioritise clinical review of this patient.
+266,High,symptoms_exam,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+266,High,symptoms_exam,False,domain,symptoms_exam,Review the symptom and examination findings that the model weighted most strongly.
+267,High,symptoms_exam,False,tier,,Prioritise clinical review of this patient.
+267,High,symptoms_exam,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+267,High,symptoms_exam,False,domain,symptoms_exam,Review the symptom and examination findings that the model weighted most strongly.
+268,Low,symptoms_exam,True,tier,,Low model risk does not exclude disease; continue routine clinical assessment.
+268,Low,symptoms_exam,True,tier,,Record that the model placed this patient in the Low tier.
+268,Low,symptoms_exam,True,domain,symptoms_exam,Review the symptom and examination findings that the model weighted most strongly.
+268,Low,symptoms_exam,True,uncertain,,The conformal prediction set is uncertain; consider whether more information is needed before relying on the model output.
+269,High,ecg,False,tier,,Prioritise clinical review of this patient.
+269,High,ecg,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+269,High,ecg,False,domain,ecg,Review the ECG findings that the model weighted most strongly.
+270,Low,demographics,True,tier,,Low model risk does not exclude disease; continue routine clinical assessment.
+270,Low,demographics,True,tier,,Record that the model placed this patient in the Low tier.
+270,Low,demographics,True,domain,demographics,Review the demographic and risk-factor inputs that the model weighted most strongly.
+270,Low,demographics,True,uncertain,,The conformal prediction set is uncertain; consider whether more information is needed before relying on the model output.
+271,High,lab_echo,False,tier,,Prioritise clinical review of this patient.
+271,High,lab_echo,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+271,High,lab_echo,False,domain,lab_echo,Review the laboratory and echocardiographic values that the model weighted most strongly.
+272,High,demographics,False,tier,,Prioritise clinical review of this patient.
+272,High,demographics,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+272,High,demographics,False,domain,demographics,Review the demographic and risk-factor inputs that the model weighted most strongly.
+273,High,demographics,False,tier,,Prioritise clinical review of this patient.
+273,High,demographics,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+273,High,demographics,False,domain,demographics,Review the demographic and risk-factor inputs that the model weighted most strongly.
+274,High,lab_echo,False,tier,,Prioritise clinical review of this patient.
+274,High,lab_echo,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+274,High,lab_echo,False,domain,lab_echo,Review the laboratory and echocardiographic values that the model weighted most strongly.
+275,High,symptoms_exam,False,tier,,Prioritise clinical review of this patient.
+275,High,symptoms_exam,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+275,High,symptoms_exam,False,domain,symptoms_exam,Review the symptom and examination findings that the model weighted most strongly.
+276,Low,symptoms_exam,True,tier,,Low model risk does not exclude disease; continue routine clinical assessment.
+276,Low,symptoms_exam,True,tier,,Record that the model placed this patient in the Low tier.
+276,Low,symptoms_exam,True,domain,symptoms_exam,Review the symptom and examination findings that the model weighted most strongly.
+276,Low,symptoms_exam,True,uncertain,,The conformal prediction set is uncertain; consider whether more information is needed before relying on the model output.
+277,High,symptoms_exam,False,tier,,Prioritise clinical review of this patient.
+277,High,symptoms_exam,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+277,High,symptoms_exam,False,domain,symptoms_exam,Review the symptom and examination findings that the model weighted most strongly.
+278,High,symptoms_exam,False,tier,,Prioritise clinical review of this patient.
+278,High,symptoms_exam,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+278,High,symptoms_exam,False,domain,symptoms_exam,Review the symptom and examination findings that the model weighted most strongly.
+279,High,demographics,False,tier,,Prioritise clinical review of this patient.
+279,High,demographics,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+279,High,demographics,False,domain,demographics,Review the demographic and risk-factor inputs that the model weighted most strongly.
+280,Moderate,lab_echo,False,tier,,Review the clinical picture and consider whether additional information would change the assessment.
+280,Moderate,lab_echo,False,tier,,Record that the model placed this patient in the Moderate tier.
+280,Moderate,lab_echo,False,domain,lab_echo,Review the laboratory and echocardiographic values that the model weighted most strongly.
+281,High,symptoms_exam,False,tier,,Prioritise clinical review of this patient.
+281,High,symptoms_exam,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+281,High,symptoms_exam,False,domain,symptoms_exam,Review the symptom and examination findings that the model weighted most strongly.
+282,High,symptoms_exam,False,tier,,Prioritise clinical review of this patient.
+282,High,symptoms_exam,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+282,High,symptoms_exam,False,domain,symptoms_exam,Review the symptom and examination findings that the model weighted most strongly.
+283,High,demographics,False,tier,,Prioritise clinical review of this patient.
+283,High,demographics,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+283,High,demographics,False,domain,demographics,Review the demographic and risk-factor inputs that the model weighted most strongly.
+284,High,symptoms_exam,True,tier,,Prioritise clinical review of this patient.
+284,High,symptoms_exam,True,tier,,Review the factors that raised the model output and check them against the clinical record.
+284,High,symptoms_exam,True,domain,symptoms_exam,Review the symptom and examination findings that the model weighted most strongly.
+284,High,symptoms_exam,True,uncertain,,The conformal prediction set is uncertain; consider whether more information is needed before relying on the model output.
+285,Low,demographics,False,tier,,Low model risk does not exclude disease; continue routine clinical assessment.
+285,Low,demographics,False,tier,,Record that the model placed this patient in the Low tier.
+285,Low,demographics,False,domain,demographics,Review the demographic and risk-factor inputs that the model weighted most strongly.
+286,Moderate,lab_echo,True,tier,,Review the clinical picture and consider whether additional information would change the assessment.
+286,Moderate,lab_echo,True,tier,,Record that the model placed this patient in the Moderate tier.
+286,Moderate,lab_echo,True,domain,lab_echo,Review the laboratory and echocardiographic values that the model weighted most strongly.
+286,Moderate,lab_echo,True,uncertain,,The conformal prediction set is uncertain; consider whether more information is needed before relying on the model output.
+287,Moderate,demographics,False,tier,,Review the clinical picture and consider whether additional information would change the assessment.
+287,Moderate,demographics,False,tier,,Record that the model placed this patient in the Moderate tier.
+287,Moderate,demographics,False,domain,demographics,Review the demographic and risk-factor inputs that the model weighted most strongly.
+288,Moderate,symptoms_exam,True,tier,,Review the clinical picture and consider whether additional information would change the assessment.
+288,Moderate,symptoms_exam,True,tier,,Record that the model placed this patient in the Moderate tier.
+288,Moderate,symptoms_exam,True,domain,symptoms_exam,Review the symptom and examination findings that the model weighted most strongly.
+288,Moderate,symptoms_exam,True,uncertain,,The conformal prediction set is uncertain; consider whether more information is needed before relying on the model output.
+289,Moderate,symptoms_exam,True,tier,,Review the clinical picture and consider whether additional information would change the assessment.
+289,Moderate,symptoms_exam,True,tier,,Record that the model placed this patient in the Moderate tier.
+289,Moderate,symptoms_exam,True,domain,symptoms_exam,Review the symptom and examination findings that the model weighted most strongly.
+289,Moderate,symptoms_exam,True,uncertain,,The conformal prediction set is uncertain; consider whether more information is needed before relying on the model output.
+290,Moderate,lab_echo,True,tier,,Review the clinical picture and consider whether additional information would change the assessment.
+290,Moderate,lab_echo,True,tier,,Record that the model placed this patient in the Moderate tier.
+290,Moderate,lab_echo,True,domain,lab_echo,Review the laboratory and echocardiographic values that the model weighted most strongly.
+290,Moderate,lab_echo,True,uncertain,,The conformal prediction set is uncertain; consider whether more information is needed before relying on the model output.
+291,Moderate,symptoms_exam,False,tier,,Review the clinical picture and consider whether additional information would change the assessment.
+291,Moderate,symptoms_exam,False,tier,,Record that the model placed this patient in the Moderate tier.
+291,Moderate,symptoms_exam,False,domain,symptoms_exam,Review the symptom and examination findings that the model weighted most strongly.
+292,High,lab_echo,True,tier,,Prioritise clinical review of this patient.
+292,High,lab_echo,True,tier,,Review the factors that raised the model output and check them against the clinical record.
+292,High,lab_echo,True,domain,lab_echo,Review the laboratory and echocardiographic values that the model weighted most strongly.
+292,High,lab_echo,True,uncertain,,The conformal prediction set is uncertain; consider whether more information is needed before relying on the model output.
+293,Moderate,symptoms_exam,True,tier,,Review the clinical picture and consider whether additional information would change the assessment.
+293,Moderate,symptoms_exam,True,tier,,Record that the model placed this patient in the Moderate tier.
+293,Moderate,symptoms_exam,True,domain,symptoms_exam,Review the symptom and examination findings that the model weighted most strongly.
+293,Moderate,symptoms_exam,True,uncertain,,The conformal prediction set is uncertain; consider whether more information is needed before relying on the model output.
+294,High,symptoms_exam,False,tier,,Prioritise clinical review of this patient.
+294,High,symptoms_exam,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+294,High,symptoms_exam,False,domain,symptoms_exam,Review the symptom and examination findings that the model weighted most strongly.
+295,High,demographics,False,tier,,Prioritise clinical review of this patient.
+295,High,demographics,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+295,High,demographics,False,domain,demographics,Review the demographic and risk-factor inputs that the model weighted most strongly.
+296,Low,symptoms_exam,True,tier,,Low model risk does not exclude disease; continue routine clinical assessment.
+296,Low,symptoms_exam,True,tier,,Record that the model placed this patient in the Low tier.
+296,Low,symptoms_exam,True,domain,symptoms_exam,Review the symptom and examination findings that the model weighted most strongly.
+296,Low,symptoms_exam,True,uncertain,,The conformal prediction set is uncertain; consider whether more information is needed before relying on the model output.
+297,Low,demographics,False,tier,,Low model risk does not exclude disease; continue routine clinical assessment.
+297,Low,demographics,False,tier,,Record that the model placed this patient in the Low tier.
+297,Low,demographics,False,domain,demographics,Review the demographic and risk-factor inputs that the model weighted most strongly.
+298,High,demographics,False,tier,,Prioritise clinical review of this patient.
+298,High,demographics,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+298,High,demographics,False,domain,demographics,Review the demographic and risk-factor inputs that the model weighted most strongly.
+299,Low,symptoms_exam,False,tier,,Low model risk does not exclude disease; continue routine clinical assessment.
+299,Low,symptoms_exam,False,tier,,Record that the model placed this patient in the Low tier.
+299,Low,symptoms_exam,False,domain,symptoms_exam,Review the symptom and examination findings that the model weighted most strongly.
+300,Moderate,symptoms_exam,True,tier,,Review the clinical picture and consider whether additional information would change the assessment.
+300,Moderate,symptoms_exam,True,tier,,Record that the model placed this patient in the Moderate tier.
+300,Moderate,symptoms_exam,True,domain,symptoms_exam,Review the symptom and examination findings that the model weighted most strongly.
+300,Moderate,symptoms_exam,True,uncertain,,The conformal prediction set is uncertain; consider whether more information is needed before relying on the model output.
+301,Low,symptoms_exam,False,tier,,Low model risk does not exclude disease; continue routine clinical assessment.
+301,Low,symptoms_exam,False,tier,,Record that the model placed this patient in the Low tier.
+301,Low,symptoms_exam,False,domain,symptoms_exam,Review the symptom and examination findings that the model weighted most strongly.
+302,High,lab_echo,False,tier,,Prioritise clinical review of this patient.
+302,High,lab_echo,False,tier,,Review the factors that raised the model output and check them against the clinical record.
+302,High,lab_echo,False,domain,lab_echo,Review the laboratory and echocardiographic values that the model weighted most strongly.

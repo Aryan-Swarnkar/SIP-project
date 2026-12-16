@@ -1,0 +1,6 @@
+model,model_label,comparison,difference,ci_low,ci_high,bootstrap_p,valid_draws,nb_mean,nb_t,nb_p,verdict,note
+random_forest,RandomForest,RandomForest minus LogReg,-0.004335888,-0.023424419,0.013762242,0.581418581,1000,-0.012328207,-1.696583233,0.102709669,no clear difference,25-fold repeated CV; NB treats folds as resampled units
+xgboost,XGBoost,XGBoost minus LogReg,-0.018622818,-0.038387818,0.000472883,0.069930070,1000,-0.023696749,-2.625888360,0.014810115,no clear difference,25-fold repeated CV; NB treats folds as resampled units
+svm,SVM (RBF),SVM (RBF) minus LogReg,0.002694764,-0.006928312,0.011910173,0.581418581,1000,-0.006693750,-1.615557223,0.119261263,no clear difference,25-fold repeated CV; NB treats folds as resampled units
+lightgbm,LightGBM,LightGBM minus LogReg,-0.016845466,-0.040935531,0.003295641,0.131868132,1000,-0.023585789,-2.617078089,0.015108972,no clear difference,25-fold repeated CV; NB treats folds as resampled units
+stack,Four-domain stack,Four-domain stack minus LogReg,-0.012011494,-0.025944629,0.000419537,0.063936064,1000,-0.017177935,-2.906657053,0.007738103,no clear difference,25-fold repeated CV; NB treats folds as resampled units

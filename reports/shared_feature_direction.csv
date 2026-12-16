@@ -1,0 +1,26 @@
+dataset,cohort,site,feature,feature_label,reliable,note,n,n_valid,n_missing,auc,direction,direction_sign,high_definition,n_high,rate_high,n_low,rate_low,rate_difference,disease_rate,opposite_to_zas
+ZAS,ZAS,zas,age,age,True,,303,303,0,0.723898,higher -> higher CAD,1,above median (58.0),148,0.864865,155,0.567742,0.297123,0.712871,False
+ZAS,ZAS,zas,sex,sex (male=1),True,,303,303,0,0.536558,higher -> higher CAD,1,1 vs 0,176,0.738636,127,0.677165,0.061471,0.712871,False
+ZAS,ZAS,zas,sbp,systolic BP,True,,303,303,0,0.661398,higher -> higher CAD,1,above median (130.0),106,0.820755,197,0.654822,0.165932,0.712871,False
+ZAS,ZAS,zas,high_fbs,high fasting sugar,True,,303,303,0,0.606960,higher -> higher CAD,1,1 vs 0,88,0.863636,215,0.651163,0.212474,0.712871,False
+ZAS,ZAS,zas,typical_cp,typical chest pain,True,,303,303,0,0.799010,higher -> higher CAD,1,1 vs 0,164,0.939024,139,0.446043,0.492981,0.712871,False
+HD: cleveland,HD,cleveland,age,age,True,,303,303,0,0.637020,higher -> higher CAD,1,above median (56.0),141,0.595745,162,0.339506,0.256239,0.458746,False
+HD: cleveland,HD,cleveland,sex,sex (male=1),True,,303,303,0,0.629584,higher -> higher CAD,1,1 vs 0,206,0.553398,97,0.257732,0.295666,0.458746,False
+HD: cleveland,HD,cleveland,sbp,systolic BP,True,,303,303,0,0.574048,higher -> higher CAD,1,above median (130.0),132,0.515152,171,0.415205,0.099947,0.458746,False
+HD: cleveland,HD,cleveland,high_fbs,high fasting sugar,True,,303,303,0,0.509015,higher -> higher CAD,1,1 vs 0,45,0.488889,258,0.453488,0.035401,0.458746,False
+HD: cleveland,HD,cleveland,typical_cp,typical chest pain,True,,303,303,0,0.476399,higher -> lower CAD,-1,1 vs 0,23,0.304348,280,0.471429,-0.167081,0.458746,True
+HD: hungarian,HD,hungarian,age,age,True,,294,294,0,0.586762,higher -> higher CAD,1,above median (49.0),133,0.406015,161,0.322981,0.083034,0.360544,False
+HD: hungarian,HD,hungarian,sex,sex (male=1),True,,294,294,0,0.626907,higher -> higher CAD,1,1 vs 0,213,0.441315,81,0.148148,0.293166,0.360544,False
+HD: hungarian,HD,hungarian,sbp,systolic BP,True,,294,293,1,0.585814,higher -> higher CAD,1,above median (130.0),121,0.454545,172,0.296512,0.158034,0.360544,False
+HD: hungarian,HD,hungarian,high_fbs,high fasting sugar,True,,294,286,8,0.543269,higher -> higher CAD,1,1 vs 0,20,0.650000,266,0.342105,0.307895,0.360544,False
+HD: hungarian,HD,hungarian,typical_cp,typical chest pain,True,,294,294,0,0.500251,higher -> higher CAD,1,1 vs 0,11,0.363636,283,0.360424,0.003212,0.360544,False
+HD: switzerland,HD,switzerland,age,age,False,Switzerland has only 8 normal patients; estimates are unstable.,123,123,0,0.541304,higher -> higher CAD,1,above median (56.0),60,0.966667,63,0.904762,0.061905,0.934959,False
+HD: switzerland,HD,switzerland,sex,sex (male=1),False,Switzerland has only 8 normal patients; estimates are unstable.,123,123,0,0.456522,higher -> lower CAD,-1,1 vs 0,113,0.929204,10,1.000000,-0.070796,0.934959,True
+HD: switzerland,HD,switzerland,sbp,systolic BP,False,Switzerland has only 8 normal patients; estimates are unstable.,123,121,2,0.552544,higher -> higher CAD,1,above median (125.0),60,0.933333,61,0.934426,-0.001093,0.934959,False
+HD: switzerland,HD,switzerland,high_fbs,high fasting sugar,False,Switzerland has only 8 normal patients; estimates are unstable. Only 48 rows have non-missing FBS.,123,48,75,0.553191,higher -> higher CAD,1,1 vs 0,5,1.000000,43,0.976744,0.023256,0.934959,False
+HD: switzerland,HD,switzerland,typical_cp,typical chest pain,False,Switzerland has only 8 normal patients; estimates are unstable.,123,123,0,0.517391,higher -> higher CAD,1,1 vs 0,4,1.000000,119,0.932773,0.067227,0.934959,False
+HD: va,HD,va,age,age,True,,200,200,0,0.596657,higher -> higher CAD,1,above median (60.0),93,0.795699,107,0.700935,0.094764,0.745000,False
+HD: va,HD,va,sex,sex (male=1),True,,200,200,0,0.519345,higher -> higher CAD,1,1 vs 0,194,0.752577,6,0.500000,0.252577,0.745000,False
+HD: va,HD,va,sbp,systolic BP,True,,200,143,57,0.601633,higher -> higher CAD,1,above median (130.0),70,0.828571,73,0.726027,0.102544,0.745000,False
+HD: va,HD,va,high_fbs,high fasting sugar,True,,200,193,7,0.548811,higher -> higher CAD,1,1 vs 0,68,0.794118,125,0.712000,0.082118,0.745000,False
+HD: va,HD,va,typical_cp,typical chest pain,True,,200,200,0,0.487367,higher -> lower CAD,-1,1 vs 0,8,0.625000,192,0.750000,-0.125000,0.745000,True

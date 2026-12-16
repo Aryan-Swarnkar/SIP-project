@@ -1,0 +1,17 @@
+feature_set,site,stage,n,n_events,coverage,coverage_low,coverage_high,mean_set_size,q_hat,n_repeats,reliable
+core5_stt,cleveland,before_local_calibration,303,139,0.900990099,0.862176237,0.929763681,1.811881188,0.659814807,1,True
+core5_stt,cleveland,after_local_calibration,243,111,0.920905350,0.814506173,1.000000000,1.743374486,,200,True
+core5_stt,hungarian,before_local_calibration,294,106,0.952380952,0.921667162,0.971425428,1.877551020,0.659814807,1,True
+core5_stt,hungarian,after_local_calibration,236,85,0.936292373,0.838877119,1.000000000,1.800974576,,200,True
+core5_stt,switzerland,before_local_calibration,123,115,0.975609756,0.930740404,0.991670936,1.747967480,0.659814807,1,False
+core5_stt,switzerland,after_local_calibration,99,93,0.968838384,0.878535354,1.000000000,1.683787879,,200,False
+core5_stt,va,before_local_calibration,200,149,0.890000000,0.839073090,0.926227555,1.490000000,0.659814807,1,True
+core5_stt,va,after_local_calibration,160,119,0.931406250,0.831250000,1.000000000,1.690531250,,200,True
+core5,cleveland,before_local_calibration,303,139,0.871287129,0.828881719,0.904395983,1.613861386,0.704120473,1,True
+core5,cleveland,after_local_calibration,243,111,0.918065844,0.810596708,0.995884774,1.725905350,,200,True
+core5,hungarian,before_local_calibration,294,106,0.891156463,0.850383572,0.921839344,1.551020408,0.704120473,1,True
+core5,hungarian,after_local_calibration,236,85,0.930169492,0.843114407,1.000000000,1.752902542,,200,True
+core5,switzerland,before_local_calibration,123,115,0.813008130,0.735015410,0.872041626,1.691056911,0.704120473,1,False
+core5,switzerland,after_local_calibration,99,93,0.972575758,0.888888889,1.000000000,1.640101010,,200,False
+core5,va,before_local_calibration,200,149,0.940000000,0.898068307,0.965347806,1.720000000,0.704120473,1,True
+core5,va,after_local_calibration,160,119,0.928781250,0.831093750,1.000000000,1.678312500,,200,True

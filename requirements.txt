@@ -13,3 +13,8 @@ requests
 # Not in the original list but required: the UCI 411 data ships as .xlsx and
 # pandas needs openpyxl to read it.
 openpyxl
+# Stage 6: comparison models, demo API and test client.
+lightgbm
+fastapi
+uvicorn
+httpx

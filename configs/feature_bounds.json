@@ -1,0 +1,580 @@
+{
+  "features": [
+    {
+      "kind": "numeric",
+      "max": 86.0,
+      "mean": 58.897689768976896,
+      "median": 58.0,
+      "min": 30.0,
+      "n_missing": 0,
+      "name": "Age",
+      "used_in_model": true
+    },
+    {
+      "kind": "numeric",
+      "max": 120.0,
+      "mean": 73.83168316831683,
+      "median": 74.0,
+      "min": 48.0,
+      "n_missing": 0,
+      "name": "Weight",
+      "used_in_model": true
+    },
+    {
+      "kind": "numeric",
+      "max": 188.0,
+      "mean": 164.7161716171617,
+      "median": 165.0,
+      "min": 140.0,
+      "n_missing": 0,
+      "name": "Length",
+      "used_in_model": true
+    },
+    {
+      "categories": [
+        "Fmale",
+        "Male"
+      ],
+      "kind": "categorical",
+      "mode": "Male",
+      "n_missing": 0,
+      "name": "Sex",
+      "used_in_model": true
+    },
+    {
+      "kind": "numeric",
+      "max": 40.90065778377467,
+      "mean": 27.248338858149047,
+      "median": 26.775510204081634,
+      "min": 18.115412710007302,
+      "n_missing": 0,
+      "name": "BMI",
+      "used_in_model": true
+    },
+    {
+      "kind": "numeric",
+      "max": 1.0,
+      "mean": 0.297029702970297,
+      "median": 0.0,
+      "min": 0.0,
+      "n_missing": 0,
+      "name": "DM",
+      "used_in_model": true
+    },
+    {
+      "kind": "numeric",
+      "max": 1.0,
+      "mean": 0.5907590759075908,
+      "median": 1.0,
+      "min": 0.0,
+      "n_missing": 0,
+      "name": "HTN",
+      "used_in_model": true
+    },
+    {
+      "kind": "numeric",
+      "max": 1.0,
+      "mean": 0.2079207920792079,
+      "median": 0.0,
+      "min": 0.0,
+      "n_missing": 0,
+      "name": "Current Smoker",
+      "used_in_model": true
+    },
+    {
+      "kind": "numeric",
+      "max": 1.0,
+      "mean": 0.033003300330033,
+      "median": 0.0,
+      "min": 0.0,
+      "n_missing": 0,
+      "name": "EX-Smoker",
+      "used_in_model": true
+    },
+    {
+      "kind": "numeric",
+      "max": 1.0,
+      "mean": 0.15841584158415842,
+      "median": 0.0,
+      "min": 0.0,
+      "n_missing": 0,
+      "name": "FH",
+      "used_in_model": true
+    },
+    {
+      "categories": [
+        "N",
+        "Y"
+      ],
+      "kind": "categorical",
+      "mode": "Y",
+      "n_missing": 0,
+      "name": "Obesity",
+      "used_in_model": true
+    },
+    {
+      "categories": [
+        "N",
+        "Y"
+      ],
+      "kind": "categorical",
+      "mode": "N",
+      "n_missing": 0,
+      "name": "CRF",
+      "used_in_model": true
+    },
+    {
+      "categories": [
+        "N",
+        "Y"
+      ],
+      "kind": "categorical",
+      "mode": "N",
+      "n_missing": 0,
+      "name": "CVA",
+      "used_in_model": true
+    },
+    {
+      "categories": [
+        "N",
+        "Y"
+      ],
+      "kind": "categorical",
+      "mode": "N",
+      "n_missing": 0,
+      "name": "Airway disease",
+      "used_in_model": true
+    },
+    {
+      "categories": [
+        "N",
+        "Y"
+      ],
+      "kind": "categorical",
+      "mode": "N",
+      "n_missing": 0,
+      "name": "Thyroid Disease",
+      "used_in_model": true
+    },
+    {
+      "categories": [
+        "N",
+        "Y"
+      ],
+      "kind": "categorical",
+      "mode": "N",
+      "n_missing": 0,
+      "name": "CHF",
+      "used_in_model": true
+    },
+    {
+      "categories": [
+        "N",
+        "Y"
+      ],
+      "kind": "categorical",
+      "mode": "N",
+      "n_missing": 0,
+      "name": "DLP",
+      "used_in_model": true
+    },
+    {
+      "kind": "numeric",
+      "max": 190.0,
+      "mean": 129.55445544554456,
+      "median": 130.0,
+      "min": 90.0,
+      "n_missing": 0,
+      "name": "BP",
+      "used_in_model": true
+    },
+    {
+      "kind": "numeric",
+      "max": 110.0,
+      "mean": 75.14191419141915,
+      "median": 70.0,
+      "min": 50.0,
+      "n_missing": 0,
+      "name": "PR",
+      "used_in_model": true
+    },
+    {
+      "kind": "numeric",
+      "max": 1.0,
+      "mean": 0.039603960396039604,
+      "median": 0.0,
+      "min": 0.0,
+      "n_missing": 0,
+      "name": "Edema",
+      "used_in_model": true
+    },
+    {
+      "categories": [
+        "N",
+        "Y"
+      ],
+      "kind": "categorical",
+      "mode": "N",
+      "n_missing": 0,
+      "name": "Weak Peripheral Pulse",
+      "used_in_model": true
+    },
+    {
+      "categories": [
+        "N",
+        "Y"
+      ],
+      "kind": "categorical",
+      "mode": "N",
+      "n_missing": 0,
+      "name": "Lung rales",
+      "used_in_model": true
+    },
+    {
+      "categories": [
+        "N",
+        "Y"
+      ],
+      "kind": "categorical",
+      "mode": "N",
+      "n_missing": 0,
+      "name": "Systolic Murmur",
+      "used_in_model": true
+    },
+    {
+      "categories": [
+        "N",
+        "Y"
+      ],
+      "kind": "categorical",
+      "mode": "N",
+      "n_missing": 0,
+      "name": "Diastolic Murmur",
+      "used_in_model": true
+    },
+    {
+      "kind": "numeric",
+      "max": 1.0,
+      "mean": 0.5412541254125413,
+      "median": 1.0,
+      "min": 0.0,
+      "n_missing": 0,
+      "name": "Typical Chest Pain",
+      "used_in_model": true
+    },
+    {
+      "categories": [
+        "N",
+        "Y"
+      ],
+      "kind": "categorical",
+      "mode": "N",
+      "n_missing": 0,
+      "name": "Dyspnea",
+      "used_in_model": true
+    },
+    {
+      "kind": "numeric",
+      "max": 3.0,
+      "mean": 0.6633663366336634,
+      "median": 0.0,
+      "min": 0.0,
+      "n_missing": 0,
+      "name": "Function Class",
+      "used_in_model": true
+    },
+    {
+      "categories": [
+        "N",
+        "Y"
+      ],
+      "kind": "categorical",
+      "mode": "N",
+      "n_missing": 0,
+      "name": "Atypical",
+      "used_in_model": true
+    },
+    {
+      "categories": [
+        "N",
+        "Y"
+      ],
+      "kind": "categorical",
+      "mode": "N",
+      "n_missing": 0,
+      "name": "Nonanginal",
+      "used_in_model": true
+    },
+    {
+      "categories": [
+        "N"
+      ],
+      "kind": "categorical",
+      "mode": "N",
+      "n_missing": 0,
+      "name": "Exertional CP",
+      "used_in_model": false
+    },
+    {
+      "categories": [
+        "N",
+        "Y"
+      ],
+      "kind": "categorical",
+      "mode": "N",
+      "n_missing": 0,
+      "name": "LowTH Ang",
+      "used_in_model": true
+    },
+    {
+      "kind": "numeric",
+      "max": 1.0,
+      "mean": 0.052805280528052806,
+      "median": 0.0,
+      "min": 0.0,
+      "n_missing": 0,
+      "name": "Q Wave",
+      "used_in_model": true
+    },
+    {
+      "kind": "numeric",
+      "max": 1.0,
+      "mean": 0.0462046204620462,
+      "median": 0.0,
+      "min": 0.0,
+      "n_missing": 0,
+      "name": "St Elevation",
+      "used_in_model": true
+    },
+    {
+      "kind": "numeric",
+      "max": 1.0,
+      "mean": 0.23432343234323433,
+      "median": 0.0,
+      "min": 0.0,
+      "n_missing": 0,
+      "name": "St Depression",
+      "used_in_model": true
+    },
+    {
+      "kind": "numeric",
+      "max": 1.0,
+      "mean": 0.297029702970297,
+      "median": 0.0,
+      "min": 0.0,
+      "n_missing": 0,
+      "name": "Tinversion",
+      "used_in_model": true
+    },
+    {
+      "categories": [
+        "N",
+        "Y"
+      ],
+      "kind": "categorical",
+      "mode": "N",
+      "n_missing": 0,
+      "name": "LVH",
+      "used_in_model": true
+    },
+    {
+      "categories": [
+        "N",
+        "Y"
+      ],
+      "kind": "categorical",
+      "mode": "N",
+      "n_missing": 0,
+      "name": "Poor R Progression",
+      "used_in_model": true
+    },
+    {
+      "categories": [
+        "LBBB",
+        "N",
+        "RBBB"
+      ],
+      "kind": "categorical",
+      "mode": "N",
+      "n_missing": 0,
+      "name": "BBB",
+      "used_in_model": true
+    },
+    {
+      "kind": "numeric",
+      "max": 400.0,
+      "mean": 119.18481848184818,
+      "median": 98.0,
+      "min": 62.0,
+      "n_missing": 0,
+      "name": "FBS",
+      "used_in_model": true
+    },
+    {
+      "kind": "numeric",
+      "max": 2.2,
+      "mean": 1.0556105610561057,
+      "median": 1.0,
+      "min": 0.5,
+      "n_missing": 0,
+      "name": "CR",
+      "used_in_model": true
+    },
+    {
+      "kind": "numeric",
+      "max": 1050.0,
+      "mean": 150.34323432343234,
+      "median": 122.0,
+      "min": 37.0,
+      "n_missing": 0,
+      "name": "TG",
+      "used_in_model": true
+    },
+    {
+      "kind": "numeric",
+      "max": 232.0,
+      "mean": 104.64356435643565,
+      "median": 100.0,
+      "min": 18.0,
+      "n_missing": 0,
+      "name": "LDL",
+      "used_in_model": true
+    },
+    {
+      "kind": "numeric",
+      "max": 111.0,
+      "mean": 40.23399339933993,
+      "median": 39.0,
+      "min": 15.9,
+      "n_missing": 0,
+      "name": "HDL",
+      "used_in_model": true
+    },
+    {
+      "kind": "numeric",
+      "max": 52.0,
+      "mean": 17.501650165016503,
+      "median": 16.0,
+      "min": 6.0,
+      "n_missing": 0,
+      "name": "BUN",
+      "used_in_model": true
+    },
+    {
+      "kind": "numeric",
+      "max": 90.0,
+      "mean": 19.462046204620464,
+      "median": 15.0,
+      "min": 1.0,
+      "n_missing": 0,
+      "name": "ESR",
+      "used_in_model": true
+    },
+    {
+      "kind": "numeric",
+      "max": 17.6,
+      "mean": 13.153465346534654,
+      "median": 13.2,
+      "min": 8.9,
+      "n_missing": 0,
+      "name": "HB",
+      "used_in_model": true
+    },
+    {
+      "kind": "numeric",
+      "max": 6.6,
+      "mean": 4.230693069306931,
+      "median": 4.2,
+      "min": 3.0,
+      "n_missing": 0,
+      "name": "K",
+      "used_in_model": true
+    },
+    {
+      "kind": "numeric",
+      "max": 156.0,
+      "mean": 140.996699669967,
+      "median": 141.0,
+      "min": 128.0,
+      "n_missing": 0,
+      "name": "Na",
+      "used_in_model": true
+    },
+    {
+      "kind": "numeric",
+      "max": 18000.0,
+      "mean": 7562.046204620462,
+      "median": 7100.0,
+      "min": 3700.0,
+      "n_missing": 0,
+      "name": "WBC",
+      "used_in_model": true
+    },
+    {
+      "kind": "numeric",
+      "max": 60.0,
+      "mean": 32.399339933993396,
+      "median": 32.0,
+      "min": 7.0,
+      "n_missing": 0,
+      "name": "Lymph",
+      "used_in_model": true
+    },
+    {
+      "kind": "numeric",
+      "max": 89.0,
+      "mean": 60.148514851485146,
+      "median": 60.0,
+      "min": 32.0,
+      "n_missing": 0,
+      "name": "Neut",
+      "used_in_model": true
+    },
+    {
+      "kind": "numeric",
+      "max": 742.0,
+      "mean": 221.4884488448845,
+      "median": 210.0,
+      "min": 25.0,
+      "n_missing": 0,
+      "name": "PLT",
+      "used_in_model": true
+    },
+    {
+      "kind": "numeric",
+      "max": 60.0,
+      "mean": 47.23102310231023,
+      "median": 50.0,
+      "min": 15.0,
+      "n_missing": 0,
+      "name": "EF-TTE",
+      "used_in_model": true
+    },
+    {
+      "kind": "numeric",
+      "max": 4.0,
+      "mean": 0.6204620462046204,
+      "median": 0.0,
+      "min": 0.0,
+      "n_missing": 0,
+      "name": "Region RWMA",
+      "used_in_model": true
+    },
+    {
+      "categories": [
+        "Moderate",
+        "N",
+        "Severe",
+        "mild"
+      ],
+      "kind": "categorical",
+      "mode": "mild",
+      "n_missing": 0,
+      "name": "VHD",
+      "used_in_model": true
+    }
+  ],
+  "n_rows": 303,
+  "note": "Input-validation ranges, not fitted model parameters. Numeric bounds are observed min/max; categorical values are the observed categories. 'used_in_model' is false only for the constant Exertional CP.",
+  "source": "data/processed/zas_clean.csv, all 303 rows"
+}

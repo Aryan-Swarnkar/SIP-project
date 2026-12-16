@@ -1,8 +1,10 @@
 # CARP - Trustworthy Multi-Domain Cardiac Risk Prediction
 
-Implementation of the research brief in `BRIEF.md`, currently through **Stage 4**:
+Implementation of the research brief in `BRIEF.md`, currently through **Stage 5b**:
 Stage 1 setup and audit, Stage 2 nested-CV domain ablation, Stage 3 leakage audit,
-and Stage 4 cross-hospital testing with recalibration.
+Stage 4 cross-hospital testing with recalibration, Stage 5a shared-feature
+direction checks, calibrated risk tiers, and split-conformal uncertainty, and
+Stage 5b SHAP explanations with fold-stability checks.
 
 Main cohort: Z-Alizadeh Sani extension (UCI 411). External cohort: Heart Disease,
 four sites (UCI 45). Task: CAD diagnosis, defined as >=50% angiographic narrowing.
@@ -13,9 +15,9 @@ four sites (UCI 45). Task: CAD diagnosis, defined as >=50% angiographic narrowin
 data/raw/            # untouched downloads (never edited)
 data/processed/      # cleaned modelling tables
 notebooks/           # exploratory work (stages 2+)
-src/                 # data.py, audit.py, versions.py, run_stage1.py, cv.py, stage2.py, stage3.py, shared.py, stage4.py
-configs/             # feature_groups.yaml
-reports/             # audit.md, versions.txt, stage2_*, stage3_*, stage4_*, shared_features.md
+src/                 # data.py, audit.py, versions.py, run_stage1.py, cv.py, stage2.py, stage3.py, shared.py, stage4.py, stage5a.py, stage5b.py
+configs/             # feature_groups.yaml, tiers.yaml
+reports/             # audit.md, versions.txt, stage2_*, stage3_*, stage4_*, stage5_*, stage5b_*, shap_examples.csv, shared_features.md, shared_feature_direction.csv
 reports/figures/     # figures (stages 2+)
 requirements.txt
 README.md
@@ -397,11 +399,336 @@ probability over the 200 repeats.
 | `reports/figures/calibration_by_site.png` | reliability curves by site, before vs after |
 | `reports/figures/predicted_vs_observed.png` | observed vs predicted risk bars by site |
 
+## Stage 5a - Shared-feature direction, risk tiers and conformal uncertainty
+
+Run: `python -m src.stage5a`. Parts 1-2 read only
+`data/processed/zas_clean.csv`; Part 0 also reads `data/processed/hd_clean.csv`.
+Neither processed file is modified. Runtime on this machine: 34 s.
+
+Protocol:
+
+- Part 0 maps both cohorts with `SharedFeatureBuilder(include_stt=False)` and
+  computes the univariate AUC and direction of each core feature independently
+  for ZAS and each HD site. Continuous features are split at the dataset/site
+  median for the descriptive disease-rate columns.
+- Part 1 uses ZAS set D (55 raw features, 54 after the in-pipeline constant
+  drop) and the Stage 2 L2 LogReg pipeline. Outer CV is repeated stratified
+  5-fold x 5 repeats (seed 42). Inside each outer training fold, 25% is held out
+  (stratified) for isotonic calibration, an inner 3-fold `GridSearchCV` selects
+  `C` on the other 75%, and the calibrated model predicts the outer test fold.
+- Tier cutoffs are selected only from the mean calibrated OOF probability per
+  patient (five repeats averaged). The Low cutoff is the highest midpoint whose
+  below-cutoff CAD rate is <=10%; the High cutoff is the lowest midpoint whose
+  above-cutoff rate is >=90%; Moderate is between them.
+- Part 2 uses split conformal prediction on the same 25% calibration sets with
+  `alpha = 0.10`. The scores and prediction sets use the base-model probabilities,
+  because those same calibration rows fitted the isotonic map. This preserves
+  the split-conformal exchangeability guarantee; the isotonic probabilities are
+  used only for the risk tiers.
+- All CIs use 1,000 patient-level bootstrap resamples (clustered by patient for
+  the repeated conformal predictions).
+
+### Part 0 - shared-feature direction
+
+Univariate ROC-AUC against the CAD label:
+
+| dataset | age | sex | systolic BP | high FBS | typical chest pain |
+|---|---:|---:|---:|---:|---:|
+| ZAS | 0.724 | 0.537 | 0.661 | 0.607 | **0.799** |
+| HD: Cleveland | 0.637 | 0.630 | 0.574 | 0.509 | **0.476** |
+| HD: Hungarian | 0.587 | 0.627 | 0.586 | 0.543 | 0.500 |
+| HD: Switzerland | 0.541 | 0.457 | 0.553 | 0.553 | 0.517 |
+| HD: VA | 0.597 | 0.519 | 0.602 | 0.549 | **0.487** |
+
+Typical chest pain, disease rate when present vs absent:
+
+| dataset | n (cp=1) | CAD rate cp=1 | n (cp=0) | CAD rate cp=0 | difference | AUC |
+|---|---:|---:|---:|---:|---:|---:|
+| ZAS | 164 | 0.939 | 139 | 0.446 | +0.493 | 0.799 |
+| HD: Cleveland | 23 | 0.304 | 280 | 0.471 | -0.167 | 0.476 |
+| HD: Hungarian | 11 | 0.364 | 283 | 0.360 | +0.003 | 0.500 |
+| HD: Switzerland | 4 | 1.000 | 119 | 0.933 | +0.067 | 0.517 |
+| HD: VA | 8 | 0.625 | 192 | 0.750 | -0.125 | 0.487 |
+
+**Direction check:** typical chest pain is the only core feature that clearly
+reverses in the larger HD sites (ZAS AUC 0.799, with 93.9% CAD when present vs
+44.6% absent; Cleveland 0.476, 30.4% vs 47.1%; VA 0.487, 62.5% vs 75.0%), while
+sex also dips below 0.5 in Switzerland (0.457), which has only 8 normal patients.
+
+Switzerland's estimates are marked unreliable in the CSV. Its high-FBS AUC also
+uses only 48 non-missing rows. The typical-chest-pain reversal is consistent with
+the definition/case-mix shift already flagged in Stage 4: ZAS has 164/303
+(54.1%) typical chest pain, while HD `cp==1` is only 46/920 (5.0%).
+
+### Part 1 - calibrated risk tiers
+
+Cutoffs selected from mean calibrated OOF probabilities:
+
+- Low: `p < 0.106125`
+- High: `p >= 0.489264`
+- Moderate: in between
+
+| tier | n | CAD | observed CAD rate [95% CI] | mean predicted |
+|---|---:|---:|---:|---:|
+| Low | 34 | 3 | 0.088 [0.000, 0.194] | 0.041 |
+| Moderate | 45 | 11 | 0.244 [0.122, 0.380] | 0.286 |
+| High | 224 | 202 | 0.902 [0.861, 0.939] | 0.907 |
+
+Both rate rules were met and the observed rates rise Low < Moderate < High.
+`configs/tiers.yaml` records the cutoffs and rule flags. The High tier is large
+(224/303) because the cohort prevalence is 71%; the Low tier is small (34).
+`reports/figures/tiers.png` shows the rates with bootstrap CIs.
+
+### Part 2 - split conformal uncertainty
+
+Overall, at `alpha = 0.10`:
+
+- coverage **0.924** [0.900, 0.947];
+- uncertain **0.217** of OOF test predictions [0.180, 0.254];
+- 328 `{both}` and 0 `{empty}` sets; 1,058 `{CAD}` and 129 `{Normal}`;
+- 42.6% of patients had at least one of their five repeats flagged uncertain,
+  and 20.1% were flagged in a majority;
+- accuracy on non-flagged predictions **0.903** [0.873, 0.932] vs **0.857**
+  [0.823, 0.890] on all patients at the calibrated 0.5 threshold. The base-model
+  0.5 threshold gives 0.817 accuracy on all patients.
+
+Coverage and flag rate by subgroup (each patient contributes five predictions):
+
+| subgroup | n patients | n predictions | coverage [95% CI] | uncertain [95% CI] | any-repeat uncertain | accuracy not flagged | accuracy all |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Female | 127 | 635 | 0.929 [0.893, 0.962] | 0.217 [0.164, 0.269] | 0.394 | 0.909 | 0.876 |
+| Male | 176 | 880 | 0.920 [0.885, 0.951] | 0.216 [0.173, 0.264] | 0.449 | 0.899 | 0.843 |
+| age <50 | 58 | 290 | 0.903 [0.841, 0.955] | 0.376 [0.293, 0.462] | 0.655 | 0.845 | 0.790 |
+| age 50-60 | 116 | 580 | 0.950 [0.922, 0.974] | 0.267 [0.210, 0.326] | 0.500 | 0.932 | 0.893 |
+| age >60 | 129 | 645 | 0.910 [0.865, 0.949] | 0.099 [0.062, 0.141] | 0.256 | 0.900 | 0.854 |
+
+Coverage is close to 90% in every subgroup, but the youngest group is flagged
+much more often (37.6% of predictions; 65.5% of patients at least once) and has
+the lowest non-flagged accuracy. The sex groups are similar.
+
+### 5-line plain-English summary
+
+1. Typical chest pain is the core feature that clearly reverses direction:
+   ZAS AUC 0.799 (CAD 93.9% when present vs 44.6% absent), but Cleveland is
+   0.476 (30.4% vs 47.1%) and VA is 0.487; sex also dips below 0.5 only in
+   Switzerland (0.457), which has 8 normal patients.
+2. The OOF tier cutoffs are p < 0.106 for Low and p >= 0.489 for High: 34 Low
+   (8.8% CAD), 45 Moderate (24.4%), and 224 High (90.2%); rates rise
+   Low < Moderate < High.
+3. Split conformal gives 92.4% coverage at alpha=0.10 with 21.7% of OOF test
+   predictions flagged uncertain (42.6% of patients had at least one of five
+   repeats flagged); accuracy is 90.3% on non-flagged predictions vs 85.7% on
+   all.
+4. Coverage is 90.3% for age <50, 95.0% for 50-60, and 91.0% for >60; the
+   uncertain share falls from 37.6% to 26.7% to 9.9%, while sex groups are
+   similar (21.7% female vs 21.6% male).
+5. These tiers and flags come from one 303-patient cohort with 61-row
+   calibration sets; they are descriptive, the tiers are selected on the same
+   OOF data, and the conformal sets use base-model scores because the same rows
+   fitted the isotonic calibrator. External validation is still required.
+
+### Outputs
+
+| file | contents |
+|---|---|
+| `reports/shared_feature_direction.csv` | 25 rows: 5 core features x ZAS/4 HD sites, AUC, direction, rates, reliability |
+| `reports/stage5_oof.csv` | 1,515 rows: calibrated and uncalibrated OOF probabilities, conformal sets, fold metadata |
+| `configs/tiers.yaml` | Low/High cutoffs, rule flags, tier sizes and rates |
+| `reports/stage5_conformal.csv` | overall, sex and age-band coverage/flag/accuracy summaries with bootstrap CIs |
+| `reports/figures/tiers.png` | observed CAD rate by tier with 95% CIs |
+| `reports/figures/conformal_coverage.png` | coverage and uncertain share by subgroup |
+
+Caveats: the tier rates are apparent because the cutoffs were selected on the
+same OOF predictions; they are not an independent validation. Isotonic
+calibration uses only 61 rows per fold, so calibrated probabilities are coarse
+(many are exactly 0 or 1). The conformal guarantee is marginal over patients and
+calibration draws; the subgroup intervals are descriptive, and the high flag
+rate in patients under 50 is not by itself evidence of a fairness problem. No
+external cohort was used for fitting, tiers or conformal estimation; the HD sites
+appear only in the Part 0 direction diagnostic.
+
+## Stage 5b - SHAP explanations and stability
+
+Run: `python -m src.stage5b`. Reads `data/processed/zas_clean.csv`,
+`configs/feature_groups.yaml`, `configs/tiers.yaml` and, only to choose the two
+examples, `reports/stage5_oof.csv`. The processed CSV is not modified. Runtime on
+this machine: 111 s.
+
+Protocol:
+
+- ZAS set D (55 raw features, 54 effective after the in-pipeline constant drop)
+  and the Stage 2 model definitions. Outer CV is repeated stratified 5-fold x 5
+  repeats (seed 42). Inside each outer training fold, a 3-fold `GridSearchCV`
+  selects LogReg `C` or RandomForest `max_depth` on ROC-AUC, exactly as in Stage 2.
+- The selected pipeline is refit on the outer training rows, and SHAP is computed
+  only on that fold's outer test rows. LogReg uses `shap.LinearExplainer` on the
+  transformed features with the full outer-training matrix as background, so the
+  values are exact and in log-odds. RandomForest uses `shap.TreeExplainer` and the
+  positive (CAD) class, so its values are in probability.
+- One-hot SHAP values are summed back to the original feature before any absolute
+  value or ranking. Each fold contributes one importance per feature, defined as
+  the mean |SHAP| over its test rows. Additivity held in all 50 fold-model fits
+  (maximum gap 1.8e-15).
+- Stability over the 25 folds uses pairwise Spearman correlation of the 54-feature
+  importance rankings (all 300 fold pairs), pairwise top-10 Jaccard overlap, and
+  per-feature top-10 frequency. Intervals are 2.5-97.5 percentiles across folds,
+  not population confidence intervals.
+- Domain shares use `configs/feature_groups.yaml` and are computed per fold, then
+  averaged. Example patients come from repeat 0 of `reports/stage5_oof.csv`: the
+  highest-probability High-tier patient with a `{CAD}` set, and the `{both}`
+  patient closest to p=0.5.
+
+### Stability of feature importance
+
+| model | mean pairwise Spearman [min, max] | mean top-10 Jaccard [min, max] |
+|---|---:|---:|
+| LogisticRegression | 0.887 [0.777, 0.964] | 0.618 [0.429, 1.000] |
+| RandomForest | 0.938 [0.891, 0.974] | 0.734 [0.429, 1.000] |
+
+The leading features are much more stable than these averages suggest. Six
+LogReg features are in the top 10 in all 25 folds (typical chest pain, age, region
+RWMA, hypertension, diabetes, T inversion), but TG (11 folds), FH (12), dyspnea
+(7) and EF-TTE (14) move in and out. RandomForest has typical chest pain,
+atypical pain, age, EF-TTE and region RWMA in all 25 folds and hypertension in 24,
+but TG (13), BP (14), ESR (11), T inversion (9), diabetes (8) and dyspnea (1) are
+unstable. Both models reorder the lower half of the ranking across repeats, hence
+the minimum Jaccard of 0.429.
+
+### Top features by mean |SHAP|
+
+LogisticRegression (log-odds SHAP):
+
+| rank | feature | domain | mean \|SHAP\| [95% interval] | top-10 folds |
+|---:|---|---|---:|---:|
+| 1 | Typical Chest Pain | Symptoms/exam | 0.548 [0.289, 0.911] | 25 |
+| 2 | Age | Demographics | 0.301 [0.136, 0.585] | 25 |
+| 3 | Region RWMA | Lab/echo | 0.249 [0.111, 0.476] | 25 |
+| 4 | HTN | Demographics | 0.238 [0.120, 0.422] | 25 |
+| 5 | DM | Demographics | 0.230 [0.115, 0.466] | 25 |
+| 6 | Tinversion | ECG | 0.214 [0.097, 0.412] | 25 |
+| 7 | TG | Lab/echo | 0.143 [0.046, 0.349] | 11 |
+| 8 | FH | Demographics | 0.135 [0.023, 0.334] | 12 |
+| 9 | Dyspnea | Symptoms/exam | 0.123 [0.030, 0.324] | 7 |
+| 10 | EF-TTE | Lab/echo | 0.123 [0.055, 0.268] | 14 |
+
+RandomForest (probability SHAP):
+
+| rank | feature | domain | mean \|SHAP\| [95% interval] | top-10 folds |
+|---:|---|---|---:|---:|
+| 1 | Typical Chest Pain | Symptoms/exam | 0.070 [0.056, 0.084] | 25 |
+| 2 | Atypical | Symptoms/exam | 0.069 [0.054, 0.088] | 25 |
+| 3 | Age | Demographics | 0.033 [0.024, 0.045] | 25 |
+| 4 | EF-TTE | Lab/echo | 0.032 [0.018, 0.046] | 25 |
+| 5 | Region RWMA | Lab/echo | 0.024 [0.019, 0.030] | 25 |
+| 6 | HTN | Demographics | 0.020 [0.014, 0.027] | 24 |
+| 7 | Nonanginal | Symptoms/exam | 0.018 [0.013, 0.033] | 22 |
+| 8 | FBS | Lab/echo | 0.018 [0.010, 0.026] | 22 |
+| 9 | TG | Lab/echo | 0.016 [0.009, 0.024] | 13 |
+| 10 | BP | Symptoms/exam | 0.015 [0.009, 0.022] | 14 |
+
+### Domain share of total mean |SHAP|
+
+| domain | features | LogReg share [95% interval] | RandomForest share [95% interval] |
+|---|---:|---:|---:|
+| Demographics | 17 | 30.0% [26.2, 35.4] | 20.1% [17.0, 23.0] |
+| Symptoms/exam | 13 | 28.4% [24.5, 31.5] | 41.2% [38.2, 45.9] |
+| ECG | 7 | 11.2% [9.8, 12.5] | 4.4% [3.0, 5.7] |
+| Lab/echo | 17 | 30.5% [27.4, 36.1] | 34.4% [30.1, 38.1] |
+
+Shares sum to 1 within each model and fold. LogReg is nearly even across
+demographics, symptoms/exam and lab/echo, while RandomForest leans heavily on
+symptoms/exam. ECG has only 7 features and a small share, but T inversion is a
+top-10 LogReg feature. These are attribution shares, not ablation gains: the
+domain-level result remains the Stage 2 ablation.
+
+### Model agreement
+
+The overall importance rankings have Spearman **0.792** and top-10 Jaccard
+**0.429**. Six features are in both top-10 lists: typical chest pain (rank 1 in
+both), age (2 and 3), region RWMA (3 and 5), hypertension (4 and 6), TG (7 and 9)
+and EF-TTE (10 and 4). LogReg alone adds diabetes, T inversion, FH and dyspnea;
+RandomForest alone adds atypical pain, non-anginal pain, FBS and BP. The models
+therefore agree on the leading symptom, age, wall motion, hypertension and EF
+signal, and disagree mainly on chest-pain granularity and metabolic features.
+
+### Example patients
+
+Both examples come from repeat 0. Row **1** is the highest-probability High-tier
+patient with a `{CAD}` set (fold 4, calibrated p=1.000). LogReg is pushed up
+mainly by region RWMA (+1.757), typical chest pain (+0.858), TG (+0.786) and T
+inversion (+0.754) in log-odds; RandomForest by typical chest pain (+0.039),
+region RWMA (+0.037) and atypical pain (+0.032) in probability. Row **43** is the
+`{both}` patient closest to p=0.5 (fold 2, calibrated p=0.500). Its LogReg
+contributions nearly cancel: typical chest pain -0.373 and K -0.209 against
+region RWMA +0.197 and ST depression +0.160; RandomForest also has atypical pain
+-0.091 against region RWMA +0.088. The top 8 contributions per patient and model
+are in `reports/shap_examples.csv`; no other patient identifiers are reported.
+
+### Sanity check
+
+The top 10 are clinically plausible in both models. Typical chest pain is first
+in both, with age, region RWMA, hypertension, diabetes, T inversion, EF-TTE,
+dyspnea, lipids and family history appearing for LogReg; RandomForest adds the
+other chest-pain categories, FBS and BP. No ID-like, constant, mostly-missing or
+leak-like column appears anywhere among the 54 effective features; `Exertional CP`
+is excluded because it is constant. Two cautions: chest-pain categories can have
+opposite SHAP signs in different patients, and region RWMA is an echocardiographic
+wall-motion abnormality that is close to disease severity, although it is not an
+angiographic lesion label.
+
+### 5-line plain-English summary
+
+1. SHAP was computed on all 1,515 outer-test rows per model with exact additivity;
+   the top-10 lists are clinically plausible, and no ID-like, constant or
+   leak-like column is near the top.
+2. LogReg rankings are moderately stable (mean pairwise Spearman 0.887, minimum
+   0.777; mean top-10 Jaccard 0.618, minimum 0.429); RandomForest is more stable
+   (Spearman 0.938, minimum 0.891; Jaccard 0.734), but its top-10 membership below
+   the leading five still changes across repeats.
+3. LogReg splits attribution almost evenly between demographics (30.0%),
+   symptoms/exam (28.4%) and lab/echo (30.5%), with ECG at 11.2%; RandomForest is
+   symptom-heavy (41.2%) and gives ECG only 4.4%.
+4. The two models agree at Spearman 0.792 and share 6 of 14 top-10 features
+   (typical chest pain, age, region RWMA, hypertension, TG, EF-TTE); they differ
+   on diabetes/T inversion/family history/dyspnea vs atypical/non-anginal
+   pain/FBS/BP.
+5. **SHAP shows what the model uses, not what causes CAD.** LogReg values are
+   log-odds and RandomForest values are probabilities, correlated features share
+   credit, and the 25 folds are correlated, so the intervals are descriptive;
+   example row ids 1 and 43 are illustrations, and external validation is still
+   required.
+
+### Outputs
+
+| file | contents |
+|---|---|
+| `reports/stage5b_shap_stability.csv` | 108 rows: 2 models x 54 features, mean |SHAP|, fold interval, rank, top-10 frequency, pairwise stability |
+| `reports/stage5b_domain_share.csv` | 8 rows: four domain shares with fold intervals per model |
+| `reports/shap_examples.csv` | 32 rows: two patients x two models x top-8 contributions |
+| `reports/figures/shap_importance.png` | two-panel top-15 importance with 95% fold intervals |
+| `reports/figures/shap_stability.png` | per-fold top-10 rank heatmap and top-10 frequency |
+| `reports/figures/shap_domain_share.png` | domain shares with 95% fold intervals |
+
+Verification: 25 outer folds x 2 models = 50 fits; 1,515 outer-test rows explained
+per model (3,030 in total); 54 original features after one-hot aggregation; SHAP
+additivity maximum gap 1.8e-15; the ZAS checksum in `reports/versions.txt` is
+unchanged.
+
+Caveats: SHAP is an additive attribution of the fitted score, not a causal effect.
+Correlated features can share or swap credit, and summing one-hot values before
+taking absolute values can hide opposite category effects. LogReg and
+RandomForest values live on different scales, so cross-model comparisons use ranks
+and shares only. The 25 folds reuse the same 303 patients, so the 2.5-97.5
+percentile intervals describe fold-to-fold variation rather than sampling
+uncertainty. RandomForest `TreeExplainer` assumes feature independence, and the
+interventional values can differ from conditional explanations when predictors
+are correlated.
+
 ## Reproducibility
 
-- **Fixed random seed: 42.** Stage 1 contains no stochastic step; Stages 2-4 use
-  seed 42 for the outer/inner CV, every model, the bootstrap and the
-  recalibration splits. Later stages must do the same.
+- **Fixed random seed: 42.** Stage 1 contains no stochastic step; Stages 2-5a use
+  seed 42 for the outer/inner CV, every model, the bootstrap, the calibration
+  splits, the conformal runs and the SHAP fold loop. Later stages must do the same.
 - **Exact versions:** `reports/versions.txt` records Python, platform, the resolved
   version of every package in `requirements.txt`, and SHA-256 checksums of the raw
   and processed CSVs. Code + this file are enough to detect environment drift.

@@ -1,0 +1,33 @@
+example_type,row_id,repeat,fold,model,model_label,feature,domain,domain_label,shap_value,abs_shap,shap_scale,base_value,model_probability,stage5a_p_calibrated,stage5a_p_uncalibrated,stage5a_prediction_set,rank
+high_tier,1,0,4,logreg,LogReg,Region RWMA,lab_echo,Lab/echo,1.756501,1.756501,log-odds,1.802723,0.998535,1.000000,0.999984,CAD,1
+high_tier,1,0,4,logreg,LogReg,Typical Chest Pain,symptoms_exam,Symptoms/exam,0.858210,0.858210,log-odds,1.802723,0.998535,1.000000,0.999984,CAD,2
+high_tier,1,0,4,logreg,LogReg,TG,lab_echo,Lab/echo,0.785629,0.785629,log-odds,1.802723,0.998535,1.000000,0.999984,CAD,3
+high_tier,1,0,4,logreg,LogReg,Tinversion,ecg,ECG,0.753809,0.753809,log-odds,1.802723,0.998535,1.000000,0.999984,CAD,4
+high_tier,1,0,4,logreg,LogReg,Age,demographics,Demographics,0.475549,0.475549,log-odds,1.802723,0.998535,1.000000,0.999984,CAD,5
+high_tier,1,0,4,logreg,LogReg,HTN,demographics,Demographics,0.332038,0.332038,log-odds,1.802723,0.998535,1.000000,0.999984,CAD,6
+high_tier,1,0,4,logreg,LogReg,Edema,symptoms_exam,Symptoms/exam,-0.288077,0.288077,log-odds,1.802723,0.998535,1.000000,0.999984,CAD,7
+high_tier,1,0,4,logreg,LogReg,DM,demographics,Demographics,-0.245301,0.245301,log-odds,1.802723,0.998535,1.000000,0.999984,CAD,8
+high_tier,1,0,4,random_forest,RandomForest,Typical Chest Pain,symptoms_exam,Symptoms/exam,0.039331,0.039331,probability,0.718299,0.938756,1.000000,0.999984,CAD,1
+high_tier,1,0,4,random_forest,RandomForest,Region RWMA,lab_echo,Lab/echo,0.037462,0.037462,probability,0.718299,0.938756,1.000000,0.999984,CAD,2
+high_tier,1,0,4,random_forest,RandomForest,Atypical,symptoms_exam,Symptoms/exam,0.032284,0.032284,probability,0.718299,0.938756,1.000000,0.999984,CAD,3
+high_tier,1,0,4,random_forest,RandomForest,FBS,lab_echo,Lab/echo,-0.024411,0.024411,probability,0.718299,0.938756,1.000000,0.999984,CAD,4
+high_tier,1,0,4,random_forest,RandomForest,Age,demographics,Demographics,0.023563,0.023563,probability,0.718299,0.938756,1.000000,0.999984,CAD,5
+high_tier,1,0,4,random_forest,RandomForest,EF-TTE,lab_echo,Lab/echo,0.021010,0.021010,probability,0.718299,0.938756,1.000000,0.999984,CAD,6
+high_tier,1,0,4,random_forest,RandomForest,Tinversion,ecg,ECG,0.020486,0.020486,probability,0.718299,0.938756,1.000000,0.999984,CAD,7
+high_tier,1,0,4,random_forest,RandomForest,HTN,demographics,Demographics,0.013944,0.013944,probability,0.718299,0.938756,1.000000,0.999984,CAD,8
+both,43,0,2,logreg,LogReg,Typical Chest Pain,symptoms_exam,Symptoms/exam,-0.372500,0.372500,log-odds,1.092689,0.601793,0.500000,0.629844,both,1
+both,43,0,2,logreg,LogReg,K,lab_echo,Lab/echo,-0.209455,0.209455,log-odds,1.092689,0.601793,0.500000,0.629844,both,2
+both,43,0,2,logreg,LogReg,Region RWMA,lab_echo,Lab/echo,0.197106,0.197106,log-odds,1.092689,0.601793,0.500000,0.629844,both,3
+both,43,0,2,logreg,LogReg,St Depression,ecg,ECG,0.159799,0.159799,log-odds,1.092689,0.601793,0.500000,0.629844,both,4
+both,43,0,2,logreg,LogReg,Lymph,lab_echo,Lab/echo,-0.154529,0.154529,log-odds,1.092689,0.601793,0.500000,0.629844,both,5
+both,43,0,2,logreg,LogReg,TG,lab_echo,Lab/echo,0.152041,0.152041,log-odds,1.092689,0.601793,0.500000,0.629844,both,6
+both,43,0,2,logreg,LogReg,Atypical,symptoms_exam,Symptoms/exam,-0.131661,0.131661,log-odds,1.092689,0.601793,0.500000,0.629844,both,7
+both,43,0,2,logreg,LogReg,Neut,lab_echo,Lab/echo,-0.104149,0.104149,log-odds,1.092689,0.601793,0.500000,0.629844,both,8
+both,43,0,2,random_forest,RandomForest,Atypical,symptoms_exam,Symptoms/exam,-0.090740,0.090740,probability,0.712645,0.560000,0.500000,0.629844,both,1
+both,43,0,2,random_forest,RandomForest,Region RWMA,lab_echo,Lab/echo,0.087607,0.087607,probability,0.712645,0.560000,0.500000,0.629844,both,2
+both,43,0,2,random_forest,RandomForest,Typical Chest Pain,symptoms_exam,Symptoms/exam,-0.078018,0.078018,probability,0.712645,0.560000,0.500000,0.629844,both,3
+both,43,0,2,random_forest,RandomForest,K,lab_echo,Lab/echo,-0.042780,0.042780,probability,0.712645,0.560000,0.500000,0.629844,both,4
+both,43,0,2,random_forest,RandomForest,Neut,lab_echo,Lab/echo,-0.028324,0.028324,probability,0.712645,0.560000,0.500000,0.629844,both,5
+both,43,0,2,random_forest,RandomForest,EF-TTE,lab_echo,Lab/echo,0.023811,0.023811,probability,0.712645,0.560000,0.500000,0.629844,both,6
+both,43,0,2,random_forest,RandomForest,St Depression,ecg,ECG,0.021400,0.021400,probability,0.712645,0.560000,0.500000,0.629844,both,7
+both,43,0,2,random_forest,RandomForest,Lymph,lab_echo,Lab/echo,-0.020730,0.020730,probability,0.712645,0.560000,0.500000,0.629844,both,8

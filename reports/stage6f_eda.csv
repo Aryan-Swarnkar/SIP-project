@@ -1,0 +1,7 @@
+dataset,site,n,n_cad,n_normal,prevalence
+ZAS,all,303,216,87,0.712871287
+HD,cleveland,303,139,164,0.458745875
+HD,hungarian,294,106,188,0.360544218
+HD,switzerland,123,115,8,0.934959350
+HD,va,200,149,51,0.745000000
+HD,pooled,920,509,411,0.553260870

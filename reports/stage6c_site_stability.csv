@@ -1,0 +1,11 @@
+comparison,site,spearman,top3_overlap,n_features,zas_top,site_top
+ZAS vs LOSO cleveland,cleveland,0.983192080,1,9,"age, typical_cp, sbp","sex, age, high_fbs"
+LOSO cleveland vs LOSO hungarian,cleveland/hungarian,1.000000000,2,9,,
+LOSO cleveland vs LOSO switzerland,cleveland/switzerland,0.983192080,2,9,,
+LOSO cleveland vs LOSO va,cleveland/va,1.000000000,2,9,,
+ZAS vs LOSO hungarian,hungarian,0.983192080,2,9,"age, sbp, stt","sex, age, sbp"
+LOSO hungarian vs LOSO switzerland,hungarian/switzerland,1.000000000,3,9,,
+LOSO hungarian vs LOSO va,hungarian/va,1.000000000,3,9,,
+ZAS vs LOSO switzerland,switzerland,0.983192080,2,9,"age, sbp, stt","age, sex, sbp"
+LOSO switzerland vs LOSO va,switzerland/va,1.000000000,2,9,,
+ZAS vs LOSO va,va,0.983192080,2,9,"stt, high_fbs, age","age, sbp_missing, stt"

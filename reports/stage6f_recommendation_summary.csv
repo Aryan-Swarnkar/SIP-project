@@ -1,0 +1,10 @@
+tier,category,n_suggestions,n_patients
+High,domain,224,224
+High,tier,448,224
+High,uncertain,15,15
+Low,domain,34,34
+Low,tier,68,34
+Low,uncertain,15,15
+Moderate,domain,45,45
+Moderate,tier,90,45
+Moderate,uncertain,30,30

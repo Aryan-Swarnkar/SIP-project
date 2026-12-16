@@ -1,0 +1,3031 @@
+row_id,direction,rank,feature,domain,value,value_display,shap
+0,lowering,1,Typical Chest Pain,symptoms_exam,0,0,-1.874843082
+0,lowering,2,Age,demographics,53,53 years,-0.716301467
+0,lowering,3,Region RWMA,lab_echo,0,0,-0.639110980
+0,lowering,4,DM,demographics,0,0,-0.525787809
+0,lowering,5,HB,lab_echo,15.6,15.6 g/dL,-0.449552986
+0,raising,1,Tinversion,ecg,1,1,1.672638787
+0,raising,2,TG,lab_echo,250,250 mg/dL,1.058748331
+0,raising,3,Current Smoker,demographics,1,1,0.737811070
+0,raising,4,HTN,demographics,1,1,0.598127567
+0,raising,5,VHD,lab_echo,N,no,0.584027084
+1,lowering,1,Edema,symptoms_exam,1,1,-2.862732205
+1,lowering,2,Sex,demographics,Fmale,female (source typo Fmale),-0.657972492
+1,lowering,3,BUN,lab_echo,30,30 mg/dL,-0.557141970
+1,lowering,4,DM,demographics,0,0,-0.525787809
+1,lowering,5,FH,demographics,0,0,-0.387411412
+1,raising,1,Region RWMA,lab_echo,4,4,3.834665879
+1,raising,2,TG,lab_echo,309,309 mg/dL,1.693205587
+1,raising,3,Typical Chest Pain,symptoms_exam,1,1,1.679546928
+1,raising,4,Tinversion,ecg,1,1,1.672638787
+1,raising,5,Age,demographics,67,67 years,1.092554963
+2,lowering,1,BP,symptoms_exam,100,100 mmHg,-0.219853473
+2,lowering,2,HTN,demographics,0,0,-0.173363719
+2,lowering,3,Age,demographics,54,54 years,-0.096729008
+2,lowering,4,Tinversion,ecg,0,0,-0.069138642
+2,lowering,5,FBS,lab_echo,85,85 mg/dL,-0.062337159
+2,raising,1,Typical Chest Pain,symptoms_exam,1,1,0.215711015
+2,raising,2,PR,symptoms_exam,100,100 bpm,0.160391738
+2,raising,3,Region RWMA,lab_echo,2,2,0.155338425
+2,raising,4,BMI,demographics,20.077334919690664,20.1 kg/m2,0.086968027
+2,raising,5,Weight,demographics,54,54 kg,0.077814963
+3,lowering,1,PLT,lab_echo,742,742 cells/uL,-0.337096098
+3,lowering,2,Typical Chest Pain,symptoms_exam,0,0,-0.281243475
+3,lowering,3,BP,symptoms_exam,100,100 mmHg,-0.219853473
+3,lowering,4,EF-TTE,lab_echo,55,55 %,-0.087463612
+3,lowering,5,Region RWMA,lab_echo,0,0,-0.080258186
+3,raising,1,ESR,lab_echo,76,76 mm/h,0.421990426
+3,raising,2,St Depression,ecg,1,1,0.175022794
+3,raising,3,Age,demographics,66,66 years,0.122189286
+3,raising,4,HTN,demographics,1,1,0.098637978
+3,raising,5,Lymph,lab_echo,18,18 %,0.060817384
+4,lowering,1,Typical Chest Pain,symptoms_exam,0,0,-0.712082687
+4,lowering,2,Age,demographics,50,50 years,-0.450954886
+4,lowering,3,BMI,demographics,37.165192874535435,37.2 kg/m2,-0.275535888
+4,lowering,4,DM,demographics,0,0,-0.251907457
+4,lowering,5,Tinversion,ecg,0,0,-0.245045227
+4,raising,1,HTN,demographics,1,1,0.220779589
+4,raising,2,Atypical,symptoms_exam,N,no,0.146273161
+4,raising,3,HDL,lab_echo,50.0,50 mg/dL,0.126981339
+4,raising,4,ESR,lab_echo,27,27 mm/h,0.117946724
+4,raising,5,Function Class,symptoms_exam,2,2,0.100188868
+5,lowering,1,Age,demographics,50,50 years,-1.103913559
+5,lowering,2,HTN,demographics,0,0,-0.853328662
+5,lowering,3,Tinversion,ecg,0,0,-0.822609240
+5,lowering,4,Region RWMA,lab_echo,0,0,-0.639110980
+5,lowering,5,DM,demographics,0,0,-0.525787809
+5,raising,1,Typical Chest Pain,symptoms_exam,1,1,1.679546928
+5,raising,2,Current Smoker,demographics,1,1,0.737811070
+5,raising,3,VHD,lab_echo,N,no,0.584027084
+5,raising,4,Function Class,symptoms_exam,3,3,0.486965940
+5,raising,5,Sex,demographics,Male,male,0.471753862
+6,lowering,1,HTN,demographics,0,0,-0.420866705
+6,lowering,2,BP,symptoms_exam,110,110 mmHg,-0.310606001
+6,lowering,3,DM,demographics,0,0,-0.244549926
+6,lowering,4,FH,demographics,0,0,-0.213829888
+6,lowering,5,Neut,lab_echo,33,33 %,-0.175263315
+6,raising,1,Region RWMA,lab_echo,4,4,1.263809804
+6,raising,2,St Elevation,ecg,1,1,1.071700818
+6,raising,3,Q Wave,ecg,1,1,0.767307500
+6,raising,4,Typical Chest Pain,symptoms_exam,1,1,0.708330765
+6,raising,5,ESR,lab_echo,38,38 mm/h,0.223419183
+7,lowering,1,PLT,lab_echo,410,410 cells/uL,-0.184502836
+7,lowering,2,HTN,demographics,0,0,-0.115761844
+7,lowering,3,TG,lab_echo,80,80 mg/dL,-0.051049596
+7,lowering,4,PR,symptoms_exam,70,70 bpm,-0.049360642
+7,lowering,5,ESR,lab_echo,4,4 mm/h,-0.046768258
+7,raising,1,Region RWMA,lab_echo,4,4,0.414608581
+7,raising,2,Typical Chest Pain,symptoms_exam,1,1,0.233749795
+7,raising,3,Age,demographics,72,72 years,0.225860995
+7,raising,4,DM,demographics,1,1,0.199585966
+7,raising,5,Tinversion,ecg,1,1,0.192913659
+8,lowering,1,Typical Chest Pain,symptoms_exam,0,0,-0.874482426
+8,lowering,2,BP,symptoms_exam,90,90 mmHg,-0.649482952
+8,lowering,3,HTN,demographics,0,0,-0.420866705
+8,lowering,4,PR,symptoms_exam,50,50 bpm,-0.364123178
+8,lowering,5,Nonanginal,symptoms_exam,Y,yes,-0.301550521
+8,raising,1,VHD,lab_echo,N,no,0.131383278
+8,raising,2,Atypical,symptoms_exam,N,no,0.080775580
+8,raising,3,LDL,lab_echo,90,90 mg/dL,0.052982661
+8,raising,4,HB,lab_echo,11.6,11.6 g/dL,0.049658570
+8,raising,5,BUN,lab_echo,15,15 mg/dL,0.046536547
+9,lowering,1,HTN,demographics,0,0,-0.853328662
+9,lowering,2,Tinversion,ecg,0,0,-0.822609240
+9,lowering,3,TG,lab_echo,80,80 mg/dL,-0.769348849
+9,lowering,4,FH,demographics,0,0,-0.387411412
+9,lowering,5,PR,symptoms_exam,70,70 bpm,-0.302834317
+9,raising,1,Typical Chest Pain,symptoms_exam,1,1,1.679546928
+9,raising,2,Region RWMA,lab_echo,2,2,1.597777449
+9,raising,3,DM,demographics,1,1,1.183022571
+9,raising,4,EF-TTE,lab_echo,40,40 %,0.625308496
+9,raising,5,VHD,lab_echo,N,no,0.584027084
+10,lowering,1,DM,demographics,0,0,-0.251907457
+10,lowering,2,Tinversion,ecg,0,0,-0.245045227
+10,lowering,3,Region RWMA,lab_echo,0,0,-0.228931647
+10,lowering,4,ESR,lab_echo,11,11 mm/h,-0.130289985
+10,lowering,5,CR,lab_echo,0.8,0.8 mg/dL,-0.126181185
+10,raising,1,EX-Smoker,demographics,1,1,0.807650847
+10,raising,2,Typical Chest Pain,symptoms_exam,1,1,0.644622222
+10,raising,3,BP,symptoms_exam,170,170 mmHg,0.455214525
+10,raising,4,HTN,demographics,1,1,0.220779589
+10,raising,5,Sex,demographics,Male,male,0.150659071
+11,lowering,1,Sex,demographics,Fmale,female (source typo Fmale),-0.657972492
+11,lowering,2,DM,demographics,0,0,-0.525787809
+11,lowering,3,TG,lab_echo,104,104 mg/dL,-0.511264541
+11,lowering,4,VHD,lab_echo,mild,mild,-0.421199693
+11,lowering,5,FH,demographics,0,0,-0.387411412
+11,raising,1,Age,demographics,80,80 years,2.772207361
+11,raising,2,Region RWMA,lab_echo,3,3,2.716221664
+11,raising,3,Typical Chest Pain,symptoms_exam,1,1,1.679546928
+11,raising,4,Tinversion,ecg,1,1,1.672638787
+11,raising,5,PR,symptoms_exam,100,100 bpm,1.288576050
+12,lowering,1,Typical Chest Pain,symptoms_exam,0,0,-0.281243475
+12,lowering,2,Atypical,symptoms_exam,Y,yes,-0.110267654
+12,lowering,3,PLT,lab_echo,380,380 cells/uL,-0.106338767
+12,lowering,4,LDL,lab_echo,148,148 mg/dL,-0.058105643
+12,lowering,5,BMI,demographics,30.700407876847507,30.7 kg/m2,-0.042985454
+12,raising,1,ESR,lab_echo,80,80 mm/h,0.451307062
+12,raising,2,Region RWMA,lab_echo,4,4,0.390935035
+12,raising,3,EF-TTE,lab_echo,25,25 %,0.235206200
+12,raising,4,Age,demographics,70,70 years,0.195162051
+12,raising,5,St Depression,ecg,1,1,0.175022794
+13,lowering,1,Typical Chest Pain,symptoms_exam,0,0,-0.281243475
+13,lowering,2,Atypical,symptoms_exam,Y,yes,-0.110267654
+13,lowering,3,EF-TTE,lab_echo,55,55 %,-0.087463612
+13,lowering,4,St Depression,ecg,0,0,-0.054143742
+13,lowering,5,Dyspnea,symptoms_exam,Y,yes,-0.047657175
+13,raising,1,DM,demographics,1,1,0.170015692
+13,raising,2,Region RWMA,lab_echo,2,2,0.155338425
+13,raising,3,Tinversion,ecg,1,1,0.151619828
+13,raising,4,FBS,lab_echo,183,183 mg/dL,0.141222996
+13,raising,5,Age,demographics,67,67 years,0.140432477
+14,lowering,1,Typical Chest Pain,symptoms_exam,0,0,-0.874482426
+14,lowering,2,Region RWMA,lab_echo,0,0,-0.251088041
+14,lowering,3,EF-TTE,lab_echo,55,55 %,-0.229590197
+14,lowering,4,Dyspnea,symptoms_exam,Y,yes,-0.227493895
+14,lowering,5,FH,demographics,0,0,-0.213829888
+14,raising,1,DM,demographics,1,1,0.697227449
+14,raising,2,HTN,demographics,1,1,0.340902031
+14,raising,3,Age,demographics,66,66 years,0.332821783
+14,raising,4,Function Class,symptoms_exam,2,2,0.274613708
+14,raising,5,St Depression,ecg,1,1,0.189774883
+15,lowering,1,HTN,demographics,0,0,-0.853328662
+15,lowering,2,Tinversion,ecg,0,0,-0.822609240
+15,lowering,3,Region RWMA,lab_echo,0,0,-0.639110980
+15,lowering,4,FH,demographics,0,0,-0.387411412
+15,lowering,5,DLP,demographics,Y,yes,-0.385904194
+15,raising,1,Typical Chest Pain,symptoms_exam,1,1,1.679546928
+15,raising,2,EF-TTE,lab_echo,30,30 %,1.470822213
+15,raising,3,DM,demographics,1,1,1.183022571
+15,raising,4,Sex,demographics,Male,male,0.471753862
+15,raising,5,WBC,lab_echo,12100,12100 cells/uL,0.424767797
+16,lowering,1,Typical Chest Pain,symptoms_exam,0,0,-0.874482426
+16,lowering,2,Age,demographics,41,41 years,-0.787727748
+16,lowering,3,HTN,demographics,0,0,-0.420866705
+16,lowering,4,Region RWMA,lab_echo,0,0,-0.251088041
+16,lowering,5,DM,demographics,0,0,-0.244549926
+16,raising,1,EF-TTE,lab_echo,35,35 %,0.352016879
+16,raising,2,Function Class,symptoms_exam,2,2,0.274613708
+16,raising,3,Current Smoker,demographics,1,1,0.155863150
+16,raising,4,Atypical,symptoms_exam,N,no,0.080775580
+16,raising,5,Sex,demographics,Male,male,0.080462543
+17,lowering,1,Typical Chest Pain,symptoms_exam,0,0,-0.301803532
+17,lowering,2,HTN,demographics,0,0,-0.115761844
+17,lowering,3,Atypical,symptoms_exam,Y,yes,-0.101039419
+17,lowering,4,EF-TTE,lab_echo,60,60 %,-0.088812346
+17,lowering,5,BP,symptoms_exam,115,115 mmHg,-0.086452744
+17,raising,1,Age,demographics,68,68 years,0.158622771
+17,raising,2,FH,demographics,1,1,0.100397998
+17,raising,3,K,lab_echo,4.6,4.6 mEq/L,0.054809100
+17,raising,4,Dyspnea,symptoms_exam,N,no,0.043724876
+17,raising,5,PLT,lab_echo,194,194 cells/uL,0.026752776
+18,lowering,1,BP,symptoms_exam,110,110 mmHg,-0.310606001
+18,lowering,2,Region RWMA,lab_echo,0,0,-0.251088041
+18,lowering,3,EF-TTE,lab_echo,55,55 %,-0.229590197
+18,lowering,4,FH,demographics,0,0,-0.213829888
+18,lowering,5,Function Class,symptoms_exam,0,0,-0.141328394
+18,raising,1,Typical Chest Pain,symptoms_exam,1,1,0.708330765
+18,raising,2,DM,demographics,1,1,0.697227449
+18,raising,3,HTN,demographics,1,1,0.340902031
+18,raising,4,St Depression,ecg,1,1,0.189774883
+18,raising,5,FBS,lab_echo,240,240 mg/dL,0.183194810
+19,lowering,1,Tinversion,ecg,0,0,-0.245045227
+19,lowering,2,Sex,demographics,Fmale,female (source typo Fmale),-0.194521839
+19,lowering,3,BMI,demographics,32.0,32 kg/m2,-0.132090313
+19,lowering,4,K,lab_echo,3.8,3.8 mEq/L,-0.130921082
+19,lowering,5,FH,demographics,0,0,-0.109725012
+19,raising,1,Typical Chest Pain,symptoms_exam,1,1,0.644622222
+19,raising,2,DM,demographics,1,1,0.577097082
+19,raising,3,FBS,lab_echo,227,227 mg/dL,0.370419861
+19,raising,4,St Depression,ecg,1,1,0.369684366
+19,raising,5,Age,demographics,65,65 years,0.302023291
+20,lowering,1,Typical Chest Pain,symptoms_exam,0,0,-1.874843082
+20,lowering,2,Age,demographics,47,47 years,-1.491525651
+20,lowering,3,HTN,demographics,0,0,-0.853328662
+20,lowering,4,Tinversion,ecg,0,0,-0.822609240
+20,lowering,5,Sex,demographics,Fmale,female (source typo Fmale),-0.657972492
+20,raising,1,FH,demographics,1,1,1.749221226
+20,raising,2,VHD,lab_echo,N,no,0.584027084
+20,raising,3,BUN,lab_echo,10,10 mg/dL,0.339804855
+20,raising,4,Atypical,symptoms_exam,Y,yes,0.256032061
+20,raising,5,Dyspnea,symptoms_exam,N,no,0.237807819
+21,lowering,1,BMI,demographics,39.03337572913469,39.0 kg/m2,-0.144923770
+21,lowering,2,EF-TTE,lab_echo,55,55 %,-0.087463612
+21,lowering,3,Region RWMA,lab_echo,0,0,-0.080258186
+21,lowering,4,Tinversion,ecg,0,0,-0.069138642
+21,lowering,5,DM,demographics,0,0,-0.060901143
+21,raising,1,Typical Chest Pain,symptoms_exam,1,1,0.215711015
+21,raising,2,Age,demographics,66,66 years,0.122189286
+21,raising,3,HTN,demographics,1,1,0.098637978
+21,raising,4,HB,lab_echo,10.0,10 g/dL,0.074746676
+21,raising,5,TG,lab_echo,247,247 mg/dL,0.051030180
+22,lowering,1,Region RWMA,lab_echo,0,0,-0.251088041
+22,lowering,2,FH,demographics,0,0,-0.213829888
+22,lowering,3,TG,lab_echo,74,74 mg/dL,-0.189598899
+22,lowering,4,Function Class,symptoms_exam,0,0,-0.141328394
+22,lowering,5,ESR,lab_echo,9,9 mm/h,-0.129493033
+22,raising,1,Typical Chest Pain,symptoms_exam,1,1,0.708330765
+22,raising,2,DM,demographics,1,1,0.697227449
+22,raising,3,EF-TTE,lab_echo,30,30 %,0.497418648
+22,raising,4,BP,symptoms_exam,150,150 mmHg,0.367147901
+22,raising,5,HTN,demographics,1,1,0.340902031
+23,lowering,1,Region RWMA,lab_echo,0,0,-0.080258186
+23,lowering,2,Tinversion,ecg,0,0,-0.069138642
+23,lowering,3,St Depression,ecg,0,0,-0.054143742
+23,lowering,4,CR,lab_echo,0.7,0.7 mg/dL,-0.052699517
+23,lowering,5,Dyspnea,symptoms_exam,Y,yes,-0.047657175
+23,raising,1,Age,demographics,72,72 years,0.231648433
+23,raising,2,Typical Chest Pain,symptoms_exam,1,1,0.215711015
+23,raising,3,BP,symptoms_exam,160,160 mmHg,0.199134297
+23,raising,4,DM,demographics,1,1,0.170015692
+23,raising,5,HTN,demographics,1,1,0.098637978
+24,lowering,1,Age,demographics,50,50 years,-0.450954886
+24,lowering,2,HTN,demographics,0,0,-0.319235352
+24,lowering,3,Region RWMA,lab_echo,0,0,-0.228931647
+24,lowering,4,Sex,demographics,Fmale,female (source typo Fmale),-0.194521839
+24,lowering,5,TG,lab_echo,84,84 mg/dL,-0.158555925
+24,raising,1,Typical Chest Pain,symptoms_exam,1,1,0.644622222
+24,raising,2,FH,demographics,1,1,0.599568816
+24,raising,3,DM,demographics,1,1,0.577097082
+24,raising,4,Tinversion,ecg,1,1,0.546975953
+24,raising,5,FBS,lab_echo,180,180 mg/dL,0.209547809
+25,lowering,1,HTN,demographics,0,0,-0.853328662
+25,lowering,2,DM,demographics,0,0,-0.525787809
+25,lowering,3,ESR,lab_echo,2,2 mm/h,-0.423858795
+25,lowering,4,VHD,lab_echo,mild,mild,-0.421199693
+25,lowering,5,FH,demographics,0,0,-0.387411412
+25,raising,1,Region RWMA,lab_echo,3,3,2.716221664
+25,raising,2,Typical Chest Pain,symptoms_exam,1,1,1.679546928
+25,raising,3,Tinversion,ecg,1,1,1.672638787
+25,raising,4,Age,demographics,65,65 years,0.834146901
+25,raising,5,K,lab_echo,5.0,5 mEq/L,0.511013027
+26,lowering,1,Typical Chest Pain,symptoms_exam,0,0,-0.712082687
+26,lowering,2,HTN,demographics,0,0,-0.319235352
+26,lowering,3,K,lab_echo,3.2,3.2 mEq/L,-0.310668610
+26,lowering,4,DM,demographics,0,0,-0.251907457
+26,lowering,5,Tinversion,ecg,0,0,-0.245045227
+26,raising,1,EF-TTE,lab_echo,35,35 %,0.272395311
+26,raising,2,Sex,demographics,Male,male,0.150659071
+26,raising,3,Atypical,symptoms_exam,N,no,0.146273161
+26,raising,4,CR,lab_echo,1.3,1.3 mg/dL,0.136333694
+26,raising,5,Function Class,symptoms_exam,2,2,0.100188868
+27,lowering,1,Typical Chest Pain,symptoms_exam,0,0,-0.281243475
+27,lowering,2,Age,demographics,50,50 years,-0.169701773
+27,lowering,3,BP,symptoms_exam,110,110 mmHg,-0.150022178
+27,lowering,4,Atypical,symptoms_exam,Y,yes,-0.110267654
+27,lowering,5,FBS,lab_echo,71,71 mg/dL,-0.091417181
+27,raising,1,TG,lab_echo,340,340 mg/dL,0.100681642
+27,raising,2,HTN,demographics,1,1,0.098637978
+27,raising,3,Lymph,lab_echo,22,22 %,0.044141280
+27,raising,4,PR,symptoms_exam,80,80 bpm,0.034972635
+27,raising,5,Dyspnea,symptoms_exam,N,no,0.033404562
+28,lowering,1,DM,demographics,0,0,-0.251907457
+28,lowering,2,Tinversion,ecg,0,0,-0.245045227
+28,lowering,3,Sex,demographics,Fmale,female (source typo Fmale),-0.194521839
+28,lowering,4,Na,lab_echo,149,149 mEq/L,-0.137895515
+28,lowering,5,Obesity,demographics,N,no,-0.122098065
+28,raising,1,Region RWMA,lab_echo,4,4,1.497594525
+28,raising,2,Age,demographics,80,80 years,1.055001467
+28,raising,3,Typical Chest Pain,symptoms_exam,1,1,0.644622222
+28,raising,4,St Depression,ecg,1,1,0.369684366
+28,raising,5,BP,symptoms_exam,160,160 mmHg,0.342961352
+29,lowering,1,BUN,lab_echo,30,30 mg/dL,-0.258648782
+29,lowering,2,Region RWMA,lab_echo,0,0,-0.251088041
+29,lowering,3,FH,demographics,0,0,-0.213829888
+29,lowering,4,Function Class,symptoms_exam,0,0,-0.141328394
+29,lowering,5,PLT,lab_echo,290,290 cells/uL,-0.135796426
+29,raising,1,Typical Chest Pain,symptoms_exam,1,1,0.708330765
+29,raising,2,DM,demographics,1,1,0.697227449
+29,raising,3,HTN,demographics,1,1,0.340902031
+29,raising,4,CR,lab_echo,1.9,1.9 mg/dL,0.295074024
+29,raising,5,Age,demographics,65,65 years,0.287999802
+30,lowering,1,K,lab_echo,3.2,3.2 mEq/L,-0.177442170
+30,lowering,2,HTN,demographics,0,0,-0.115761844
+30,lowering,3,DM,demographics,0,0,-0.082641064
+30,lowering,4,Tinversion,ecg,0,0,-0.069622975
+30,lowering,5,Region RWMA,lab_echo,0,0,-0.066443683
+30,raising,1,Typical Chest Pain,symptoms_exam,1,1,0.233749795
+30,raising,2,ESR,lab_echo,58,58 mm/h,0.127969108
+30,raising,3,TG,lab_echo,282,282 mg/dL,0.105088544
+30,raising,4,Dyspnea,symptoms_exam,N,no,0.043724876
+30,raising,5,Atypical,symptoms_exam,N,no,0.040729068
+31,lowering,1,Age,demographics,52,52 years,-0.133215390
+31,lowering,2,ESR,lab_echo,6,6 mm/h,-0.091050706
+31,lowering,3,EF-TTE,lab_echo,55,55 %,-0.087463612
+31,lowering,4,Tinversion,ecg,0,0,-0.069138642
+31,lowering,5,Lymph,lab_echo,49,49 %,-0.068422420
+31,raising,1,FBS,lab_echo,225,225 mg/dL,0.228463063
+31,raising,2,Typical Chest Pain,symptoms_exam,1,1,0.215711015
+31,raising,3,St Depression,ecg,1,1,0.175022794
+31,raising,4,DM,demographics,1,1,0.170015692
+31,raising,5,Region RWMA,lab_echo,2,2,0.155338425
+32,lowering,1,HTN,demographics,0,0,-0.173363719
+32,lowering,2,BMI,demographics,33.77777777777778,33.8 kg/m2,-0.080631334
+32,lowering,3,Region RWMA,lab_echo,0,0,-0.080258186
+32,lowering,4,BP,symptoms_exam,120,120 mmHg,-0.080190883
+32,lowering,5,Age,demographics,55,55 years,-0.078485817
+32,raising,1,Typical Chest Pain,symptoms_exam,1,1,0.215711015
+32,raising,2,FBS,lab_echo,201,201 mg/dL,0.178611596
+32,raising,3,St Depression,ecg,1,1,0.175022794
+32,raising,4,DM,demographics,1,1,0.170015692
+32,raising,5,FH,demographics,1,1,0.158885692
+33,lowering,1,LDL,lab_echo,167,167 mg/dL,-0.230479661
+33,lowering,2,EF-TTE,lab_echo,55,55 %,-0.229590197
+33,lowering,3,FH,demographics,0,0,-0.213829888
+33,lowering,4,Function Class,symptoms_exam,0,0,-0.141328394
+33,lowering,5,BUN,lab_echo,24,24 mg/dL,-0.136574650
+33,raising,1,Typical Chest Pain,symptoms_exam,1,1,0.708330765
+33,raising,2,DM,demographics,1,1,0.697227449
+33,raising,3,Region RWMA,lab_echo,2,2,0.506360882
+33,raising,4,HTN,demographics,1,1,0.340902031
+33,raising,5,TG,lab_echo,242,242 mg/dL,0.212782684
+34,lowering,1,Typical Chest Pain,symptoms_exam,0,0,-0.712082687
+34,lowering,2,BP,symptoms_exam,100,100 mmHg,-0.330557687
+34,lowering,3,HTN,demographics,0,0,-0.319235352
+34,lowering,4,DM,demographics,0,0,-0.251907457
+34,lowering,5,Tinversion,ecg,0,0,-0.245045227
+34,raising,1,Region RWMA,lab_echo,4,4,1.497594525
+34,raising,2,EF-TTE,lab_echo,20,20 %,0.600211477
+34,raising,3,Q Wave,ecg,1,1,0.587823134
+34,raising,4,K,lab_echo,5.4,5.4 mEq/L,0.348405660
+34,raising,5,CR,lab_echo,1.5,1.5 mg/dL,0.241339645
+35,lowering,1,Typical Chest Pain,symptoms_exam,0,0,-0.281243475
+35,lowering,2,Age,demographics,47,47 years,-0.224431346
+35,lowering,3,BP,symptoms_exam,100,100 mmHg,-0.219853473
+35,lowering,4,Atypical,symptoms_exam,Y,yes,-0.110267654
+35,lowering,5,EF-TTE,lab_echo,55,55 %,-0.087463612
+35,raising,1,FH,demographics,1,1,0.158885692
+35,raising,2,HTN,demographics,1,1,0.098637978
+35,raising,3,BUN,lab_echo,36,36 mg/dL,0.061035021
+35,raising,4,Dyspnea,symptoms_exam,N,no,0.033404562
+35,raising,5,Length,demographics,153,153 cm,0.023313163
+36,lowering,1,Tinversion,ecg,0,0,-0.822609240
+36,lowering,2,Sex,demographics,Fmale,female (source typo Fmale),-0.657972492
+36,lowering,3,EF-TTE,lab_echo,55,55 %,-0.642962079
+36,lowering,4,PR,symptoms_exam,64,64 bpm,-0.621116390
+36,lowering,5,DM,demographics,0,0,-0.525787809
+36,raising,1,Typical Chest Pain,symptoms_exam,1,1,1.679546928
+36,raising,2,Region RWMA,lab_echo,2,2,1.597777449
+36,raising,3,Age,demographics,69,69 years,1.350963024
+36,raising,4,ESR,lab_echo,46,46 mm/h,0.623752696
+36,raising,5,HTN,demographics,1,1,0.598127567
+37,lowering,1,Typical Chest Pain,symptoms_exam,0,0,-0.301803532
+37,lowering,2,PR,symptoms_exam,64,64 bpm,-0.103181582
+37,lowering,3,Atypical,symptoms_exam,Y,yes,-0.101039419
+37,lowering,4,DM,demographics,0,0,-0.082641064
+37,lowering,5,K,lab_echo,3.8,3.8 mEq/L,-0.077905912
+37,raising,1,Region RWMA,lab_echo,4,4,0.414608581
+37,raising,2,BP,symptoms_exam,170,170 mmHg,0.238315961
+37,raising,3,EF-TTE,lab_echo,20,20 %,0.183184856
+37,raising,4,St Depression,ecg,1,1,0.168004151
+37,raising,5,Edema,symptoms_exam,1,1,0.137587284
+38,lowering,1,Typical Chest Pain,symptoms_exam,0,0,-0.712082687
+38,lowering,2,Edema,symptoms_exam,1,1,-0.337758912
+38,lowering,3,BP,symptoms_exam,100,100 mmHg,-0.330557687
+38,lowering,4,HTN,demographics,0,0,-0.319235352
+38,lowering,5,PLT,lab_echo,340,340 cells/uL,-0.274475467
+38,raising,1,Region RWMA,lab_echo,4,4,1.497594525
+38,raising,2,Age,demographics,76,76 years,0.854207287
+38,raising,3,DM,demographics,1,1,0.577097082
+38,raising,4,WBC,lab_echo,18000,18000 cells/uL,0.383816897
+38,raising,5,FBS,lab_echo,230,230 mg/dL,0.380688290
+39,lowering,1,Age,demographics,46,46 years,-0.211187460
+39,lowering,2,PR,symptoms_exam,70,70 bpm,-0.049360642
+39,lowering,3,K,lab_echo,4.0,4 mEq/L,-0.044727159
+39,lowering,4,St Depression,ecg,0,0,-0.044644460
+39,lowering,5,CR,lab_echo,0.6,0.6 mg/dL,-0.040011365
+39,raising,1,Region RWMA,lab_echo,4,4,0.414608581
+39,raising,2,St Elevation,ecg,1,1,0.294216369
+39,raising,3,Q Wave,ecg,1,1,0.284082356
+39,raising,4,Typical Chest Pain,symptoms_exam,1,1,0.233749795
+39,raising,5,DM,demographics,1,1,0.199585966
+40,lowering,1,Typical Chest Pain,symptoms_exam,0,0,-1.874843082
+40,lowering,2,Tinversion,ecg,0,0,-0.822609240
+40,lowering,3,DM,demographics,0,0,-0.525787809
+40,lowering,4,VHD,lab_echo,mild,mild,-0.421199693
+40,lowering,5,FH,demographics,0,0,-0.387411412
+40,raising,1,Region RWMA,lab_echo,4,4,3.834665879
+40,raising,2,Age,demographics,76,76 years,2.255391238
+40,raising,3,EF-TTE,lab_echo,25,25 %,1.893579072
+40,raising,4,TG,lab_echo,300,300 mg/dL,1.596423972
+40,raising,5,Current Smoker,demographics,1,1,0.737811070
+41,lowering,1,Age,demographics,40,40 years,-0.952940337
+41,lowering,2,Typical Chest Pain,symptoms_exam,0,0,-0.712082687
+41,lowering,3,HTN,demographics,0,0,-0.319235352
+41,lowering,4,Atypical,symptoms_exam,Y,yes,-0.267405623
+41,lowering,5,DM,demographics,0,0,-0.251907457
+41,raising,1,TG,lab_echo,224,224 mg/dL,0.186054002
+41,raising,2,Sex,demographics,Male,male,0.150659071
+41,raising,3,VHD,lab_echo,N,no,0.122607390
+41,raising,4,BUN,lab_echo,12,12 mg/dL,0.092999052
+41,raising,5,WBC,lab_echo,10000,10000 cells/uL,0.090814542
+42,lowering,1,Age,demographics,43,43 years,-0.297404111
+42,lowering,2,Typical Chest Pain,symptoms_exam,0,0,-0.281243475
+42,lowering,3,EF-TTE,lab_echo,55,55 %,-0.087463612
+42,lowering,4,Region RWMA,lab_echo,0,0,-0.080258186
+42,lowering,5,BMI,demographics,33.331831899463985,33.3 kg/m2,-0.075176018
+42,raising,1,BP,symptoms_exam,180,180 mmHg,0.338796887
+42,raising,2,St Depression,ecg,1,1,0.175022794
+42,raising,3,Tinversion,ecg,1,1,0.151619828
+42,raising,4,HTN,demographics,1,1,0.098637978
+42,raising,5,Atypical,symptoms_exam,N,no,0.046519166
+43,lowering,1,Typical Chest Pain,symptoms_exam,0,0,-0.301803532
+43,lowering,2,K,lab_echo,3.3,3.3 mEq/L,-0.160852794
+43,lowering,3,Lymph,lab_echo,59,59 %,-0.124549071
+43,lowering,4,Atypical,symptoms_exam,Y,yes,-0.101039419
+43,lowering,5,DM,demographics,0,0,-0.082641064
+43,raising,1,Region RWMA,lab_echo,2,2,0.174082449
+43,raising,2,St Depression,ecg,1,1,0.168004151
+43,raising,3,TG,lab_echo,310,310 mg/dL,0.126731454
+43,raising,4,HTN,demographics,1,1,0.078246432
+43,raising,5,BP,symptoms_exam,140,140 mmHg,0.061169394
+44,lowering,1,Typical Chest Pain,symptoms_exam,0,0,-0.301803532
+44,lowering,2,FBS,lab_echo,62,62 mg/dL,-0.130870603
+44,lowering,3,PLT,lab_echo,330,330 cells/uL,-0.106260017
+44,lowering,4,Region RWMA,lab_echo,0,0,-0.066443683
+44,lowering,5,BP,symptoms_exam,120,120 mmHg,-0.056928316
+44,raising,1,Age,demographics,73,73 years,0.242670551
+44,raising,2,ESR,lab_echo,90,90 mm/h,0.231517177
+44,raising,3,DM,demographics,1,1,0.199585966
+44,raising,4,Tinversion,ecg,1,1,0.192913659
+44,raising,5,HTN,demographics,1,1,0.078246432
+45,lowering,1,Age,demographics,51,51 years,-0.400756341
+45,lowering,2,HTN,demographics,0,0,-0.319235352
+45,lowering,3,DM,demographics,0,0,-0.251907457
+45,lowering,4,Tinversion,ecg,0,0,-0.245045227
+45,lowering,5,BP,symptoms_exam,110,110 mmHg,-0.218304514
+45,raising,1,Region RWMA,lab_echo,4,4,1.497594525
+45,raising,2,Typical Chest Pain,symptoms_exam,1,1,0.644622222
+45,raising,3,FH,demographics,1,1,0.599568816
+45,raising,4,Q Wave,ecg,1,1,0.587823134
+45,raising,5,St Depression,ecg,1,1,0.369684366
+46,lowering,1,Region RWMA,lab_echo,0,0,-0.080258186
+46,lowering,2,Tinversion,ecg,0,0,-0.069138642
+46,lowering,3,DM,demographics,0,0,-0.060901143
+46,lowering,4,Neut,lab_echo,41,41 %,-0.058114435
+46,lowering,5,ESR,lab_echo,11,11 mm/h,-0.054404911
+46,raising,1,Typical Chest Pain,symptoms_exam,1,1,0.215711015
+46,raising,2,HTN,demographics,1,1,0.098637978
+46,raising,3,BP,symptoms_exam,140,140 mmHg,0.059471707
+46,raising,4,Atypical,symptoms_exam,N,no,0.046519166
+46,raising,5,PR,symptoms_exam,80,80 bpm,0.034972635
+47,lowering,1,HTN,demographics,0,0,-0.115761844
+47,lowering,2,PLT,lab_echo,332,332 cells/uL,-0.108216087
+47,lowering,3,Tinversion,ecg,0,0,-0.069622975
+47,lowering,4,Region RWMA,lab_echo,0,0,-0.066443683
+47,lowering,5,LDL,lab_echo,199,199 mg/dL,-0.065502474
+47,raising,1,Typical Chest Pain,symptoms_exam,1,1,0.233749795
+47,raising,2,DM,demographics,1,1,0.199585966
+47,raising,3,St Depression,ecg,1,1,0.168004151
+47,raising,4,Age,demographics,68,68 years,0.158622771
+47,raising,5,TG,lab_echo,305,305 mg/dL,0.122866649
+48,lowering,1,Typical Chest Pain,symptoms_exam,0,0,-0.712082687
+48,lowering,2,HTN,demographics,0,0,-0.319235352
+48,lowering,3,Age,demographics,53,53 years,-0.300359251
+48,lowering,4,DM,demographics,0,0,-0.251907457
+48,lowering,5,Tinversion,ecg,0,0,-0.245045227
+48,raising,1,Function Class,symptoms_exam,3,3,0.170749900
+48,raising,2,Atypical,symptoms_exam,N,no,0.146273161
+48,raising,3,LDL,lab_echo,171,171 mg/dL,0.121390998
+48,raising,4,PR,symptoms_exam,100,100 bpm,0.098471069
+48,raising,5,Systolic Murmur,symptoms_exam,Y,yes,0.072937875
+49,lowering,1,Typical Chest Pain,symptoms_exam,0,0,-0.301803532
+49,lowering,2,K,lab_echo,3.5,3.5 mEq/L,-0.127674041
+49,lowering,3,Atypical,symptoms_exam,Y,yes,-0.101039419
+49,lowering,4,Tinversion,ecg,0,0,-0.069622975
+49,lowering,5,Region RWMA,lab_echo,0,0,-0.066443683
+49,raising,1,DM,demographics,1,1,0.199585966
+49,raising,2,HTN,demographics,1,1,0.078246432
+49,raising,3,BP,symptoms_exam,140,140 mmHg,0.061169394
+49,raising,4,PLT,lab_echo,174,174 cells/uL,0.046313481
+49,raising,5,Dyspnea,symptoms_exam,N,no,0.043724876
+50,lowering,1,Typical Chest Pain,symptoms_exam,0,0,-0.301803532
+50,lowering,2,Atypical,symptoms_exam,Y,yes,-0.101039419
+50,lowering,3,FBS,lab_echo,83,83 mg/dL,-0.082771670
+50,lowering,4,DM,demographics,0,0,-0.082641064
+50,lowering,5,Region RWMA,lab_echo,0,0,-0.066443683
+50,raising,1,Age,demographics,73,73 years,0.242670551
+50,raising,2,Tinversion,ecg,1,1,0.192913659
+50,raising,3,HTN,demographics,1,1,0.078246432
+50,raising,4,BP,symptoms_exam,140,140 mmHg,0.061169394
+50,raising,5,PLT,lab_echo,172,172 cells/uL,0.048269551
+51,lowering,1,Tinversion,ecg,0,0,-0.822609240
+51,lowering,2,Sex,demographics,Fmale,female (source typo Fmale),-0.657972492
+51,lowering,3,Region RWMA,lab_echo,0,0,-0.639110980
+51,lowering,4,Age,demographics,55,55 years,-0.457893405
+51,lowering,5,VHD,lab_echo,mild,mild,-0.421199693
+51,raising,1,Typical Chest Pain,symptoms_exam,1,1,1.679546928
+51,raising,2,DM,demographics,1,1,1.183022571
+51,raising,3,TG,lab_echo,216,216 mg/dL,0.693128895
+51,raising,4,HTN,demographics,1,1,0.598127567
+51,raising,5,FBS,lab_echo,190,190 mg/dL,0.248638154
+52,lowering,1,HTN,demographics,0,0,-0.115761844
+52,lowering,2,DM,demographics,0,0,-0.082641064
+52,lowering,3,Tinversion,ecg,0,0,-0.069622975
+52,lowering,4,BP,symptoms_exam,120,120 mmHg,-0.056928316
+52,lowering,5,PR,symptoms_exam,70,70 bpm,-0.049360642
+52,raising,1,Region RWMA,lab_echo,4,4,0.414608581
+52,raising,2,Age,demographics,73,73 years,0.242670551
+52,raising,3,Typical Chest Pain,symptoms_exam,1,1,0.233749795
+52,raising,4,St Depression,ecg,1,1,0.168004151
+52,raising,5,Lymph,lab_echo,17,17 %,0.067777160
+53,lowering,1,Typical Chest Pain,symptoms_exam,0,0,-0.301803532
+53,lowering,2,Age,demographics,48,48 years,-0.177568348
+53,lowering,3,HTN,demographics,0,0,-0.115761844
+53,lowering,4,DM,demographics,0,0,-0.082641064
+53,lowering,5,Tinversion,ecg,0,0,-0.069622975
+53,raising,1,Region RWMA,lab_echo,2,2,0.174082449
+53,raising,2,St Depression,ecg,1,1,0.168004151
+53,raising,3,FH,demographics,1,1,0.100397998
+53,raising,4,Current Smoker,demographics,1,1,0.046781534
+53,raising,5,Dyspnea,symptoms_exam,N,no,0.043724876
+54,lowering,1,Typical Chest Pain,symptoms_exam,0,0,-0.281243475
+54,lowering,2,HTN,demographics,0,0,-0.173363719
+54,lowering,3,BP,symptoms_exam,110,110 mmHg,-0.150022178
+54,lowering,4,ESR,lab_echo,5,5 mm/h,-0.098379865
+54,lowering,5,Region RWMA,lab_echo,0,0,-0.080258186
+54,raising,1,EF-TTE,lab_echo,35,35 %,0.127649596
+54,raising,2,PR,symptoms_exam,90,90 bpm,0.097682186
+54,raising,3,Lymph,lab_echo,19,19 %,0.056648358
+54,raising,4,Atypical,symptoms_exam,N,no,0.046519166
+54,raising,5,BMI,demographics,24.677021338365513,24.7 kg/m2,0.030699444
+55,lowering,1,Age,demographics,53,53 years,-0.300359251
+55,lowering,2,DM,demographics,0,0,-0.251907457
+55,lowering,3,TG,lab_echo,82,82 mg/dL,-0.163478924
+55,lowering,4,K,lab_echo,3.7,3.7 mEq/L,-0.160879003
+55,lowering,5,St Depression,ecg,0,0,-0.118730745
+55,raising,1,Typical Chest Pain,symptoms_exam,1,1,0.644622222
+55,raising,2,Tinversion,ecg,1,1,0.546975953
+55,raising,3,Current Smoker,demographics,1,1,0.405494445
+55,raising,4,ESR,lab_echo,36,36 mm/h,0.257579873
+55,raising,5,HTN,demographics,1,1,0.220779589
+56,lowering,1,Tinversion,ecg,0,0,-0.069622975
+56,lowering,2,Diastolic Murmur,symptoms_exam,Y,yes,-0.056319858
+56,lowering,3,EF-TTE,lab_echo,55,55 %,-0.054812696
+56,lowering,4,Dyspnea,symptoms_exam,Y,yes,-0.049383390
+56,lowering,5,TG,lab_echo,85,85 mg/dL,-0.047184790
+56,raising,1,BP,symptoms_exam,170,170 mmHg,0.238315961
+56,raising,2,Typical Chest Pain,symptoms_exam,1,1,0.233749795
+56,raising,3,FBS,lab_echo,210,210 mg/dL,0.208112351
+56,raising,4,DM,demographics,1,1,0.199585966
+56,raising,5,PR,symptoms_exam,90,90 bpm,0.130042494
+57,lowering,1,FBS,lab_echo,70,70 mg/dL,-0.093494326
+57,lowering,2,DM,demographics,0,0,-0.060901143
+57,lowering,3,Neut,lab_echo,49,49 %,-0.033687582
+57,lowering,4,FH,demographics,0,0,-0.030115589
+57,lowering,5,ESR,lab_echo,15,15 mm/h,-0.025088275
+57,raising,1,Typical Chest Pain,symptoms_exam,1,1,0.215711015
+57,raising,2,Age,demographics,70,70 years,0.195162051
+57,raising,3,St Depression,ecg,1,1,0.175022794
+57,raising,4,Region RWMA,lab_echo,2,2,0.155338425
+57,raising,5,Tinversion,ecg,1,1,0.151619828
+58,lowering,1,Typical Chest Pain,symptoms_exam,0,0,-1.874843082
+58,lowering,2,HTN,demographics,0,0,-0.853328662
+58,lowering,3,Tinversion,ecg,0,0,-0.822609240
+58,lowering,4,EF-TTE,lab_echo,55,55 %,-0.642962079
+58,lowering,5,Region RWMA,lab_echo,0,0,-0.639110980
+58,raising,1,Age,demographics,81,81 years,2.901411392
+58,raising,2,Current Smoker,demographics,1,1,0.737811070
+58,raising,3,VHD,lab_echo,N,no,0.584027084
+58,raising,4,Sex,demographics,Male,male,0.471753862
+58,raising,5,St Depression,ecg,1,1,0.380878321
+59,lowering,1,DM,demographics,0,0,-0.251907457
+59,lowering,2,Tinversion,ecg,0,0,-0.245045227
+59,lowering,3,Sex,demographics,Fmale,female (source typo Fmale),-0.194521839
+59,lowering,4,Age,demographics,56,56 years,-0.149763615
+59,lowering,5,CR,lab_echo,0.8,0.8 mg/dL,-0.126181185
+59,raising,1,Typical Chest Pain,symptoms_exam,1,1,0.644622222
+59,raising,2,ESR,lab_echo,51,51 mm/h,0.490301787
+59,raising,3,BP,symptoms_exam,150,150 mmHg,0.230708179
+59,raising,4,HTN,demographics,1,1,0.220779589
+59,raising,5,Region RWMA,lab_echo,1,1,0.202699896
+60,lowering,1,Typical Chest Pain,symptoms_exam,0,0,-0.874482426
+60,lowering,2,Age,demographics,47,47 years,-0.518795860
+60,lowering,3,Region RWMA,lab_echo,0,0,-0.251088041
+60,lowering,4,DM,demographics,0,0,-0.244549926
+60,lowering,5,ESR,lab_echo,1,1 mm/h,-0.226848127
+60,raising,1,BP,symptoms_exam,160,160 mmHg,0.536586377
+60,raising,2,HTN,demographics,1,1,0.340902031
+60,raising,3,Dyspnea,symptoms_exam,N,no,0.157332227
+60,raising,4,BUN,lab_echo,11,11 mg/dL,0.127919302
+60,raising,5,Sex,demographics,Male,male,0.080462543
+61,lowering,1,Age,demographics,47,47 years,-0.224431346
+61,lowering,2,HTN,demographics,0,0,-0.173363719
+61,lowering,3,BP,symptoms_exam,110,110 mmHg,-0.150022178
+61,lowering,4,EF-TTE,lab_echo,60,60 %,-0.141241914
+61,lowering,5,PLT,lab_echo,392,392 cells/uL,-0.113988181
+61,raising,1,Typical Chest Pain,symptoms_exam,1,1,0.215711015
+61,raising,2,Tinversion,ecg,1,1,0.151619828
+61,raising,3,Current Smoker,demographics,1,1,0.061920313
+61,raising,4,BMI,demographics,22.321428571428577,22.3 kg/m2,0.059515727
+61,raising,5,Atypical,symptoms_exam,N,no,0.046519166
+62,lowering,1,Age,demographics,41,41 years,-0.333890493
+62,lowering,2,Typical Chest Pain,symptoms_exam,0,0,-0.281243475
+62,lowering,3,Weight,demographics,120,120 kg,-0.177850611
+62,lowering,4,ESR,lab_echo,2,2 mm/h,-0.120367343
+62,lowering,5,Atypical,symptoms_exam,Y,yes,-0.110267654
+62,raising,1,DM,demographics,1,1,0.170015692
+62,raising,2,FH,demographics,1,1,0.158885692
+62,raising,3,HTN,demographics,1,1,0.098637978
+62,raising,4,K,lab_echo,5.0,5 mEq/L,0.089665645
+62,raising,5,Dyspnea,symptoms_exam,N,no,0.033404562
+63,lowering,1,Typical Chest Pain,symptoms_exam,0,0,-0.874482426
+63,lowering,2,LDL,lab_echo,170,170 mg/dL,-0.241523647
+63,lowering,3,Dyspnea,symptoms_exam,Y,yes,-0.227493895
+63,lowering,4,FH,demographics,0,0,-0.213829888
+63,lowering,5,BMI,demographics,34.80874965389027,34.8 kg/m2,-0.158962107
+63,raising,1,DM,demographics,1,1,0.697227449
+63,raising,2,BP,symptoms_exam,160,160 mmHg,0.536586377
+63,raising,3,Age,demographics,68,68 years,0.422465746
+63,raising,4,TG,lab_echo,310,310 mg/dL,0.375651420
+63,raising,5,HTN,demographics,1,1,0.340902031
+64,lowering,1,Typical Chest Pain,symptoms_exam,0,0,-0.301803532
+64,lowering,2,BP,symptoms_exam,110,110 mmHg,-0.115977172
+64,lowering,3,HTN,demographics,0,0,-0.115761844
+64,lowering,4,DM,demographics,0,0,-0.082641064
+64,lowering,5,Nonanginal,symptoms_exam,Y,yes,-0.075625218
+64,raising,1,PR,symptoms_exam,90,90 bpm,0.130042494
+64,raising,2,Current Smoker,demographics,1,1,0.046781534
+64,raising,3,Atypical,symptoms_exam,N,no,0.040729068
+64,raising,4,PLT,lab_echo,180,180 cells/uL,0.040445270
+64,raising,5,K,lab_echo,4.4,4.4 mEq/L,0.021630347
+65,lowering,1,Region RWMA,lab_echo,0,0,-0.251088041
+65,lowering,2,Age,demographics,53,53 years,-0.249863973
+65,lowering,3,DM,demographics,0,0,-0.244549926
+65,lowering,4,PLT,lab_echo,339,339 cells/uL,-0.232332055
+65,lowering,5,EF-TTE,lab_echo,55,55 %,-0.229590197
+65,raising,1,Typical Chest Pain,symptoms_exam,1,1,0.708330765
+65,raising,2,HTN,demographics,1,1,0.340902031
+65,raising,3,Function Class,symptoms_exam,2,2,0.274613708
+65,raising,4,TG,lab_echo,250,250 mg/dL,0.231943711
+65,raising,5,St Depression,ecg,1,1,0.189774883
+66,lowering,1,Age,demographics,53,53 years,-0.114972199
+66,lowering,2,FBS,lab_echo,89,89 mg/dL,-0.054028581
+66,lowering,3,Dyspnea,symptoms_exam,Y,yes,-0.047657175
+66,lowering,4,BMI,demographics,30.832893829364274,30.8 kg/m2,-0.044606172
+66,lowering,5,FH,demographics,0,0,-0.030115589
+66,raising,1,Region RWMA,lab_echo,3,3,0.273136730
+66,raising,2,Typical Chest Pain,symptoms_exam,1,1,0.215711015
+66,raising,3,St Depression,ecg,1,1,0.175022794
+66,raising,4,DM,demographics,1,1,0.170015692
+66,raising,5,Tinversion,ecg,1,1,0.151619828
+67,lowering,1,Age,demographics,30,30 years,-0.480140356
+67,lowering,2,PLT,lab_echo,350,350 cells/uL,-0.125820721
+67,lowering,3,DM,demographics,0,0,-0.082641064
+67,lowering,4,Tinversion,ecg,0,0,-0.069622975
+67,lowering,5,Region RWMA,lab_echo,0,0,-0.066443683
+67,raising,1,Typical Chest Pain,symptoms_exam,1,1,0.233749795
+67,raising,2,TG,lab_echo,290,290 mg/dL,0.111272233
+67,raising,3,HTN,demographics,1,1,0.078246432
+67,raising,4,BP,symptoms_exam,140,140 mmHg,0.061169394
+67,raising,5,Dyspnea,symptoms_exam,N,no,0.043724876
+68,lowering,1,Typical Chest Pain,symptoms_exam,0,0,-0.874482426
+68,lowering,2,Age,demographics,47,47 years,-0.518795860
+68,lowering,3,Nonanginal,symptoms_exam,Y,yes,-0.301550521
+68,lowering,4,Region RWMA,lab_echo,0,0,-0.251088041
+68,lowering,5,Dyspnea,symptoms_exam,Y,yes,-0.227493895
+68,raising,1,DM,demographics,1,1,0.697227449
+68,raising,2,HTN,demographics,1,1,0.340902031
+68,raising,3,Function Class,symptoms_exam,2,2,0.274613708
+68,raising,4,BMI,demographics,19.05197378448407,19.1 kg/m2,0.174003425
+68,raising,5,BUN,lab_echo,9,9 mg/dL,0.168610679
+69,lowering,1,HTN,demographics,0,0,-0.115761844
+69,lowering,2,DM,demographics,0,0,-0.082641064
+69,lowering,3,Region RWMA,lab_echo,0,0,-0.066443683
+69,lowering,4,EF-TTE,lab_echo,55,55 %,-0.054812696
+69,lowering,5,PR,symptoms_exam,70,70 bpm,-0.049360642
+69,raising,1,Age,demographics,80,80 years,0.360337443
+69,raising,2,Typical Chest Pain,symptoms_exam,1,1,0.233749795
+69,raising,3,Tinversion,ecg,1,1,0.192913659
+69,raising,4,St Depression,ecg,1,1,0.168004151
+69,raising,5,TG,lab_echo,238,238 mg/dL,0.071078256
+70,lowering,1,Typical Chest Pain,symptoms_exam,0,0,-0.281243475
+70,lowering,2,Age,demographics,52,52 years,-0.133215390
+70,lowering,3,Atypical,symptoms_exam,Y,yes,-0.110267654
+70,lowering,4,Lymph,lab_echo,55,55 %,-0.093436576
+70,lowering,5,EF-TTE,lab_echo,55,55 %,-0.087463612
+70,raising,1,DM,demographics,1,1,0.170015692
+70,raising,2,HTN,demographics,1,1,0.098637978
+70,raising,3,Function Class,symptoms_exam,2,2,0.027458120
+70,raising,4,K,lab_echo,4.4,4.4 mEq/L,0.020711501
+70,raising,5,Weight,demographics,70,70 kg,0.015835430
+71,lowering,1,Region RWMA,lab_echo,0,0,-0.251088041
+71,lowering,2,DM,demographics,0,0,-0.244549926
+71,lowering,3,Dyspnea,symptoms_exam,Y,yes,-0.227493895
+71,lowering,4,FH,demographics,0,0,-0.213829888
+71,lowering,5,TG,lab_echo,76,76 mg/dL,-0.184808642
+71,raising,1,Typical Chest Pain,symptoms_exam,1,1,0.708330765
+71,raising,2,ESR,lab_echo,50,50 mm/h,0.369451825
+71,raising,3,EF-TTE,lab_echo,35,35 %,0.352016879
+71,raising,4,HTN,demographics,1,1,0.340902031
+71,raising,5,Function Class,symptoms_exam,2,2,0.274613708
+72,lowering,1,Region RWMA,lab_echo,0,0,-0.251088041
+72,lowering,2,DM,demographics,0,0,-0.244549926
+72,lowering,3,Dyspnea,symptoms_exam,Y,yes,-0.227493895
+72,lowering,4,FH,demographics,0,0,-0.213829888
+72,lowering,5,TG,lab_echo,65,65 mg/dL,-0.211155055
+72,raising,1,Typical Chest Pain,symptoms_exam,1,1,0.708330765
+72,raising,2,HTN,demographics,1,1,0.340902031
+72,raising,3,Function Class,symptoms_exam,2,2,0.274613708
+72,raising,4,BP,symptoms_exam,140,140 mmHg,0.197709426
+72,raising,5,Atypical,symptoms_exam,N,no,0.080775580
+73,lowering,1,DM,demographics,0,0,-0.251907457
+73,lowering,2,Tinversion,ecg,0,0,-0.245045227
+73,lowering,3,Region RWMA,lab_echo,0,0,-0.228931647
+73,lowering,4,TG,lab_echo,72,72 mg/dL,-0.188093918
+73,lowering,5,HB,lab_echo,15.8,15.8 g/dL,-0.169719301
+73,raising,1,Typical Chest Pain,symptoms_exam,1,1,0.644622222
+73,raising,2,BP,symptoms_exam,180,180 mmHg,0.567467698
+73,raising,3,Current Smoker,demographics,1,1,0.405494445
+73,raising,4,LVH,ecg,Y,yes,0.251970585
+73,raising,5,HTN,demographics,1,1,0.220779589
+74,lowering,1,K,lab_echo,3.8,3.8 mEq/L,-0.077905912
+74,lowering,2,Tinversion,ecg,0,0,-0.069622975
+74,lowering,3,St Depression,ecg,0,0,-0.044644460
+74,lowering,4,BUN,lab_echo,39,39 mg/dL,-0.026647200
+74,lowering,5,Sex,demographics,Fmale,female (source typo Fmale),-0.024067652
+74,raising,1,Region RWMA,lab_echo,3,3,0.294345515
+74,raising,2,St Elevation,ecg,1,1,0.294216369
+74,raising,3,Q Wave,ecg,1,1,0.284082356
+74,raising,4,Typical Chest Pain,symptoms_exam,1,1,0.233749795
+74,raising,5,DM,demographics,1,1,0.199585966
+75,lowering,1,Age,demographics,49,49 years,-0.501153431
+75,lowering,2,EF-TTE,lab_echo,60,60 %,-0.273964965
+75,lowering,3,DM,demographics,0,0,-0.251907457
+75,lowering,4,Tinversion,ecg,0,0,-0.245045227
+75,lowering,5,Region RWMA,lab_echo,0,0,-0.228931647
+75,raising,1,Typical Chest Pain,symptoms_exam,1,1,0.644622222
+75,raising,2,HDL,lab_echo,66.0,66 mg/dL,0.333459697
+75,raising,3,CR,lab_echo,1.5,1.5 mg/dL,0.241339645
+75,raising,4,HTN,demographics,1,1,0.220779589
+75,raising,5,Atypical,symptoms_exam,N,no,0.146273161
+76,lowering,1,Tinversion,ecg,0,0,-0.245045227
+76,lowering,2,Region RWMA,lab_echo,0,0,-0.228931647
+76,lowering,3,BMI,demographics,34.666666666666664,34.7 kg/m2,-0.206147864
+76,lowering,4,Sex,demographics,Fmale,female (source typo Fmale),-0.194521839
+76,lowering,5,PLT,lab_echo,290,290 cells/uL,-0.158838254
+76,raising,1,Typical Chest Pain,symptoms_exam,1,1,0.644622222
+76,raising,2,DM,demographics,1,1,0.577097082
+76,raising,3,BP,symptoms_exam,180,180 mmHg,0.567467698
+76,raising,4,Age,demographics,70,70 years,0.553016016
+76,raising,5,ESR,lab_echo,36,36 mm/h,0.257579873
+77,lowering,1,Typical Chest Pain,symptoms_exam,0,0,-0.874482426
+77,lowering,2,Region RWMA,lab_echo,0,0,-0.251088041
+77,lowering,3,DM,demographics,0,0,-0.244549926
+77,lowering,4,LDL,lab_echo,168,168 mg/dL,-0.234160990
+77,lowering,5,FH,demographics,0,0,-0.213829888
+77,raising,1,BP,symptoms_exam,190,190 mmHg,1.044901803
+77,raising,2,Age,demographics,70,70 years,0.512109709
+77,raising,3,HTN,demographics,1,1,0.340902031
+77,raising,4,PR,symptoms_exam,90,90 bpm,0.203545170
+77,raising,5,Dyspnea,symptoms_exam,N,no,0.157332227
+78,lowering,1,HTN,demographics,0,0,-0.173363719
+78,lowering,2,ESR,lab_echo,3,3 mm/h,-0.113038184
+78,lowering,3,FBS,lab_echo,72,72 mg/dL,-0.089340037
+78,lowering,4,BP,symptoms_exam,120,120 mmHg,-0.080190883
+78,lowering,5,Tinversion,ecg,0,0,-0.069138642
+78,raising,1,Typical Chest Pain,symptoms_exam,1,1,0.215711015
+78,raising,2,Region RWMA,lab_echo,2,2,0.155338425
+78,raising,3,Age,demographics,66,66 years,0.122189286
+78,raising,4,EF-TTE,lab_echo,40,40 %,0.073871294
+78,raising,5,BMI,demographics,21.777553339224845,21.8 kg/m2,0.066169026
+79,lowering,1,Typical Chest Pain,symptoms_exam,0,0,-0.301803532
+79,lowering,2,Age,demographics,52,52 years,-0.110330124
+79,lowering,3,Atypical,symptoms_exam,Y,yes,-0.101039419
+79,lowering,4,DM,demographics,0,0,-0.082641064
+79,lowering,5,K,lab_echo,3.8,3.8 mEq/L,-0.077905912
+79,raising,1,HTN,demographics,1,1,0.078246432
+79,raising,2,BP,symptoms_exam,140,140 mmHg,0.061169394
+79,raising,3,Lymph,lab_echo,23,23 %,0.040301985
+79,raising,4,Function Class,symptoms_exam,2,2,0.020120438
+79,raising,5,Sex,demographics,Male,male,0.016267950
+80,lowering,1,Tinversion,ecg,0,0,-0.245045227
+80,lowering,2,K,lab_echo,3.5,3.5 mEq/L,-0.220794846
+80,lowering,3,BP,symptoms_exam,110,110 mmHg,-0.218304514
+80,lowering,4,TG,lab_echo,89,89 mg/dL,-0.146248427
+80,lowering,5,VHD,lab_echo,Moderate,Moderate,-0.131975035
+80,raising,1,Region RWMA,lab_echo,3,3,1.065962982
+80,raising,2,Typical Chest Pain,symptoms_exam,1,1,0.644622222
+80,raising,3,DM,demographics,1,1,0.577097082
+80,raising,4,St Depression,ecg,1,1,0.369684366
+80,raising,5,Age,demographics,65,65 years,0.302023291
+81,lowering,1,BP,symptoms_exam,90,90 mmHg,-0.234074883
+81,lowering,2,HTN,demographics,0,0,-0.115761844
+81,lowering,3,DM,demographics,0,0,-0.082641064
+81,lowering,4,Age,demographics,55,55 years,-0.059901456
+81,lowering,5,St Depression,ecg,0,0,-0.044644460
+81,raising,1,Region RWMA,lab_echo,3,3,0.294345515
+81,raising,2,St Elevation,ecg,1,1,0.294216369
+81,raising,3,Typical Chest Pain,symptoms_exam,1,1,0.233749795
+81,raising,4,K,lab_echo,5.6,5.6 mEq/L,0.220702865
+81,raising,5,PR,symptoms_exam,100,100 bpm,0.219744061
+82,lowering,1,Typical Chest Pain,symptoms_exam,0,0,-0.281243475
+82,lowering,2,Atypical,symptoms_exam,Y,yes,-0.110267654
+82,lowering,3,Region RWMA,lab_echo,0,0,-0.080258186
+82,lowering,4,LDL,lab_echo,157,157 mg/dL,-0.069350568
+82,lowering,5,Tinversion,ecg,0,0,-0.069138642
+82,raising,1,Age,demographics,86,86 years,0.487053109
+82,raising,2,FBS,lab_echo,270,270 mg/dL,0.321934562
+82,raising,3,BP,symptoms_exam,160,160 mmHg,0.199134297
+82,raising,4,DM,demographics,1,1,0.170015692
+82,raising,5,HTN,demographics,1,1,0.098637978
+83,lowering,1,Typical Chest Pain,symptoms_exam,0,0,-0.712082687
+83,lowering,2,DM,demographics,0,0,-0.251907457
+83,lowering,3,Tinversion,ecg,0,0,-0.245045227
+83,lowering,4,Sex,demographics,Fmale,female (source typo Fmale),-0.194521839
+83,lowering,5,BMI,demographics,33.782262060267556,33.8 kg/m2,-0.181586549
+83,raising,1,Region RWMA,lab_echo,2,2,0.634331439
+83,raising,2,EF-TTE,lab_echo,20,20 %,0.600211477
+83,raising,3,HTN,demographics,1,1,0.220779589
+83,raising,4,K,lab_echo,4.9,4.9 mEq/L,0.198616053
+83,raising,5,Atypical,symptoms_exam,N,no,0.146273161
+84,lowering,1,Age,demographics,52,52 years,-0.350557796
+84,lowering,2,BMI,demographics,38.28124999999999,38.3 kg/m2,-0.306530559
+84,lowering,3,BP,symptoms_exam,105,105 mmHg,-0.274431100
+84,lowering,4,Region RWMA,lab_echo,0,0,-0.228931647
+84,lowering,5,Sex,demographics,Fmale,female (source typo Fmale),-0.194521839
+84,raising,1,Typical Chest Pain,symptoms_exam,1,1,0.644622222
+84,raising,2,FH,demographics,1,1,0.599568816
+84,raising,3,DM,demographics,1,1,0.577097082
+84,raising,4,Tinversion,ecg,1,1,0.546975953
+84,raising,5,St Depression,ecg,1,1,0.369684366
+85,lowering,1,HTN,demographics,0,0,-0.115761844
+85,lowering,2,DM,demographics,0,0,-0.082641064
+85,lowering,3,Tinversion,ecg,0,0,-0.069622975
+85,lowering,4,Region RWMA,lab_echo,0,0,-0.066443683
+85,lowering,5,Lymph,lab_echo,44,44 %,-0.055861131
+85,raising,1,Typical Chest Pain,symptoms_exam,1,1,0.233749795
+85,raising,2,FH,demographics,1,1,0.100397998
+85,raising,3,K,lab_echo,4.7,4.7 mEq/L,0.071398477
+85,raising,4,Atypical,symptoms_exam,N,no,0.040729068
+85,raising,5,BMI,demographics,23.030045351473927,23.0 kg/m2,0.015641708
+86,lowering,1,Tinversion,ecg,0,0,-0.822609240
+86,lowering,2,HB,lab_echo,17.2,17.2 g/dL,-0.738027709
+86,lowering,3,Region RWMA,lab_echo,0,0,-0.639110980
+86,lowering,4,TG,lab_echo,95,95 mg/dL,-0.608046156
+86,lowering,5,VHD,lab_echo,mild,mild,-0.421199693
+86,raising,1,Age,demographics,75,75 years,2.126187208
+86,raising,2,Typical Chest Pain,symptoms_exam,1,1,1.679546928
+86,raising,3,DM,demographics,1,1,1.183022571
+86,raising,4,HTN,demographics,1,1,0.598127567
+86,raising,5,Function Class,symptoms_exam,3,3,0.486965940
+87,lowering,1,EF-TTE,lab_echo,60,60 %,-0.374991966
+87,lowering,2,Region RWMA,lab_echo,0,0,-0.251088041
+87,lowering,3,DM,demographics,0,0,-0.244549926
+87,lowering,4,FH,demographics,0,0,-0.213829888
+87,lowering,5,Function Class,symptoms_exam,0,0,-0.141328394
+87,raising,1,Age,demographics,81,81 years,1.005151502
+87,raising,2,BP,symptoms_exam,180,180 mmHg,0.875463328
+87,raising,3,Typical Chest Pain,symptoms_exam,1,1,0.708330765
+87,raising,4,HTN,demographics,1,1,0.340902031
+87,raising,5,St Depression,ecg,1,1,0.189774883
+88,lowering,1,Region RWMA,lab_echo,0,0,-0.251088041
+88,lowering,2,DM,demographics,0,0,-0.244549926
+88,lowering,3,PR,symptoms_exam,65,65 bpm,-0.151247548
+88,lowering,4,Function Class,symptoms_exam,0,0,-0.141328394
+88,lowering,5,BP,symptoms_exam,120,120 mmHg,-0.141167525
+88,raising,1,FH,demographics,1,1,1.120763552
+88,raising,2,Typical Chest Pain,symptoms_exam,1,1,0.708330765
+88,raising,3,Age,demographics,71,71 years,0.556931690
+88,raising,4,HTN,demographics,1,1,0.340902031
+88,raising,5,EF-TTE,lab_echo,40,40 %,0.206615110
+89,lowering,1,Region RWMA,lab_echo,0,0,-0.251088041
+89,lowering,2,Dyspnea,symptoms_exam,Y,yes,-0.227493895
+89,lowering,3,FH,demographics,0,0,-0.213829888
+89,lowering,4,TG,lab_echo,83,83 mg/dL,-0.168042743
+89,lowering,5,Function Class,symptoms_exam,0,0,-0.141328394
+89,raising,1,St Elevation,ecg,1,1,1.071700818
+89,raising,2,Q Wave,ecg,1,1,0.767307500
+89,raising,3,Typical Chest Pain,symptoms_exam,1,1,0.708330765
+89,raising,4,DM,demographics,1,1,0.697227449
+89,raising,5,BP,symptoms_exam,160,160 mmHg,0.536586377
+90,lowering,1,HTN,demographics,0,0,-0.420866705
+90,lowering,2,Region RWMA,lab_echo,0,0,-0.251088041
+90,lowering,3,DM,demographics,0,0,-0.244549926
+90,lowering,4,EF-TTE,lab_echo,55,55 %,-0.229590197
+90,lowering,5,FH,demographics,0,0,-0.213829888
+90,raising,1,Typical Chest Pain,symptoms_exam,1,1,0.708330765
+90,raising,2,BUN,lab_echo,9,9 mg/dL,0.168610679
+90,raising,3,Dyspnea,symptoms_exam,N,no,0.157332227
+90,raising,4,Current Smoker,demographics,1,1,0.155863150
+90,raising,5,VHD,lab_echo,N,no,0.131383278
+91,lowering,1,Typical Chest Pain,symptoms_exam,0,0,-0.301803532
+91,lowering,2,HTN,demographics,0,0,-0.115761844
+91,lowering,3,Atypical,symptoms_exam,Y,yes,-0.101039419
+91,lowering,4,DM,demographics,0,0,-0.082641064
+91,lowering,5,Tinversion,ecg,0,0,-0.069622975
+91,raising,1,PR,symptoms_exam,95,95 bpm,0.174893277
+91,raising,2,St Depression,ecg,1,1,0.168004151
+91,raising,3,Age,demographics,65,65 years,0.108194103
+91,raising,4,PLT,lab_echo,173,173 cells/uL,0.047291516
+91,raising,5,Dyspnea,symptoms_exam,N,no,0.043724876
+92,lowering,1,BP,symptoms_exam,110,110 mmHg,-0.310606001
+92,lowering,2,Region RWMA,lab_echo,0,0,-0.251088041
+92,lowering,3,DM,demographics,0,0,-0.244549926
+92,lowering,4,Dyspnea,symptoms_exam,Y,yes,-0.227493895
+92,lowering,5,HB,lab_echo,16.6,16.6 g/dL,-0.113466679
+92,raising,1,FH,demographics,1,1,1.120763552
+92,raising,2,Typical Chest Pain,symptoms_exam,1,1,0.708330765
+92,raising,3,HTN,demographics,1,1,0.340902031
+92,raising,4,Function Class,symptoms_exam,2,2,0.274613708
+92,raising,5,EF-TTE,lab_echo,40,40 %,0.206615110
+93,lowering,1,DM,demographics,0,0,-0.251907457
+93,lowering,2,Tinversion,ecg,0,0,-0.245045227
+93,lowering,3,Region RWMA,lab_echo,0,0,-0.228931647
+93,lowering,4,ESR,lab_echo,10,10 mm/h,-0.145804780
+93,lowering,5,CR,lab_echo,0.8,0.8 mg/dL,-0.126181185
+93,raising,1,Typical Chest Pain,symptoms_exam,1,1,0.644622222
+93,raising,2,Current Smoker,demographics,1,1,0.405494445
+93,raising,3,Age,demographics,65,65 years,0.302023291
+93,raising,4,HDL,lab_echo,61.0,61 mg/dL,0.268935210
+93,raising,5,LDL,lab_echo,232,232 mg/dL,0.230206295
+94,lowering,1,Age,demographics,50,50 years,-1.103913559
+94,lowering,2,HTN,demographics,0,0,-0.853328662
+94,lowering,3,TG,lab_echo,94,94 mg/dL,-0.618799669
+94,lowering,4,DM,demographics,0,0,-0.525787809
+94,lowering,5,VHD,lab_echo,mild,mild,-0.421199693
+94,raising,1,Region RWMA,lab_echo,3,3,2.716221664
+94,raising,2,Q Wave,ecg,1,1,2.282802592
+94,raising,3,Typical Chest Pain,symptoms_exam,1,1,1.679546928
+94,raising,4,Tinversion,ecg,1,1,1.672638787
+94,raising,5,PR,symptoms_exam,90,90 bpm,0.758105927
+95,lowering,1,Age,demographics,48,48 years,-0.177568348
+95,lowering,2,HTN,demographics,0,0,-0.115761844
+95,lowering,3,DM,demographics,0,0,-0.082641064
+95,lowering,4,BP,symptoms_exam,120,120 mmHg,-0.056928316
+95,lowering,5,PR,symptoms_exam,70,70 bpm,-0.049360642
+95,raising,1,Typical Chest Pain,symptoms_exam,1,1,0.233749795
+95,raising,2,Tinversion,ecg,1,1,0.192913659
+95,raising,3,Region RWMA,lab_echo,2,2,0.174082449
+95,raising,4,Current Smoker,demographics,1,1,0.046781534
+95,raising,5,Dyspnea,symptoms_exam,N,no,0.043724876
+96,lowering,1,HTN,demographics,0,0,-0.173363719
+96,lowering,2,BP,symptoms_exam,110,110 mmHg,-0.150022178
+96,lowering,3,Tinversion,ecg,0,0,-0.069138642
+96,lowering,4,DM,demographics,0,0,-0.060901143
+96,lowering,5,ESR,lab_echo,11,11 mm/h,-0.054404911
+96,raising,1,Typical Chest Pain,symptoms_exam,1,1,0.215711015
+96,raising,2,Age,demographics,66,66 years,0.122189286
+96,raising,3,Atypical,symptoms_exam,N,no,0.046519166
+96,raising,4,Region RWMA,lab_echo,1,1,0.037540119
+96,raising,5,TG,lab_echo,210,210 mg/dL,0.031276373
+97,lowering,1,Typical Chest Pain,symptoms_exam,0,0,-0.712082687
+97,lowering,2,Atypical,symptoms_exam,Y,yes,-0.267405623
+97,lowering,3,DM,demographics,0,0,-0.251907457
+97,lowering,4,HB,lab_echo,15.5,15.5 g/dL,-0.150752933
+97,lowering,5,CR,lab_echo,0.8,0.8 mg/dL,-0.126181185
+97,raising,1,Age,demographics,77,77 years,0.904405832
+97,raising,2,Region RWMA,lab_echo,2,2,0.634331439
+97,raising,3,Tinversion,ecg,1,1,0.546975953
+97,raising,4,HTN,demographics,1,1,0.220779589
+97,raising,5,EF-TTE,lab_echo,40,40 %,0.163123256
+98,lowering,1,HTN,demographics,0,0,-0.853328662
+98,lowering,2,Tinversion,ecg,0,0,-0.822609240
+98,lowering,3,TG,lab_echo,98,98 mg/dL,-0.575785618
+98,lowering,4,DM,demographics,0,0,-0.525787809
+98,lowering,5,FH,demographics,0,0,-0.387411412
+98,raising,1,Typical Chest Pain,symptoms_exam,1,1,1.679546928
+98,raising,2,Region RWMA,lab_echo,2,2,1.597777449
+98,raising,3,Age,demographics,65,65 years,0.834146901
+98,raising,4,VHD,lab_echo,N,no,0.584027084
+98,raising,5,Sex,demographics,Male,male,0.471753862
+99,lowering,1,PR,symptoms_exam,50,50 bpm,-1.363774562
+99,lowering,2,HTN,demographics,0,0,-0.853328662
+99,lowering,3,TG,lab_echo,74,74 mg/dL,-0.833869925
+99,lowering,4,Region RWMA,lab_echo,0,0,-0.639110980
+99,lowering,5,DM,demographics,0,0,-0.525787809
+99,raising,1,Typical Chest Pain,symptoms_exam,1,1,1.679546928
+99,raising,2,Tinversion,ecg,1,1,1.672638787
+99,raising,3,EF-TTE,lab_echo,30,30 %,1.470822213
+99,raising,4,Sex,demographics,Male,male,0.471753862
+99,raising,5,BMI,demographics,22.432302515622492,22.4 kg/m2,0.320093710
+100,lowering,1,Typical Chest Pain,symptoms_exam,0,0,-0.712082687
+100,lowering,2,BUN,lab_echo,52,52 mg/dL,-0.580988069
+100,lowering,3,PLT,lab_echo,330,330 cells/uL,-0.251348024
+100,lowering,4,Region RWMA,lab_echo,0,0,-0.228931647
+100,lowering,5,HDL,lab_echo,24.0,24 mg/dL,-0.208545994
+100,raising,1,Age,demographics,76,76 years,0.854207287
+100,raising,2,ESR,lab_echo,66,66 mm/h,0.723023702
+100,raising,3,CR,lab_echo,2.2,2.2 mg/dL,0.608860475
+100,raising,4,FH,demographics,1,1,0.599568816
+100,raising,5,DM,demographics,1,1,0.577097082
+101,lowering,1,Region RWMA,lab_echo,0,0,-0.251088041
+101,lowering,2,DM,demographics,0,0,-0.244549926
+101,lowering,3,LDL,lab_echo,168,168 mg/dL,-0.234160990
+101,lowering,4,Function Class,symptoms_exam,0,0,-0.141328394
+101,lowering,5,TG,lab_echo,100,100 mg/dL,-0.127325559
+101,raising,1,FH,demographics,1,1,1.120763552
+101,raising,2,Age,demographics,75,75 years,0.736219615
+101,raising,3,Typical Chest Pain,symptoms_exam,1,1,0.708330765
+101,raising,4,BP,symptoms_exam,160,160 mmHg,0.536586377
+101,raising,5,HTN,demographics,1,1,0.340902031
+102,lowering,1,Typical Chest Pain,symptoms_exam,0,0,-0.281243475
+102,lowering,2,BP,symptoms_exam,105,105 mmHg,-0.184937825
+102,lowering,3,HTN,demographics,0,0,-0.173363719
+102,lowering,4,Atypical,symptoms_exam,Y,yes,-0.110267654
+102,lowering,5,ESR,lab_echo,6,6 mm/h,-0.091050706
+102,raising,1,Current Smoker,demographics,1,1,0.061920313
+102,raising,2,Dyspnea,symptoms_exam,N,no,0.033404562
+102,raising,3,PLT,lab_echo,179,179 cells/uL,0.021788922
+102,raising,4,CR,lab_echo,1.2,1.2 mg/dL,0.017004786
+102,raising,5,LDL,lab_echo,88,88 mg/dL,0.016860522
+103,lowering,1,BP,symptoms_exam,110,110 mmHg,-0.150022178
+103,lowering,2,LDL,lab_echo,168,168 mg/dL,-0.083094365
+103,lowering,3,DM,demographics,0,0,-0.060901143
+103,lowering,4,St Depression,ecg,0,0,-0.054143742
+103,lowering,5,PLT,lab_echo,281,281 cells/uL,-0.043231099
+103,raising,1,St Elevation,ecg,1,1,0.275234280
+103,raising,2,Typical Chest Pain,symptoms_exam,1,1,0.215711015
+103,raising,3,Region RWMA,lab_echo,2,2,0.155338425
+103,raising,4,Tinversion,ecg,1,1,0.151619828
+103,raising,5,HTN,demographics,1,1,0.098637978
+104,lowering,1,Age,demographics,48,48 years,-0.551351976
+104,lowering,2,EF-TTE,lab_echo,60,60 %,-0.273964965
+104,lowering,3,DM,demographics,0,0,-0.251907457
+104,lowering,4,Region RWMA,lab_echo,0,0,-0.228931647
+104,lowering,5,ESR,lab_echo,6,6 mm/h,-0.207863957
+104,raising,1,Typical Chest Pain,symptoms_exam,1,1,0.644622222
+104,raising,2,FH,demographics,1,1,0.599568816
+104,raising,3,Tinversion,ecg,1,1,0.546975953
+104,raising,4,CR,lab_echo,1.5,1.5 mg/dL,0.241339645
+104,raising,5,HTN,demographics,1,1,0.220779589
+105,lowering,1,Typical Chest Pain,symptoms_exam,0,0,-0.301803532
+105,lowering,2,BP,symptoms_exam,100,100 mmHg,-0.175026027
+105,lowering,3,Age,demographics,49,49 years,-0.160758792
+105,lowering,4,PLT,lab_echo,300,300 cells/uL,-0.076918959
+105,lowering,5,Tinversion,ecg,0,0,-0.069622975
+105,raising,1,St Elevation,ecg,1,1,0.294216369
+105,raising,2,Q Wave,ecg,1,1,0.284082356
+105,raising,3,DM,demographics,1,1,0.199585966
+105,raising,4,ESR,lab_echo,80,80 mm/h,0.199158405
+105,raising,5,Region RWMA,lab_echo,2,2,0.174082449
+106,lowering,1,Region RWMA,lab_echo,0,0,-0.251088041
+106,lowering,2,DM,demographics,0,0,-0.244549926
+106,lowering,3,EF-TTE,lab_echo,55,55 %,-0.229590197
+106,lowering,4,Dyspnea,symptoms_exam,Y,yes,-0.227493895
+106,lowering,5,FH,demographics,0,0,-0.213829888
+106,raising,1,Typical Chest Pain,symptoms_exam,1,1,0.708330765
+106,raising,2,Age,demographics,69,69 years,0.467287727
+106,raising,3,ESR,lab_echo,51,51 mm/h,0.381621211
+106,raising,4,HTN,demographics,1,1,0.340902031
+106,raising,5,BP,symptoms_exam,140,140 mmHg,0.197709426
+107,lowering,1,Typical Chest Pain,symptoms_exam,0,0,-0.281243475
+107,lowering,2,Edema,symptoms_exam,1,1,-0.157299046
+107,lowering,3,K,lab_echo,3.1,3.1 mEq/L,-0.128689144
+107,lowering,4,Atypical,symptoms_exam,Y,yes,-0.110267654
+107,lowering,5,LDL,lab_echo,180,180 mg/dL,-0.098087598
+107,raising,1,Age,demographics,75,75 years,0.286378006
+107,raising,2,HTN,demographics,1,1,0.098637978
+107,raising,3,Lymph,lab_echo,18,18 %,0.060817384
+107,raising,4,Neut,lab_echo,75,75 %,0.045699688
+107,raising,5,HB,lab_echo,11.8,11.8 g/dL,0.034124561
+108,lowering,1,Typical Chest Pain,symptoms_exam,0,0,-0.301803532
+108,lowering,2,HTN,demographics,0,0,-0.115761844
+108,lowering,3,Atypical,symptoms_exam,Y,yes,-0.101039419
+108,lowering,4,DM,demographics,0,0,-0.082641064
+108,lowering,5,FBS,lab_echo,84,84 mg/dL,-0.080481245
+108,raising,1,PLT,lab_echo,156,156 cells/uL,0.063918115
+108,raising,2,Airway disease,demographics,Y,yes,0.028689856
+108,raising,3,Age,demographics,60,60 years,0.024146324
+108,raising,4,BMI,demographics,22.67573696145125,22.7 kg/m2,0.017002304
+108,raising,5,Sex,demographics,Male,male,0.016267950
+109,lowering,1,Tinversion,ecg,0,0,-0.069622975
+109,lowering,2,Region RWMA,lab_echo,0,0,-0.066443683
+109,lowering,3,Lymph,lab_echo,44,44 %,-0.055861131
+109,lowering,4,PR,symptoms_exam,70,70 bpm,-0.049360642
+109,lowering,5,St Depression,ecg,0,0,-0.044644460
+109,raising,1,Typical Chest Pain,symptoms_exam,1,1,0.233749795
+109,raising,2,DM,demographics,1,1,0.199585966
+109,raising,3,BP,symptoms_exam,160,160 mmHg,0.179267105
+109,raising,4,FBS,lab_echo,184,184 mg/dL,0.148561292
+109,raising,5,Age,demographics,64,64 years,0.091384547
+110,lowering,1,Typical Chest Pain,symptoms_exam,0,0,-0.301803532
+110,lowering,2,Age,demographics,48,48 years,-0.177568348
+110,lowering,3,BP,symptoms_exam,100,100 mmHg,-0.175026027
+110,lowering,4,HTN,demographics,0,0,-0.115761844
+110,lowering,5,Atypical,symptoms_exam,Y,yes,-0.101039419
+110,raising,1,Tinversion,ecg,1,1,0.192913659
+110,raising,2,K,lab_echo,4.9,4.9 mEq/L,0.104577230
+110,raising,3,PLT,lab_echo,170,170 cells/uL,0.050225622
+110,raising,4,Current Smoker,demographics,1,1,0.046781534
+110,raising,5,TG,lab_echo,204,204 mg/dL,0.044797579
+111,lowering,1,Region RWMA,lab_echo,0,0,-0.251088041
+111,lowering,2,DM,demographics,0,0,-0.244549926
+111,lowering,3,Dyspnea,symptoms_exam,Y,yes,-0.227493895
+111,lowering,4,FH,demographics,0,0,-0.213829888
+111,lowering,5,Function Class,symptoms_exam,0,0,-0.141328394
+111,raising,1,Age,demographics,81,81 years,1.005151502
+111,raising,2,Typical Chest Pain,symptoms_exam,1,1,0.708330765
+111,raising,3,HTN,demographics,1,1,0.340902031
+111,raising,4,BP,symptoms_exam,140,140 mmHg,0.197709426
+111,raising,5,VHD,lab_echo,N,no,0.131383278
+112,lowering,1,K,lab_echo,3.4,3.4 mEq/L,-0.250752767
+112,lowering,2,Tinversion,ecg,0,0,-0.245045227
+112,lowering,3,Region RWMA,lab_echo,0,0,-0.228931647
+112,lowering,4,EF-TTE,lab_echo,55,55 %,-0.164692910
+112,lowering,5,ESR,lab_echo,10,10 mm/h,-0.145804780
+112,raising,1,Typical Chest Pain,symptoms_exam,1,1,0.644622222
+112,raising,2,DM,demographics,1,1,0.577097082
+112,raising,3,Age,demographics,65,65 years,0.302023291
+112,raising,4,HTN,demographics,1,1,0.220779589
+112,raising,5,Sex,demographics,Male,male,0.150659071
+113,lowering,1,Typical Chest Pain,symptoms_exam,0,0,-1.874843082
+113,lowering,2,Age,demographics,51,51 years,-0.974709528
+113,lowering,3,TG,lab_echo,75,75 mg/dL,-0.823116413
+113,lowering,4,Tinversion,ecg,0,0,-0.822609240
+113,lowering,5,Sex,demographics,Fmale,female (source typo Fmale),-0.657972492
+113,raising,1,HTN,demographics,1,1,0.598127567
+113,raising,2,VHD,lab_echo,N,no,0.584027084
+113,raising,3,BUN,lab_echo,6,6 mg/dL,0.519194220
+113,raising,4,Atypical,symptoms_exam,Y,yes,0.256032061
+113,raising,5,Dyspnea,symptoms_exam,N,no,0.237807819
+114,lowering,1,Tinversion,ecg,0,0,-0.245045227
+114,lowering,2,Na,lab_echo,153,153 mEq/L,-0.208451242
+114,lowering,3,VHD,lab_echo,Moderate,Moderate,-0.131975035
+114,lowering,4,St Depression,ecg,0,0,-0.118730745
+114,lowering,5,FH,demographics,0,0,-0.109725012
+114,raising,1,Region RWMA,lab_echo,4,4,1.497594525
+114,raising,2,EF-TTE,lab_echo,15,15 %,0.709483533
+114,raising,3,Typical Chest Pain,symptoms_exam,1,1,0.644622222
+114,raising,4,DM,demographics,1,1,0.577097082
+114,raising,5,CR,lab_echo,1.8,1.8 mg/dL,0.398848572
+115,lowering,1,Tinversion,ecg,0,0,-0.822609240
+115,lowering,2,EF-TTE,lab_echo,55,55 %,-0.642962079
+115,lowering,3,Region RWMA,lab_echo,0,0,-0.639110980
+115,lowering,4,FH,demographics,0,0,-0.387411412
+115,lowering,5,DLP,demographics,Y,yes,-0.385904194
+115,raising,1,Typical Chest Pain,symptoms_exam,1,1,1.679546928
+115,raising,2,DM,demographics,1,1,1.183022571
+115,raising,3,HTN,demographics,1,1,0.598127567
+115,raising,4,VHD,lab_echo,N,no,0.584027084
+115,raising,5,Sex,demographics,Male,male,0.471753862
+116,lowering,1,DM,demographics,0,0,-0.082641064
+116,lowering,2,FBS,lab_echo,89,89 mg/dL,-0.069029118
+116,lowering,3,Age,demographics,55,55 years,-0.059901456
+116,lowering,4,Dyspnea,symptoms_exam,Y,yes,-0.049383390
+116,lowering,5,ESR,lab_echo,4,4 mm/h,-0.046768258
+116,raising,1,Typical Chest Pain,symptoms_exam,1,1,0.233749795
+116,raising,2,Tinversion,ecg,1,1,0.192913659
+116,raising,3,PR,symptoms_exam,90,90 bpm,0.130042494
+116,raising,4,BP,symptoms_exam,150,150 mmHg,0.120218250
+116,raising,5,HTN,demographics,1,1,0.078246432
+117,lowering,1,DM,demographics,0,0,-0.082641064
+117,lowering,2,Region RWMA,lab_echo,0,0,-0.066443683
+117,lowering,3,K,lab_echo,3.9,3.9 mEq/L,-0.061316535
+117,lowering,4,PR,symptoms_exam,70,70 bpm,-0.049360642
+117,lowering,5,St Depression,ecg,0,0,-0.044644460
+117,raising,1,Typical Chest Pain,symptoms_exam,1,1,0.233749795
+117,raising,2,Tinversion,ecg,1,1,0.192913659
+117,raising,3,Age,demographics,66,66 years,0.125003659
+117,raising,4,HTN,demographics,1,1,0.078246432
+117,raising,5,BP,symptoms_exam,140,140 mmHg,0.061169394
+118,lowering,1,Age,demographics,49,49 years,-0.501153431
+118,lowering,2,Region RWMA,lab_echo,0,0,-0.228931647
+118,lowering,3,Sex,demographics,Fmale,female (source typo Fmale),-0.194521839
+118,lowering,4,CR,lab_echo,0.7,0.7 mg/dL,-0.178684160
+118,lowering,5,St Depression,ecg,0,0,-0.118730745
+118,raising,1,FBS,lab_echo,320,320 mg/dL,0.688741156
+118,raising,2,Typical Chest Pain,symptoms_exam,1,1,0.644622222
+118,raising,3,DM,demographics,1,1,0.577097082
+118,raising,4,Tinversion,ecg,1,1,0.546975953
+118,raising,5,TG,lab_echo,259,259 mg/dL,0.272206483
+119,lowering,1,HTN,demographics,0,0,-0.173363719
+119,lowering,2,ESR,lab_echo,6,6 mm/h,-0.091050706
+119,lowering,3,Region RWMA,lab_echo,0,0,-0.080258186
+119,lowering,4,Tinversion,ecg,0,0,-0.069138642
+119,lowering,5,DM,demographics,0,0,-0.060901143
+119,raising,1,Typical Chest Pain,symptoms_exam,1,1,0.215711015
+119,raising,2,TG,lab_echo,447,447 mg/dL,0.157807518
+119,raising,3,PR,symptoms_exam,90,90 bpm,0.097682186
+119,raising,4,EF-TTE,lab_echo,40,40 %,0.073871294
+119,raising,5,Atypical,symptoms_exam,N,no,0.046519166
+120,lowering,1,Typical Chest Pain,symptoms_exam,0,0,-0.874482426
+120,lowering,2,DM,demographics,0,0,-0.244549926
+120,lowering,3,Atypical,symptoms_exam,Y,yes,-0.189972197
+120,lowering,4,Function Class,symptoms_exam,0,0,-0.141328394
+120,lowering,5,LDL,lab_echo,142,142 mg/dL,-0.138446439
+120,raising,1,FH,demographics,1,1,1.120763552
+120,raising,2,BP,symptoms_exam,160,160 mmHg,0.536586377
+120,raising,3,Region RWMA,lab_echo,2,2,0.506360882
+120,raising,4,TG,lab_echo,301,301 mg/dL,0.354095263
+120,raising,5,HTN,demographics,1,1,0.340902031
+121,lowering,1,Typical Chest Pain,symptoms_exam,0,0,-0.301803532
+121,lowering,2,Atypical,symptoms_exam,Y,yes,-0.101039419
+121,lowering,3,Tinversion,ecg,0,0,-0.069622975
+121,lowering,4,Region RWMA,lab_echo,0,0,-0.066443683
+121,lowering,5,EF-TTE,lab_echo,55,55 %,-0.054812696
+121,raising,1,Age,demographics,74,74 years,0.259480107
+121,raising,2,DM,demographics,1,1,0.199585966
+121,raising,3,BP,symptoms_exam,160,160 mmHg,0.179267105
+121,raising,4,FBS,lab_echo,156,156 mg/dL,0.084429381
+121,raising,5,HTN,demographics,1,1,0.078246432
+122,lowering,1,Typical Chest Pain,symptoms_exam,0,0,-0.712082687
+122,lowering,2,Atypical,symptoms_exam,Y,yes,-0.267405623
+122,lowering,3,DM,demographics,0,0,-0.251907457
+122,lowering,4,Tinversion,ecg,0,0,-0.245045227
+122,lowering,5,St Depression,ecg,0,0,-0.118730745
+122,raising,1,Region RWMA,lab_echo,2,2,0.634331439
+122,raising,2,Age,demographics,70,70 years,0.553016016
+122,raising,3,LVH,ecg,Y,yes,0.251970585
+122,raising,4,BP,symptoms_exam,150,150 mmHg,0.230708179
+122,raising,5,HTN,demographics,1,1,0.220779589
+123,lowering,1,Typical Chest Pain,symptoms_exam,0,0,-0.874482426
+123,lowering,2,BUN,lab_echo,33,33 mg/dL,-0.319685847
+123,lowering,3,Region RWMA,lab_echo,0,0,-0.251088041
+123,lowering,4,DM,demographics,0,0,-0.244549926
+123,lowering,5,EF-TTE,lab_echo,55,55 %,-0.229590197
+123,raising,1,Age,demographics,76,76 years,0.781041596
+123,raising,2,HTN,demographics,1,1,0.340902031
+123,raising,3,CR,lab_echo,2.0,2 mg/dL,0.330084446
+123,raising,4,St Depression,ecg,1,1,0.189774883
+123,raising,5,Tinversion,ecg,1,1,0.162276812
+124,lowering,1,Age,demographics,36,36 years,-0.425106449
+124,lowering,2,Typical Chest Pain,symptoms_exam,0,0,-0.281243475
+124,lowering,3,HTN,demographics,0,0,-0.173363719
+124,lowering,4,St Depression,ecg,0,0,-0.054143742
+124,lowering,5,Dyspnea,symptoms_exam,Y,yes,-0.047657175
+124,raising,1,FBS,lab_echo,400,400 mg/dL,0.591963340
+124,raising,2,DM,demographics,1,1,0.170015692
+124,raising,3,Region RWMA,lab_echo,2,2,0.155338425
+124,raising,4,Tinversion,ecg,1,1,0.151619828
+124,raising,5,BMI,demographics,22.03856749311295,22.0 kg/m2,0.062976005
+125,lowering,1,Age,demographics,52,52 years,-0.110330124
+125,lowering,2,FBS,lab_echo,71,71 mg/dL,-0.110256775
+125,lowering,3,K,lab_echo,3.7,3.7 mEq/L,-0.094495288
+125,lowering,4,DM,demographics,0,0,-0.082641064
+125,lowering,5,Tinversion,ecg,0,0,-0.069622975
+125,raising,1,Typical Chest Pain,symptoms_exam,1,1,0.233749795
+125,raising,2,HTN,demographics,1,1,0.078246432
+125,raising,3,Region RWMA,lab_echo,1,1,0.053819383
+125,raising,4,Current Smoker,demographics,1,1,0.046781534
+125,raising,5,Dyspnea,symptoms_exam,N,no,0.043724876
+126,lowering,1,HTN,demographics,0,0,-0.420866705
+126,lowering,2,Region RWMA,lab_echo,0,0,-0.251088041
+126,lowering,3,DM,demographics,0,0,-0.244549926
+126,lowering,4,FH,demographics,0,0,-0.213829888
+126,lowering,5,TG,lab_echo,67,67 mg/dL,-0.206364798
+126,raising,1,St Elevation,ecg,1,1,1.071700818
+126,raising,2,Q Wave,ecg,1,1,0.767307500
+126,raising,3,Typical Chest Pain,symptoms_exam,1,1,0.708330765
+126,raising,4,Age,demographics,72,72 years,0.601753671
+126,raising,5,EF-TTE,lab_echo,35,35 %,0.352016879
+127,lowering,1,HTN,demographics,0,0,-0.420866705
+127,lowering,2,DM,demographics,0,0,-0.244549926
+127,lowering,3,PR,symptoms_exam,60,60 bpm,-0.222206091
+127,lowering,4,FH,demographics,0,0,-0.213829888
+127,lowering,5,Function Class,symptoms_exam,0,0,-0.141328394
+127,raising,1,Age,demographics,79,79 years,0.915507540
+127,raising,2,Typical Chest Pain,symptoms_exam,1,1,0.708330765
+127,raising,3,EF-TTE,lab_echo,40,40 %,0.206615110
+127,raising,4,Tinversion,ecg,1,1,0.162276812
+127,raising,5,Dyspnea,symptoms_exam,N,no,0.157332227
+128,lowering,1,Typical Chest Pain,symptoms_exam,0,0,-1.874843082
+128,lowering,2,Tinversion,ecg,0,0,-0.822609240
+128,lowering,3,TG,lab_echo,77,77 mg/dL,-0.801609387
+128,lowering,4,BMI,demographics,34.78073792534691,34.8 kg/m2,-0.539199254
+128,lowering,5,DM,demographics,0,0,-0.525787809
+128,raising,1,Region RWMA,lab_echo,2,2,1.597777449
+128,raising,2,EF-TTE,lab_echo,35,35 %,1.048065355
+128,raising,3,Current Smoker,demographics,1,1,0.737811070
+128,raising,4,HTN,demographics,1,1,0.598127567
+128,raising,5,VHD,lab_echo,N,no,0.584027084
+129,lowering,1,Typical Chest Pain,symptoms_exam,0,0,-0.874482426
+129,lowering,2,HTN,demographics,0,0,-0.420866705
+129,lowering,3,Region RWMA,lab_echo,0,0,-0.251088041
+129,lowering,4,DM,demographics,0,0,-0.244549926
+129,lowering,5,Dyspnea,symptoms_exam,Y,yes,-0.227493895
+129,raising,1,EF-TTE,lab_echo,35,35 %,0.352016879
+129,raising,2,Function Class,symptoms_exam,2,2,0.274613708
+129,raising,3,LDL,lab_echo,66,66 mg/dL,0.141334554
+129,raising,4,BMI,demographics,22.03856749311295,22.0 kg/m2,0.110891989
+129,raising,5,Neut,lab_echo,74,74 %,0.082542247
+130,lowering,1,Typical Chest Pain,symptoms_exam,0,0,-0.712082687
+130,lowering,2,Age,demographics,45,45 years,-0.701947611
+130,lowering,3,HTN,demographics,0,0,-0.319235352
+130,lowering,4,Atypical,symptoms_exam,Y,yes,-0.267405623
+130,lowering,5,ESR,lab_echo,3,3 mm/h,-0.254408340
+130,raising,1,Tinversion,ecg,1,1,0.546975953
+130,raising,2,Current Smoker,demographics,1,1,0.405494445
+130,raising,3,EF-TTE,lab_echo,40,40 %,0.163123256
+130,raising,4,Sex,demographics,Male,male,0.150659071
+130,raising,5,BMI,demographics,24.212293388429753,24.2 kg/m2,0.084186617
+131,lowering,1,HTN,demographics,0,0,-0.173363719
+131,lowering,2,Age,demographics,55,55 years,-0.078485817
+131,lowering,3,Tinversion,ecg,0,0,-0.069138642
+131,lowering,4,St Depression,ecg,0,0,-0.054143742
+131,lowering,5,Length,demographics,187,187 cm,-0.042052424
+131,raising,1,Typical Chest Pain,symptoms_exam,1,1,0.215711015
+131,raising,2,DM,demographics,1,1,0.170015692
+131,raising,3,Region RWMA,lab_echo,2,2,0.155338425
+131,raising,4,ESR,lab_echo,37,37 mm/h,0.136153224
+131,raising,5,FBS,lab_echo,174,174 mg/dL,0.122528696
+132,lowering,1,Age,demographics,49,49 years,-0.429151898
+132,lowering,2,HTN,demographics,0,0,-0.420866705
+132,lowering,3,DM,demographics,0,0,-0.244549926
+132,lowering,4,FH,demographics,0,0,-0.213829888
+132,lowering,5,Function Class,symptoms_exam,0,0,-0.141328394
+132,raising,1,St Elevation,ecg,1,1,1.071700818
+132,raising,2,Typical Chest Pain,symptoms_exam,1,1,0.708330765
+132,raising,3,Region RWMA,lab_echo,2,2,0.506360882
+132,raising,4,Tinversion,ecg,1,1,0.162276812
+132,raising,5,Dyspnea,symptoms_exam,N,no,0.157332227
+133,lowering,1,Age,demographics,48,48 years,-0.551351976
+133,lowering,2,HTN,demographics,0,0,-0.319235352
+133,lowering,3,ESR,lab_echo,2,2 mm/h,-0.269923134
+133,lowering,4,DM,demographics,0,0,-0.251907457
+133,lowering,5,Tinversion,ecg,0,0,-0.245045227
+133,raising,1,Typical Chest Pain,symptoms_exam,1,1,0.644622222
+133,raising,2,Current Smoker,demographics,1,1,0.405494445
+133,raising,3,Sex,demographics,Male,male,0.150659071
+133,raising,4,Atypical,symptoms_exam,N,no,0.146273161
+133,raising,5,VHD,lab_echo,N,no,0.122607390
+134,lowering,1,LDL,lab_echo,213,213 mg/dL,-0.399820788
+134,lowering,2,Age,demographics,50,50 years,-0.384329917
+134,lowering,3,Region RWMA,lab_echo,0,0,-0.251088041
+134,lowering,4,EF-TTE,lab_echo,55,55 %,-0.229590197
+134,lowering,5,CR,lab_echo,0.6,0.6 mg/dL,-0.160061459
+134,raising,1,FH,demographics,1,1,1.120763552
+134,raising,2,Typical Chest Pain,symptoms_exam,1,1,0.708330765
+134,raising,3,DM,demographics,1,1,0.697227449
+134,raising,4,TG,lab_echo,300,300 mg/dL,0.351700135
+134,raising,5,HTN,demographics,1,1,0.340902031
+135,lowering,1,HTN,demographics,0,0,-0.173363719
+135,lowering,2,EF-TTE,lab_echo,55,55 %,-0.087463612
+135,lowering,3,Region RWMA,lab_echo,0,0,-0.080258186
+135,lowering,4,ESR,lab_echo,8,8 mm/h,-0.076392388
+135,lowering,5,Tinversion,ecg,0,0,-0.069138642
+135,raising,1,Typical Chest Pain,symptoms_exam,1,1,0.215711015
+135,raising,2,St Depression,ecg,1,1,0.175022794
+135,raising,3,FH,demographics,1,1,0.158885692
+135,raising,4,TG,lab_echo,371,371 mg/dL,0.117232129
+135,raising,5,LDL,lab_echo,60,60 mg/dL,0.051844733
+136,lowering,1,Typical Chest Pain,symptoms_exam,0,0,-0.281243475
+136,lowering,2,Age,demographics,50,50 years,-0.169701773
+136,lowering,3,Atypical,symptoms_exam,Y,yes,-0.110267654
+136,lowering,4,Region RWMA,lab_echo,0,0,-0.080258186
+136,lowering,5,BP,symptoms_exam,120,120 mmHg,-0.080190883
+136,raising,1,HTN,demographics,1,1,0.098637978
+136,raising,2,Weight,demographics,61,61 kg,0.050698918
+136,raising,3,Lymph,lab_echo,23,23 %,0.039972254
+136,raising,4,LDL,lab_echo,70,70 mg/dL,0.039350372
+136,raising,5,BMI,demographics,24.435186668803073,24.4 kg/m2,0.033657840
+137,lowering,1,Age,demographics,43,43 years,-0.297404111
+137,lowering,2,Typical Chest Pain,symptoms_exam,0,0,-0.281243475
+137,lowering,3,HTN,demographics,0,0,-0.173363719
+137,lowering,4,Atypical,symptoms_exam,Y,yes,-0.110267654
+137,lowering,5,ESR,lab_echo,4,4 mm/h,-0.105709025
+137,raising,1,DM,demographics,1,1,0.170015692
+137,raising,2,FBS,lab_echo,168,168 mg/dL,0.110065830
+137,raising,3,BMI,demographics,24.049343594386603,24.0 kg/m2,0.038377910
+137,raising,4,Dyspnea,symptoms_exam,N,no,0.033404562
+137,raising,5,DLP,demographics,N,no,0.014562818
+138,lowering,1,Age,demographics,51,51 years,-0.974709528
+138,lowering,2,Tinversion,ecg,0,0,-0.822609240
+138,lowering,3,Region RWMA,lab_echo,0,0,-0.639110980
+138,lowering,4,TG,lab_echo,96,96 mg/dL,-0.597292643
+138,lowering,5,VHD,lab_echo,mild,mild,-0.421199693
+138,raising,1,Typical Chest Pain,symptoms_exam,1,1,1.679546928
+138,raising,2,DM,demographics,1,1,1.183022571
+138,raising,3,HTN,demographics,1,1,0.598127567
+138,raising,4,Sex,demographics,Male,male,0.471753862
+138,raising,5,PR,symptoms_exam,84,84 bpm,0.439823854
+139,lowering,1,Region RWMA,lab_echo,0,0,-0.080258186
+139,lowering,2,Tinversion,ecg,0,0,-0.069138642
+139,lowering,3,St Depression,ecg,0,0,-0.054143742
+139,lowering,4,Dyspnea,symptoms_exam,Y,yes,-0.047657175
+139,lowering,5,TG,lab_echo,79,79 mg/dL,-0.038662783
+139,raising,1,Age,demographics,80,80 years,0.377593962
+139,raising,2,Typical Chest Pain,symptoms_exam,1,1,0.215711015
+139,raising,3,DM,demographics,1,1,0.170015692
+139,raising,4,K,lab_echo,5.1,5.1 mEq/L,0.101158002
+139,raising,5,HTN,demographics,1,1,0.098637978
+140,lowering,1,Age,demographics,47,47 years,-0.518795860
+140,lowering,2,HTN,demographics,0,0,-0.420866705
+140,lowering,3,DM,demographics,0,0,-0.244549926
+140,lowering,4,FH,demographics,0,0,-0.213829888
+140,lowering,5,Function Class,symptoms_exam,0,0,-0.141328394
+140,raising,1,Region RWMA,lab_echo,3,3,0.885085343
+140,raising,2,Typical Chest Pain,symptoms_exam,1,1,0.708330765
+140,raising,3,PR,symptoms_exam,90,90 bpm,0.203545170
+140,raising,4,Dyspnea,symptoms_exam,N,no,0.157332227
+140,raising,5,BUN,lab_echo,13,13 mg/dL,0.087227925
+141,lowering,1,Age,demographics,46,46 years,-0.563617842
+141,lowering,2,FH,demographics,0,0,-0.213829888
+141,lowering,3,Function Class,symptoms_exam,0,0,-0.141328394
+141,lowering,4,BUN,lab_echo,24,24 mg/dL,-0.136574650
+141,lowering,5,Sex,demographics,Fmale,female (source typo Fmale),-0.121811350
+141,raising,1,Typical Chest Pain,symptoms_exam,1,1,0.708330765
+141,raising,2,DM,demographics,1,1,0.697227449
+141,raising,3,TG,lab_echo,381,381 mg/dL,0.545705541
+141,raising,4,Region RWMA,lab_echo,2,2,0.506360882
+141,raising,5,HTN,demographics,1,1,0.340902031
+142,lowering,1,Typical Chest Pain,symptoms_exam,0,0,-1.874843082
+142,lowering,2,Nonanginal,symptoms_exam,Y,yes,-0.977699297
+142,lowering,3,Age,demographics,53,53 years,-0.716301467
+142,lowering,4,TG,lab_echo,85,85 mg/dL,-0.715581284
+142,lowering,5,Sex,demographics,Fmale,female (source typo Fmale),-0.657972492
+142,raising,1,Tinversion,ecg,1,1,1.672638787
+142,raising,2,HTN,demographics,1,1,0.598127567
+142,raising,3,VHD,lab_echo,N,no,0.584027084
+142,raising,4,St Depression,ecg,1,1,0.380878321
+142,raising,5,HB,lab_echo,11.0,11 g/dL,0.379811844
+143,lowering,1,BP,symptoms_exam,90,90 mmHg,-0.289684768
+143,lowering,2,Typical Chest Pain,symptoms_exam,0,0,-0.281243475
+143,lowering,3,HTN,demographics,0,0,-0.173363719
+143,lowering,4,Age,demographics,52,52 years,-0.133215390
+143,lowering,5,Atypical,symptoms_exam,Y,yes,-0.110267654
+143,raising,1,Weight,demographics,64,64 kg,0.039077755
+143,raising,2,Length,demographics,150,150 cm,0.029080714
+143,raising,3,PLT,lab_echo,175,175 cells/uL,0.024338727
+143,raising,4,LDL,lab_echo,88,88 mg/dL,0.016860522
+143,raising,5,VHD,lab_echo,mild,mild,0.012764526
+144,lowering,1,Age,demographics,44,44 years,-0.279160920
+144,lowering,2,HTN,demographics,0,0,-0.173363719
+144,lowering,3,Region RWMA,lab_echo,0,0,-0.080258186
+144,lowering,4,BP,symptoms_exam,120,120 mmHg,-0.080190883
+144,lowering,5,Weight,demographics,90,90 kg,-0.061638986
+144,raising,1,ESR,lab_echo,69,69 mm/h,0.370686313
+144,raising,2,St Elevation,ecg,1,1,0.275234280
+144,raising,3,Typical Chest Pain,symptoms_exam,1,1,0.215711015
+144,raising,4,FH,demographics,1,1,0.158885692
+144,raising,5,Tinversion,ecg,1,1,0.151619828
+145,lowering,1,Typical Chest Pain,symptoms_exam,0,0,-1.874843082
+145,lowering,2,Nonanginal,symptoms_exam,Y,yes,-0.977699297
+145,lowering,3,Tinversion,ecg,0,0,-0.822609240
+145,lowering,4,Sex,demographics,Fmale,female (source typo Fmale),-0.657972492
+145,lowering,5,EF-TTE,lab_echo,55,55 %,-0.642962079
+145,raising,1,Age,demographics,71,71 years,1.609371085
+145,raising,2,DM,demographics,1,1,1.183022571
+145,raising,3,TG,lab_echo,219,219 mg/dL,0.725389433
+145,raising,4,ESR,lab_echo,46,46 mm/h,0.623752696
+145,raising,5,HTN,demographics,1,1,0.598127567
+146,lowering,1,ESR,lab_echo,4,4 mm/h,-0.105709025
+146,lowering,2,St Depression,ecg,0,0,-0.054143742
+146,lowering,3,LDL,lab_echo,136,136 mg/dL,-0.043112410
+146,lowering,4,Weight,demographics,84,84 kg,-0.038396661
+146,lowering,5,FH,demographics,0,0,-0.030115589
+146,raising,1,St Elevation,ecg,1,1,0.275234280
+146,raising,2,Region RWMA,lab_echo,3,3,0.273136730
+146,raising,3,Q Wave,ecg,1,1,0.263457787
+146,raising,4,Typical Chest Pain,symptoms_exam,1,1,0.215711015
+146,raising,5,BP,symptoms_exam,160,160 mmHg,0.199134297
+147,lowering,1,Age,demographics,45,45 years,-0.227997016
+147,lowering,2,BP,symptoms_exam,110,110 mmHg,-0.115977172
+147,lowering,3,HTN,demographics,0,0,-0.115761844
+147,lowering,4,DM,demographics,0,0,-0.082641064
+147,lowering,5,Region RWMA,lab_echo,0,0,-0.066443683
+147,raising,1,TG,lab_echo,1050,1050 mg/dL,0.698722660
+147,raising,2,Q Wave,ecg,1,1,0.284082356
+147,raising,3,Typical Chest Pain,symptoms_exam,1,1,0.233749795
+147,raising,4,Tinversion,ecg,1,1,0.192913659
+147,raising,5,EF-TTE,lab_echo,40,40 %,0.047186255
+148,lowering,1,Typical Chest Pain,symptoms_exam,0,0,-0.874482426
+148,lowering,2,Region RWMA,lab_echo,0,0,-0.251088041
+148,lowering,3,BUN,lab_echo,28,28 mg/dL,-0.217957404
+148,lowering,4,FH,demographics,0,0,-0.213829888
+148,lowering,5,Atypical,symptoms_exam,Y,yes,-0.189972197
+148,raising,1,DM,demographics,1,1,0.697227449
+148,raising,2,Age,demographics,70,70 years,0.512109709
+148,raising,3,HTN,demographics,1,1,0.340902031
+148,raising,4,Tinversion,ecg,1,1,0.162276812
+148,raising,5,Dyspnea,symptoms_exam,N,no,0.157332227
+149,lowering,1,BUN,lab_echo,33,33 mg/dL,-0.260844187
+149,lowering,2,DM,demographics,0,0,-0.251907457
+149,lowering,3,Region RWMA,lab_echo,0,0,-0.228931647
+149,lowering,4,Sex,demographics,Fmale,female (source typo Fmale),-0.194521839
+149,lowering,5,EF-TTE,lab_echo,55,55 %,-0.164692910
+149,raising,1,Typical Chest Pain,symptoms_exam,1,1,0.644622222
+149,raising,2,Age,demographics,71,71 years,0.603214561
+149,raising,3,FH,demographics,1,1,0.599568816
+149,raising,4,Tinversion,ecg,1,1,0.546975953
+149,raising,5,St Depression,ecg,1,1,0.369684366
+150,lowering,1,Age,demographics,42,42 years,-0.278425684
+150,lowering,2,PR,symptoms_exam,60,60 bpm,-0.139062209
+150,lowering,3,HTN,demographics,0,0,-0.115761844
+150,lowering,4,DM,demographics,0,0,-0.082641064
+150,lowering,5,Tinversion,ecg,0,0,-0.069622975
+150,raising,1,Typical Chest Pain,symptoms_exam,1,1,0.233749795
+150,raising,2,FH,demographics,1,1,0.100397998
+150,raising,3,Current Smoker,demographics,1,1,0.046781534
+150,raising,4,PLT,lab_echo,175,175 cells/uL,0.045335446
+150,raising,5,Atypical,symptoms_exam,N,no,0.040729068
+151,lowering,1,Typical Chest Pain,symptoms_exam,0,0,-1.874843082
+151,lowering,2,Sex,demographics,Fmale,female (source typo Fmale),-0.657972492
+151,lowering,3,EF-TTE,lab_echo,55,55 %,-0.642962079
+151,lowering,4,Region RWMA,lab_echo,0,0,-0.639110980
+151,lowering,5,DM,demographics,0,0,-0.525787809
+151,raising,1,Tinversion,ecg,1,1,1.672638787
+151,raising,2,HTN,demographics,1,1,0.598127567
+151,raising,3,Age,demographics,62,62 years,0.446534809
+151,raising,4,Function Class,symptoms_exam,2,2,0.280854775
+151,raising,5,Atypical,symptoms_exam,Y,yes,0.256032061
+152,lowering,1,Lymph,lab_echo,50,50 %,-0.083336307
+152,lowering,2,DM,demographics,0,0,-0.082641064
+152,lowering,3,Tinversion,ecg,0,0,-0.069622975
+152,lowering,4,Region RWMA,lab_echo,0,0,-0.066443683
+152,lowering,5,BP,symptoms_exam,120,120 mmHg,-0.056928316
+152,raising,1,Typical Chest Pain,symptoms_exam,1,1,0.233749795
+152,raising,2,St Depression,ecg,1,1,0.168004151
+152,raising,3,Edema,symptoms_exam,1,1,0.137587284
+152,raising,4,PR,symptoms_exam,90,90 bpm,0.130042494
+152,raising,5,Age,demographics,65,65 years,0.108194103
+153,lowering,1,Typical Chest Pain,symptoms_exam,0,0,-0.874482426
+153,lowering,2,Region RWMA,lab_echo,0,0,-0.251088041
+153,lowering,3,EF-TTE,lab_echo,55,55 %,-0.229590197
+153,lowering,4,Dyspnea,symptoms_exam,Y,yes,-0.227493895
+153,lowering,5,FH,demographics,0,0,-0.213829888
+153,raising,1,DM,demographics,1,1,0.697227449
+153,raising,2,HTN,demographics,1,1,0.340902031
+153,raising,3,Function Class,symptoms_exam,2,2,0.274613708
+153,raising,4,Age,demographics,63,63 years,0.198355840
+153,raising,5,BP,symptoms_exam,140,140 mmHg,0.197709426
+154,lowering,1,TG,lab_echo,62,62 mg/dL,-0.962912079
+154,lowering,2,HTN,demographics,0,0,-0.853328662
+154,lowering,3,Region RWMA,lab_echo,0,0,-0.639110980
+154,lowering,4,DM,demographics,0,0,-0.525787809
+154,lowering,5,ESR,lab_echo,2,2 mm/h,-0.423858795
+154,raising,1,Q Wave,ecg,1,1,2.282802592
+154,raising,2,Typical Chest Pain,symptoms_exam,1,1,1.679546928
+154,raising,3,Tinversion,ecg,1,1,1.672638787
+154,raising,4,EF-TTE,lab_echo,40,40 %,0.625308496
+154,raising,5,VHD,lab_echo,N,no,0.584027084
+155,lowering,1,HTN,demographics,0,0,-0.853328662
+155,lowering,2,Tinversion,ecg,0,0,-0.822609240
+155,lowering,3,DM,demographics,0,0,-0.525787809
+155,lowering,4,FH,demographics,0,0,-0.387411412
+155,lowering,5,PR,symptoms_exam,70,70 bpm,-0.302834317
+155,raising,1,Typical Chest Pain,symptoms_exam,1,1,1.679546928
+155,raising,2,Current Smoker,demographics,1,1,0.737811070
+155,raising,3,VHD,lab_echo,N,no,0.584027084
+155,raising,4,ESR,lab_echo,40,40 mm/h,0.480896584
+155,raising,5,Region RWMA,lab_echo,1,1,0.479333235
+156,lowering,1,Typical Chest Pain,symptoms_exam,0,0,-0.874482426
+156,lowering,2,Region RWMA,lab_echo,0,0,-0.251088041
+156,lowering,3,Dyspnea,symptoms_exam,Y,yes,-0.227493895
+156,lowering,4,FH,demographics,0,0,-0.213829888
+156,lowering,5,Atypical,symptoms_exam,Y,yes,-0.189972197
+156,raising,1,Q Wave,ecg,1,1,0.767307500
+156,raising,2,DM,demographics,1,1,0.697227449
+156,raising,3,ESR,lab_echo,51,51 mm/h,0.381621211
+156,raising,4,Age,demographics,67,67 years,0.377643765
+156,raising,5,HTN,demographics,1,1,0.340902031
+157,lowering,1,Typical Chest Pain,symptoms_exam,0,0,-1.874843082
+157,lowering,2,Nonanginal,symptoms_exam,Y,yes,-0.977699297
+157,lowering,3,HTN,demographics,0,0,-0.853328662
+157,lowering,4,Tinversion,ecg,0,0,-0.822609240
+157,lowering,5,DM,demographics,0,0,-0.525787809
+157,raising,1,VHD,lab_echo,N,no,0.584027084
+157,raising,2,Region RWMA,lab_echo,1,1,0.479333235
+157,raising,3,Sex,demographics,Male,male,0.471753862
+157,raising,4,BUN,lab_echo,8,8 mg/dL,0.429499538
+157,raising,5,K,lab_echo,4.6,4.6 mEq/L,0.266103558
+158,lowering,1,Typical Chest Pain,symptoms_exam,0,0,-0.281243475
+158,lowering,2,HTN,demographics,0,0,-0.173363719
+158,lowering,3,BP,symptoms_exam,110,110 mmHg,-0.150022178
+158,lowering,4,Atypical,symptoms_exam,Y,yes,-0.110267654
+158,lowering,5,FBS,lab_echo,70,70 mg/dL,-0.093494326
+158,raising,1,DM,demographics,1,1,0.170015692
+158,raising,2,Region RWMA,lab_echo,2,2,0.155338425
+158,raising,3,BMI,demographics,21.38593635289987,21.4 kg/m2,0.070959730
+158,raising,4,Age,demographics,62,62 years,0.049216521
+158,raising,5,PLT,lab_echo,145,145 cells/uL,0.043462263
+159,lowering,1,DM,demographics,0,0,-0.251907457
+159,lowering,2,Tinversion,ecg,0,0,-0.245045227
+159,lowering,3,CR,lab_echo,0.6,0.6 mg/dL,-0.231187136
+159,lowering,4,FBS,lab_echo,78,78 mg/dL,-0.139578772
+159,lowering,5,PLT,lab_echo,275,275 cells/uL,-0.124147090
+159,raising,1,Typical Chest Pain,symptoms_exam,1,1,0.644622222
+159,raising,2,Region RWMA,lab_echo,2,2,0.634331439
+159,raising,3,Age,demographics,70,70 years,0.553016016
+159,raising,4,ESR,lab_echo,46,46 mm/h,0.412727816
+159,raising,5,BMI,demographics,19.031141868512112,19.0 kg/m2,0.228075389
+160,lowering,1,HTN,demographics,0,0,-0.173363719
+160,lowering,2,ESR,lab_echo,1,1 mm/h,-0.127696502
+160,lowering,3,HB,lab_echo,17.0,17 g/dL,-0.083228216
+160,lowering,4,Region RWMA,lab_echo,0,0,-0.080258186
+160,lowering,5,Tinversion,ecg,0,0,-0.069138642
+160,raising,1,Typical Chest Pain,symptoms_exam,1,1,0.215711015
+160,raising,2,DM,demographics,1,1,0.170015692
+160,raising,3,Age,demographics,63,63 years,0.067459712
+160,raising,4,Atypical,symptoms_exam,N,no,0.046519166
+160,raising,5,LDL,lab_echo,75,75 mg/dL,0.033103191
+161,lowering,1,DM,demographics,0,0,-0.251907457
+161,lowering,2,Region RWMA,lab_echo,0,0,-0.228931647
+161,lowering,3,Sex,demographics,Fmale,female (source typo Fmale),-0.194521839
+161,lowering,4,BMI,demographics,32.038959374599514,32.0 kg/m2,-0.133172276
+161,lowering,5,HDL,lab_echo,30.0,30 mg/dL,-0.131116610
+161,raising,1,BP,symptoms_exam,190,190 mmHg,0.679720872
+161,raising,2,Age,demographics,72,72 years,0.653413106
+161,raising,3,Typical Chest Pain,symptoms_exam,1,1,0.644622222
+161,raising,4,Tinversion,ecg,1,1,0.546975953
+161,raising,5,St Depression,ecg,1,1,0.369684366
+162,lowering,1,DM,demographics,0,0,-0.251907457
+162,lowering,2,Tinversion,ecg,0,0,-0.245045227
+162,lowering,3,TG,lab_echo,74,74 mg/dL,-0.183170919
+162,lowering,4,Obesity,demographics,N,no,-0.122098065
+162,lowering,5,FH,demographics,0,0,-0.109725012
+162,raising,1,Typical Chest Pain,symptoms_exam,1,1,0.644622222
+162,raising,2,Age,demographics,68,68 years,0.452618926
+162,raising,3,St Depression,ecg,1,1,0.369684366
+162,raising,4,HTN,demographics,1,1,0.220779589
+162,raising,5,Region RWMA,lab_echo,1,1,0.202699896
+163,lowering,1,Typical Chest Pain,symptoms_exam,0,0,-0.281243475
+163,lowering,2,Edema,symptoms_exam,1,1,-0.157299046
+163,lowering,3,Atypical,symptoms_exam,Y,yes,-0.110267654
+163,lowering,4,Region RWMA,lab_echo,0,0,-0.080258186
+163,lowering,5,FBS,lab_echo,78,78 mg/dL,-0.076877170
+163,raising,1,EF-TTE,lab_echo,20,20 %,0.288984503
+163,raising,2,Age,demographics,72,72 years,0.231648433
+163,raising,3,PR,symptoms_exam,100,100 bpm,0.160391738
+163,raising,4,ESR,lab_echo,32,32 mm/h,0.099507428
+163,raising,5,HTN,demographics,1,1,0.098637978
+164,lowering,1,Region RWMA,lab_echo,0,0,-0.251088041
+164,lowering,2,DM,demographics,0,0,-0.244549926
+164,lowering,3,Dyspnea,symptoms_exam,Y,yes,-0.227493895
+164,lowering,4,FH,demographics,0,0,-0.213829888
+164,lowering,5,BMI,demographics,31.17913832199547,31.2 kg/m2,-0.082262694
+164,raising,1,Typical Chest Pain,symptoms_exam,1,1,0.708330765
+164,raising,2,Age,demographics,74,74 years,0.691397634
+164,raising,3,HTN,demographics,1,1,0.340902031
+164,raising,4,Function Class,symptoms_exam,2,2,0.274613708
+164,raising,5,EF-TTE,lab_echo,40,40 %,0.206615110
+165,lowering,1,Typical Chest Pain,symptoms_exam,0,0,-0.301803532
+165,lowering,2,BP,symptoms_exam,100,100 mmHg,-0.175026027
+165,lowering,3,Atypical,symptoms_exam,Y,yes,-0.101039419
+165,lowering,4,DM,demographics,0,0,-0.082641064
+165,lowering,5,Tinversion,ecg,0,0,-0.069622975
+165,raising,1,Age,demographics,70,70 years,0.192241883
+165,raising,2,FH,demographics,1,1,0.100397998
+165,raising,3,HTN,demographics,1,1,0.078246432
+165,raising,4,Region RWMA,lab_echo,1,1,0.053819383
+165,raising,5,PLT,lab_echo,174,174 cells/uL,0.046313481
+166,lowering,1,Typical Chest Pain,symptoms_exam,0,0,-0.874482426
+166,lowering,2,Age,demographics,50,50 years,-0.384329917
+166,lowering,3,Region RWMA,lab_echo,0,0,-0.251088041
+166,lowering,4,DM,demographics,0,0,-0.244549926
+166,lowering,5,EF-TTE,lab_echo,55,55 %,-0.229590197
+166,raising,1,BP,symptoms_exam,160,160 mmHg,0.536586377
+166,raising,2,HTN,demographics,1,1,0.340902031
+166,raising,3,K,lab_echo,4.9,4.9 mEq/L,0.084168538
+166,raising,4,PR,symptoms_exam,80,80 bpm,0.061628083
+166,raising,5,Length,demographics,152,152 cm,0.058238411
+167,lowering,1,Age,demographics,42,42 years,-0.742905767
+167,lowering,2,DM,demographics,0,0,-0.244549926
+167,lowering,3,ESR,lab_echo,2,2 mm/h,-0.214678740
+167,lowering,4,FH,demographics,0,0,-0.213829888
+167,lowering,5,Function Class,symptoms_exam,0,0,-0.141328394
+167,raising,1,Typical Chest Pain,symptoms_exam,1,1,0.708330765
+167,raising,2,HTN,demographics,1,1,0.340902031
+167,raising,3,TG,lab_echo,245,245 mg/dL,0.219968069
+167,raising,4,Tinversion,ecg,1,1,0.162276812
+167,raising,5,Dyspnea,symptoms_exam,N,no,0.157332227
+168,lowering,1,Typical Chest Pain,symptoms_exam,0,0,-0.874482426
+168,lowering,2,BP,symptoms_exam,100,100 mmHg,-0.480044476
+168,lowering,3,HTN,demographics,0,0,-0.420866705
+168,lowering,4,Age,demographics,50,50 years,-0.384329917
+168,lowering,5,Region RWMA,lab_echo,0,0,-0.251088041
+168,raising,1,ESR,lab_echo,46,46 mm/h,0.320774277
+168,raising,2,St Depression,ecg,1,1,0.189774883
+168,raising,3,BMI,demographics,19.531249999999996,19.5 kg/m2,0.163875563
+168,raising,4,Dyspnea,symptoms_exam,N,no,0.157332227
+168,raising,5,LDL,lab_echo,64,64 mg/dL,0.148697211
+169,lowering,1,Typical Chest Pain,symptoms_exam,0,0,-0.281243475
+169,lowering,2,Age,demographics,44,44 years,-0.279160920
+169,lowering,3,HTN,demographics,0,0,-0.173363719
+169,lowering,4,ESR,lab_echo,3,3 mm/h,-0.113038184
+169,lowering,5,Atypical,symptoms_exam,Y,yes,-0.110267654
+169,raising,1,FH,demographics,1,1,0.158885692
+169,raising,2,HB,lab_echo,10.5,10.5 g/dL,0.063462755
+169,raising,3,Weight,demographics,60,60 kg,0.054572638
+169,raising,4,PR,symptoms_exam,80,80 bpm,0.034972635
+169,raising,5,Lymph,lab_echo,26,26 %,0.027465176
+170,lowering,1,Typical Chest Pain,symptoms_exam,0,0,-0.301803532
+170,lowering,2,Age,demographics,43,43 years,-0.261616128
+170,lowering,3,BP,symptoms_exam,110,110 mmHg,-0.115977172
+170,lowering,4,HTN,demographics,0,0,-0.115761844
+170,lowering,5,Atypical,symptoms_exam,Y,yes,-0.101039419
+170,raising,1,FBS,lab_echo,210,210 mg/dL,0.208112351
+170,raising,2,DM,demographics,1,1,0.199585966
+170,raising,3,K,lab_echo,5.2,5.2 mEq/L,0.154345359
+170,raising,4,Dyspnea,symptoms_exam,N,no,0.043724876
+170,raising,5,ESR,lab_echo,23,23 mm/h,0.014713408
+171,lowering,1,Age,demographics,50,50 years,-0.169701773
+171,lowering,2,LDL,lab_echo,213,213 mg/dL,-0.139318989
+171,lowering,3,EF-TTE,lab_echo,55,55 %,-0.087463612
+171,lowering,4,Region RWMA,lab_echo,0,0,-0.080258186
+171,lowering,5,ESR,lab_echo,9,9 mm/h,-0.069063229
+171,raising,1,BP,symptoms_exam,180,180 mmHg,0.338796887
+171,raising,2,Typical Chest Pain,symptoms_exam,1,1,0.215711015
+171,raising,3,St Depression,ecg,1,1,0.175022794
+171,raising,4,PR,symptoms_exam,100,100 bpm,0.160391738
+171,raising,5,FH,demographics,1,1,0.158885692
+172,lowering,1,BMI,demographics,34.24499051321209,34.2 kg/m2,-0.086346810
+172,lowering,2,Region RWMA,lab_echo,0,0,-0.080258186
+172,lowering,3,Tinversion,ecg,0,0,-0.069138642
+172,lowering,4,DM,demographics,0,0,-0.060901143
+172,lowering,5,St Depression,ecg,0,0,-0.054143742
+172,raising,1,Typical Chest Pain,symptoms_exam,1,1,0.215711015
+172,raising,2,BP,symptoms_exam,160,160 mmHg,0.199134297
+172,raising,3,HTN,demographics,1,1,0.098637978
+172,raising,4,LDL,lab_echo,60,60 mg/dL,0.051844733
+172,raising,5,Age,demographics,62,62 years,0.049216521
+173,lowering,1,BUN,lab_echo,52,52 mg/dL,-0.580988069
+173,lowering,2,Tinversion,ecg,0,0,-0.245045227
+173,lowering,3,Region RWMA,lab_echo,0,0,-0.228931647
+173,lowering,4,Sex,demographics,Fmale,female (source typo Fmale),-0.194521839
+173,lowering,5,EF-TTE,lab_echo,55,55 %,-0.164692910
+173,raising,1,FBS,lab_echo,360,360 mg/dL,0.825653541
+173,raising,2,Typical Chest Pain,symptoms_exam,1,1,0.644622222
+173,raising,3,DM,demographics,1,1,0.577097082
+173,raising,4,ESR,lab_echo,55,55 mm/h,0.552360965
+173,raising,5,Age,demographics,68,68 years,0.452618926
+174,lowering,1,FH,demographics,0,0,-0.213829888
+174,lowering,2,Function Class,symptoms_exam,0,0,-0.141328394
+174,lowering,3,St Depression,ecg,0,0,-0.062793160
+174,lowering,4,St Elevation,ecg,0,0,-0.062672562
+174,lowering,5,WBC,lab_echo,4700,4700 cells/uL,-0.060135700
+174,raising,1,Region RWMA,lab_echo,3,3,0.885085343
+174,raising,2,EF-TTE,lab_echo,20,20 %,0.788222186
+174,raising,3,Typical Chest Pain,symptoms_exam,1,1,0.708330765
+174,raising,4,DM,demographics,1,1,0.697227449
+174,raising,5,HTN,demographics,1,1,0.340902031
+175,lowering,1,HTN,demographics,0,0,-0.853328662
+175,lowering,2,Tinversion,ecg,0,0,-0.822609240
+175,lowering,3,TG,lab_echo,81,81 mg/dL,-0.758595336
+175,lowering,4,Age,demographics,53,53 years,-0.716301467
+175,lowering,5,EF-TTE,lab_echo,55,55 %,-0.642962079
+175,raising,1,Typical Chest Pain,symptoms_exam,1,1,1.679546928
+175,raising,2,Current Smoker,demographics,1,1,0.737811070
+175,raising,3,VHD,lab_echo,N,no,0.584027084
+175,raising,4,Sex,demographics,Male,male,0.471753862
+175,raising,5,Dyspnea,symptoms_exam,N,no,0.237807819
+176,lowering,1,Typical Chest Pain,symptoms_exam,0,0,-1.874843082
+176,lowering,2,Age,demographics,48,48 years,-1.362321620
+176,lowering,3,Tinversion,ecg,0,0,-0.822609240
+176,lowering,4,Region RWMA,lab_echo,0,0,-0.639110980
+176,lowering,5,DM,demographics,0,0,-0.525787809
+176,raising,1,HTN,demographics,1,1,0.598127567
+176,raising,2,Sex,demographics,Male,male,0.471753862
+176,raising,3,K,lab_echo,4.7,4.7 mEq/L,0.327330925
+176,raising,4,Atypical,symptoms_exam,Y,yes,0.256032061
+176,raising,5,BUN,lab_echo,12,12 mg/dL,0.250110172
+177,lowering,1,DM,demographics,0,0,-0.251907457
+177,lowering,2,K,lab_echo,3.4,3.4 mEq/L,-0.250752767
+177,lowering,3,Region RWMA,lab_echo,0,0,-0.228931647
+177,lowering,4,PLT,lab_echo,308,308 cells/uL,-0.200467650
+177,lowering,5,FBS,lab_echo,72,72 mg/dL,-0.160115630
+177,raising,1,Age,demographics,74,74 years,0.753810197
+177,raising,2,Typical Chest Pain,symptoms_exam,1,1,0.644622222
+177,raising,3,Tinversion,ecg,1,1,0.546975953
+177,raising,4,Current Smoker,demographics,1,1,0.405494445
+177,raising,5,St Depression,ecg,1,1,0.369684366
+178,lowering,1,Lymph,lab_echo,52,52 %,-0.092494699
+178,lowering,2,DM,demographics,0,0,-0.082641064
+178,lowering,3,Tinversion,ecg,0,0,-0.069622975
+178,lowering,4,Region RWMA,lab_echo,0,0,-0.066443683
+178,lowering,5,FBS,lab_echo,94,94 mg/dL,-0.057576991
+178,raising,1,Typical Chest Pain,symptoms_exam,1,1,0.233749795
+178,raising,2,Age,demographics,66,66 years,0.125003659
+178,raising,3,HTN,demographics,1,1,0.078246432
+178,raising,4,Atypical,symptoms_exam,N,no,0.040729068
+178,raising,5,CR,lab_echo,1.4,1.4 mg/dL,0.031914714
+179,lowering,1,Typical Chest Pain,symptoms_exam,0,0,-0.712082687
+179,lowering,2,Age,demographics,49,49 years,-0.501153431
+179,lowering,3,Atypical,symptoms_exam,Y,yes,-0.267405623
+179,lowering,4,DM,demographics,0,0,-0.251907457
+179,lowering,5,Tinversion,ecg,0,0,-0.245045227
+179,raising,1,Current Smoker,demographics,1,1,0.405494445
+179,raising,2,HTN,demographics,1,1,0.220779589
+179,raising,3,Sex,demographics,Male,male,0.150659071
+179,raising,4,WBC,lab_echo,11000,11000 cells/uL,0.127439836
+179,raising,5,VHD,lab_echo,N,no,0.122607390
+180,lowering,1,Typical Chest Pain,symptoms_exam,0,0,-0.281243475
+180,lowering,2,HTN,demographics,0,0,-0.173363719
+180,lowering,3,Atypical,symptoms_exam,Y,yes,-0.110267654
+180,lowering,4,Weight,demographics,100,100 kg,-0.100376194
+180,lowering,5,Region RWMA,lab_echo,0,0,-0.080258186
+180,raising,1,ESR,lab_echo,31,31 mm/h,0.092178269
+180,raising,2,Age,demographics,62,62 years,0.049216521
+180,raising,3,HB,lab_echo,11.6,11.6 g/dL,0.038638129
+180,raising,4,PR,symptoms_exam,80,80 bpm,0.034972635
+180,raising,5,Neut,lab_echo,69,69 %,0.027379549
+181,lowering,1,HTN,demographics,0,0,-0.420866705
+181,lowering,2,PLT,lab_echo,354,354 cells/uL,-0.261883778
+181,lowering,3,Region RWMA,lab_echo,0,0,-0.251088041
+181,lowering,4,Dyspnea,symptoms_exam,Y,yes,-0.227493895
+181,lowering,5,FH,demographics,0,0,-0.213829888
+181,raising,1,Typical Chest Pain,symptoms_exam,1,1,0.708330765
+181,raising,2,DM,demographics,1,1,0.697227449
+181,raising,3,EF-TTE,lab_echo,30,30 %,0.497418648
+181,raising,4,Age,demographics,65,65 years,0.287999802
+181,raising,5,Function Class,symptoms_exam,2,2,0.274613708
+182,lowering,1,Typical Chest Pain,symptoms_exam,0,0,-0.281243475
+182,lowering,2,Region RWMA,lab_echo,0,0,-0.080258186
+182,lowering,3,FBS,lab_echo,78,78 mg/dL,-0.076877170
+182,lowering,4,Tinversion,ecg,0,0,-0.069138642
+182,lowering,5,DM,demographics,0,0,-0.060901143
+182,raising,1,Age,demographics,76,76 years,0.304621198
+182,raising,2,HTN,demographics,1,1,0.098637978
+182,raising,3,Lymph,lab_echo,11,11 %,0.090000565
+182,raising,4,Neut,lab_echo,83,83 %,0.070126541
+182,raising,5,Atypical,symptoms_exam,N,no,0.046519166
+183,lowering,1,Tinversion,ecg,0,0,-0.822609240
+183,lowering,2,Sex,demographics,Fmale,female (source typo Fmale),-0.657972492
+183,lowering,3,EF-TTE,lab_echo,55,55 %,-0.642962079
+183,lowering,4,Region RWMA,lab_echo,0,0,-0.639110980
+183,lowering,5,DM,demographics,0,0,-0.525787809
+183,raising,1,Typical Chest Pain,symptoms_exam,1,1,1.679546928
+183,raising,2,Age,demographics,66,66 years,0.963350932
+183,raising,3,HTN,demographics,1,1,0.598127567
+183,raising,4,PR,symptoms_exam,80,80 bpm,0.227635805
+183,raising,5,BUN,lab_echo,13,13 mg/dL,0.205262831
+184,lowering,1,HTN,demographics,0,0,-0.853328662
+184,lowering,2,PR,symptoms_exam,60,60 bpm,-0.833304439
+184,lowering,3,Tinversion,ecg,0,0,-0.822609240
+184,lowering,4,DM,demographics,0,0,-0.525787809
+184,lowering,5,BMI,demographics,33.30612244897959,33.3 kg/m2,-0.436584902
+184,raising,1,Typical Chest Pain,symptoms_exam,1,1,1.679546928
+184,raising,2,Region RWMA,lab_echo,2,2,1.597777449
+184,raising,3,Current Smoker,demographics,1,1,0.737811070
+184,raising,4,EF-TTE,lab_echo,40,40 %,0.625308496
+184,raising,5,Sex,demographics,Male,male,0.471753862
+185,lowering,1,Typical Chest Pain,symptoms_exam,0,0,-1.874843082
+185,lowering,2,Age,demographics,50,50 years,-1.103913559
+185,lowering,3,Nonanginal,symptoms_exam,Y,yes,-0.977699297
+185,lowering,4,EF-TTE,lab_echo,55,55 %,-0.642962079
+185,lowering,5,DM,demographics,0,0,-0.525787809
+185,raising,1,Tinversion,ecg,1,1,1.672638787
+185,raising,2,Region RWMA,lab_echo,2,2,1.597777449
+185,raising,3,HTN,demographics,1,1,0.598127567
+185,raising,4,Sex,demographics,Male,male,0.471753862
+185,raising,5,K,lab_echo,4.9,4.9 mEq/L,0.449785660
+186,lowering,1,Typical Chest Pain,symptoms_exam,0,0,-0.281243475
+186,lowering,2,HTN,demographics,0,0,-0.173363719
+186,lowering,3,BP,symptoms_exam,110,110 mmHg,-0.150022178
+186,lowering,4,ESR,lab_echo,3,3 mm/h,-0.113038184
+186,lowering,5,Region RWMA,lab_echo,0,0,-0.080258186
+186,raising,1,Age,demographics,79,79 years,0.359350771
+186,raising,2,EF-TTE,lab_echo,15,15 %,0.342762805
+186,raising,3,BMI,demographics,19.493177387914233,19.5 kg/m2,0.094114105
+186,raising,4,K,lab_echo,4.9,4.9 mEq/L,0.078173288
+186,raising,5,Weight,demographics,57,57 kg,0.066193801
+187,lowering,1,Region RWMA,lab_echo,0,0,-0.251088041
+187,lowering,2,DM,demographics,0,0,-0.244549926
+187,lowering,3,FH,demographics,0,0,-0.213829888
+187,lowering,4,BUN,lab_echo,27,27 mg/dL,-0.197611716
+187,lowering,5,Function Class,symptoms_exam,0,0,-0.141328394
+187,raising,1,Typical Chest Pain,symptoms_exam,1,1,0.708330765
+187,raising,2,Age,demographics,70,70 years,0.512109709
+187,raising,3,HTN,demographics,1,1,0.340902031
+187,raising,4,BP,symptoms_exam,140,140 mmHg,0.197709426
+187,raising,5,Dyspnea,symptoms_exam,N,no,0.157332227
+188,lowering,1,Typical Chest Pain,symptoms_exam,0,0,-0.301803532
+188,lowering,2,Age,demographics,50,50 years,-0.143949236
+188,lowering,3,Atypical,symptoms_exam,Y,yes,-0.101039419
+188,lowering,4,K,lab_echo,3.7,3.7 mEq/L,-0.094495288
+188,lowering,5,DM,demographics,0,0,-0.082641064
+188,raising,1,Tinversion,ecg,1,1,0.192913659
+188,raising,2,St Depression,ecg,1,1,0.168004151
+188,raising,3,HTN,demographics,1,1,0.078246432
+188,raising,4,Region RWMA,lab_echo,1,1,0.053819383
+188,raising,5,Dyspnea,symptoms_exam,N,no,0.043724876
+189,lowering,1,HTN,demographics,0,0,-0.319235352
+189,lowering,2,DM,demographics,0,0,-0.251907457
+189,lowering,3,Tinversion,ecg,0,0,-0.245045227
+189,lowering,4,Region RWMA,lab_echo,0,0,-0.228931647
+189,lowering,5,BBB,ecg,LBBB,LBBB,-0.192136053
+189,raising,1,Typical Chest Pain,symptoms_exam,1,1,0.644622222
+189,raising,2,EF-TTE,lab_echo,30,30 %,0.381667367
+189,raising,3,Age,demographics,62,62 years,0.151427655
+189,raising,4,Sex,demographics,Male,male,0.150659071
+189,raising,5,Atypical,symptoms_exam,N,no,0.146273161
+190,lowering,1,Typical Chest Pain,symptoms_exam,0,0,-1.874843082
+190,lowering,2,Age,demographics,51,51 years,-0.974709528
+190,lowering,3,HTN,demographics,0,0,-0.853328662
+190,lowering,4,Sex,demographics,Fmale,female (source typo Fmale),-0.657972492
+190,lowering,5,DM,demographics,0,0,-0.525787809
+190,raising,1,Tinversion,ecg,1,1,1.672638787
+190,raising,2,EF-TTE,lab_echo,35,35 %,1.048065355
+190,raising,3,Region RWMA,lab_echo,1,1,0.479333235
+190,raising,4,St Depression,ecg,1,1,0.380878321
+190,raising,5,VHD,lab_echo,Moderate,Moderate,0.268195272
+191,lowering,1,Age,demographics,42,42 years,-0.315647302
+191,lowering,2,DM,demographics,0,0,-0.060901143
+191,lowering,3,St Depression,ecg,0,0,-0.054143742
+191,lowering,4,FBS,lab_echo,90,90 mg/dL,-0.051951437
+191,lowering,5,TG,lab_echo,80,80 mg/dL,-0.038128896
+191,raising,1,Typical Chest Pain,symptoms_exam,1,1,0.215711015
+191,raising,2,ESR,lab_echo,42,42 mm/h,0.172799019
+191,raising,3,FH,demographics,1,1,0.158885692
+191,raising,4,Region RWMA,lab_echo,2,2,0.155338425
+191,raising,5,Tinversion,ecg,1,1,0.151619828
+192,lowering,1,Typical Chest Pain,symptoms_exam,0,0,-0.281243475
+192,lowering,2,HTN,demographics,0,0,-0.173363719
+192,lowering,3,BP,symptoms_exam,110,110 mmHg,-0.150022178
+192,lowering,4,Atypical,symptoms_exam,Y,yes,-0.110267654
+192,lowering,5,ESR,lab_echo,4,4 mm/h,-0.105709025
+192,raising,1,LDL,lab_echo,18,18 mg/dL,0.104321049
+192,raising,2,K,lab_echo,4.6,4.6 mEq/L,0.043696216
+192,raising,3,Dyspnea,symptoms_exam,N,no,0.033404562
+192,raising,4,BMI,demographics,24.910767400356935,24.9 kg/m2,0.027839997
+192,raising,5,Weight,demographics,67,67 kg,0.027456593
+193,lowering,1,Typical Chest Pain,symptoms_exam,0,0,-0.301803532
+193,lowering,2,BP,symptoms_exam,110,110 mmHg,-0.115977172
+193,lowering,3,HTN,demographics,0,0,-0.115761844
+193,lowering,4,Atypical,symptoms_exam,Y,yes,-0.101039419
+193,lowering,5,Tinversion,ecg,0,0,-0.069622975
+193,raising,1,FBS,lab_echo,300,300 mg/dL,0.414250634
+193,raising,2,DM,demographics,1,1,0.199585966
+193,raising,3,Age,demographics,64,64 years,0.091384547
+193,raising,4,LDL,lab_echo,49,49 mg/dL,0.037318535
+193,raising,5,ESR,lab_echo,29,29 mm/h,0.034128671
+194,lowering,1,Typical Chest Pain,symptoms_exam,0,0,-0.874482426
+194,lowering,2,Age,demographics,46,46 years,-0.563617842
+194,lowering,3,HTN,demographics,0,0,-0.420866705
+194,lowering,4,Region RWMA,lab_echo,0,0,-0.251088041
+194,lowering,5,DM,demographics,0,0,-0.244549926
+194,raising,1,FH,demographics,1,1,1.120763552
+194,raising,2,Dyspnea,symptoms_exam,N,no,0.157332227
+194,raising,3,PLT,lab_echo,188,188 cells/uL,0.065155291
+194,raising,4,Neut,lab_echo,71,71 %,0.063678425
+194,raising,5,PR,symptoms_exam,80,80 bpm,0.061628083
+195,lowering,1,TG,lab_echo,52,52 mg/dL,-1.070447207
+195,lowering,2,Tinversion,ecg,0,0,-0.822609240
+195,lowering,3,Sex,demographics,Fmale,female (source typo Fmale),-0.657972492
+195,lowering,4,Region RWMA,lab_echo,0,0,-0.639110980
+195,lowering,5,VHD,lab_echo,mild,mild,-0.421199693
+195,raising,1,Typical Chest Pain,symptoms_exam,1,1,1.679546928
+195,raising,2,DM,demographics,1,1,1.183022571
+195,raising,3,HTN,demographics,1,1,0.598127567
+195,raising,4,K,lab_echo,5.0,5 mEq/L,0.511013027
+195,raising,5,Age,demographics,62,62 years,0.446534809
+196,lowering,1,Age,demographics,43,43 years,-0.802344702
+196,lowering,2,Typical Chest Pain,symptoms_exam,0,0,-0.712082687
+196,lowering,3,HTN,demographics,0,0,-0.319235352
+196,lowering,4,Atypical,symptoms_exam,Y,yes,-0.267405623
+196,lowering,5,DM,demographics,0,0,-0.251907457
+196,raising,1,Current Smoker,demographics,1,1,0.405494445
+196,raising,2,CR,lab_echo,1.4,1.4 mg/dL,0.188836669
+196,raising,3,TG,lab_echo,216,216 mg/dL,0.166362006
+196,raising,4,Sex,demographics,Male,male,0.150659071
+196,raising,5,LDL,lab_echo,158,158 mg/dL,0.098200853
+197,lowering,1,Typical Chest Pain,symptoms_exam,0,0,-0.281243475
+197,lowering,2,Tinversion,ecg,0,0,-0.069138642
+197,lowering,3,DM,demographics,0,0,-0.060901143
+197,lowering,4,St Depression,ecg,0,0,-0.054143742
+197,lowering,5,FBS,lab_echo,89,89 mg/dL,-0.054028581
+197,raising,1,Age,demographics,85,85 years,0.468809918
+197,raising,2,FH,demographics,1,1,0.158885692
+197,raising,3,Region RWMA,lab_echo,2,2,0.155338425
+197,raising,4,BP,symptoms_exam,150,150 mmHg,0.129303002
+197,raising,5,HTN,demographics,1,1,0.098637978
+198,lowering,1,Tinversion,ecg,0,0,-0.822609240
+198,lowering,2,Sex,demographics,Fmale,female (source typo Fmale),-0.657972492
+198,lowering,3,Region RWMA,lab_echo,0,0,-0.639110980
+198,lowering,4,DM,demographics,0,0,-0.525787809
+198,lowering,5,VHD,lab_echo,mild,mild,-0.421199693
+198,raising,1,Typical Chest Pain,symptoms_exam,1,1,1.679546928
+198,raising,2,LVH,ecg,Y,yes,0.778813659
+198,raising,3,Age,demographics,64,64 years,0.704942871
+198,raising,4,HTN,demographics,1,1,0.598127567
+198,raising,5,TG,lab_echo,190,190 mg/dL,0.413537562
+199,lowering,1,Typical Chest Pain,symptoms_exam,0,0,-0.301803532
+199,lowering,2,Age,demographics,47,47 years,-0.194377904
+199,lowering,3,Atypical,symptoms_exam,Y,yes,-0.101039419
+199,lowering,4,DM,demographics,0,0,-0.082641064
+199,lowering,5,Tinversion,ecg,0,0,-0.069622975
+199,raising,1,HTN,demographics,1,1,0.078246432
+199,raising,2,BP,symptoms_exam,140,140 mmHg,0.061169394
+199,raising,3,EF-TTE,lab_echo,40,40 %,0.047186255
+199,raising,4,Current Smoker,demographics,1,1,0.046781534
+199,raising,5,Dyspnea,symptoms_exam,N,no,0.043724876
+200,lowering,1,K,lab_echo,3.2,3.2 mEq/L,-0.310668610
+200,lowering,2,DM,demographics,0,0,-0.251907457
+200,lowering,3,Tinversion,ecg,0,0,-0.245045227
+200,lowering,4,Region RWMA,lab_echo,0,0,-0.228931647
+200,lowering,5,Sex,demographics,Fmale,female (source typo Fmale),-0.194521839
+200,raising,1,Typical Chest Pain,symptoms_exam,1,1,0.644622222
+200,raising,2,FH,demographics,1,1,0.599568816
+200,raising,3,St Depression,ecg,1,1,0.369684366
+200,raising,4,HTN,demographics,1,1,0.220779589
+200,raising,5,Atypical,symptoms_exam,N,no,0.146273161
+201,lowering,1,Typical Chest Pain,symptoms_exam,0,0,-0.874482426
+201,lowering,2,Age,demographics,44,44 years,-0.653261804
+201,lowering,3,BUN,lab_echo,30,30 mg/dL,-0.258648782
+201,lowering,4,Region RWMA,lab_echo,0,0,-0.251088041
+201,lowering,5,Dyspnea,symptoms_exam,Y,yes,-0.227493895
+201,raising,1,EF-TTE,lab_echo,20,20 %,0.788222186
+201,raising,2,DM,demographics,1,1,0.697227449
+201,raising,3,BP,symptoms_exam,160,160 mmHg,0.536586377
+201,raising,4,HTN,demographics,1,1,0.340902031
+201,raising,5,Function Class,symptoms_exam,2,2,0.274613708
+202,lowering,1,DM,demographics,0,0,-0.251907457
+202,lowering,2,Tinversion,ecg,0,0,-0.245045227
+202,lowering,3,ESR,lab_echo,5,5 mm/h,-0.223378751
+202,lowering,4,BUN,lab_echo,30,30 mg/dL,-0.210295153
+202,lowering,5,HB,lab_echo,16.0,16 g/dL,-0.182363546
+202,raising,1,Region RWMA,lab_echo,3,3,1.065962982
+202,raising,2,Typical Chest Pain,symptoms_exam,1,1,0.644622222
+202,raising,3,Age,demographics,71,71 years,0.603214561
+202,raising,4,CR,lab_echo,1.7,1.7 mg/dL,0.346345596
+202,raising,5,HTN,demographics,1,1,0.220779589
+203,lowering,1,Typical Chest Pain,symptoms_exam,0,0,-0.874482426
+203,lowering,2,Age,demographics,41,41 years,-0.787727748
+203,lowering,3,Region RWMA,lab_echo,0,0,-0.251088041
+203,lowering,4,Dyspnea,symptoms_exam,Y,yes,-0.227493895
+203,lowering,5,PR,symptoms_exam,60,60 bpm,-0.222206091
+203,raising,1,DM,demographics,1,1,0.697227449
+203,raising,2,HTN,demographics,1,1,0.340902031
+203,raising,3,Function Class,symptoms_exam,2,2,0.274613708
+203,raising,4,ESR,lab_echo,41,41 mm/h,0.259927344
+203,raising,5,VHD,lab_echo,N,no,0.131383278
+204,lowering,1,HTN,demographics,0,0,-0.173363719
+204,lowering,2,Age,demographics,50,50 years,-0.169701773
+204,lowering,3,BP,symptoms_exam,110,110 mmHg,-0.150022178
+204,lowering,4,BMI,demographics,35.20430362722993,35.2 kg/m2,-0.098082216
+204,lowering,5,EF-TTE,lab_echo,55,55 %,-0.087463612
+204,raising,1,Typical Chest Pain,symptoms_exam,1,1,0.215711015
+204,raising,2,FH,demographics,1,1,0.158885692
+204,raising,3,Atypical,symptoms_exam,N,no,0.046519166
+204,raising,4,Function Class,symptoms_exam,2,2,0.027458120
+204,raising,5,Neut,lab_echo,65,65 %,0.015166123
+205,lowering,1,Typical Chest Pain,symptoms_exam,0,0,-0.874482426
+205,lowering,2,Region RWMA,lab_echo,0,0,-0.251088041
+205,lowering,3,DM,demographics,0,0,-0.244549926
+205,lowering,4,EF-TTE,lab_echo,55,55 %,-0.229590197
+205,lowering,5,Dyspnea,symptoms_exam,Y,yes,-0.227493895
+205,raising,1,HTN,demographics,1,1,0.340902031
+205,raising,2,Function Class,symptoms_exam,2,2,0.274613708
+205,raising,3,PR,symptoms_exam,90,90 bpm,0.203545170
+205,raising,4,BP,symptoms_exam,140,140 mmHg,0.197709426
+205,raising,5,Tinversion,ecg,1,1,0.162276812
+206,lowering,1,Region RWMA,lab_echo,0,0,-0.251088041
+206,lowering,2,EF-TTE,lab_echo,55,55 %,-0.229590197
+206,lowering,3,FH,demographics,0,0,-0.213829888
+206,lowering,4,Function Class,symptoms_exam,0,0,-0.141328394
+206,lowering,5,BMI,demographics,33.247876942797625,33.2 kg/m2,-0.125978404
+206,raising,1,Typical Chest Pain,symptoms_exam,1,1,0.708330765
+206,raising,2,DM,demographics,1,1,0.697227449
+206,raising,3,HTN,demographics,1,1,0.340902031
+206,raising,4,Age,demographics,66,66 years,0.332821783
+206,raising,5,LDL,lab_echo,36,36 mg/dL,0.251774419
+207,lowering,1,Typical Chest Pain,symptoms_exam,0,0,-0.301803532
+207,lowering,2,Tinversion,ecg,0,0,-0.069622975
+207,lowering,3,Dyspnea,symptoms_exam,Y,yes,-0.049383390
+207,lowering,4,St Depression,ecg,0,0,-0.044644460
+207,lowering,5,Lymph,lab_echo,40,40 %,-0.037544347
+207,raising,1,DM,demographics,1,1,0.199585966
+207,raising,2,HTN,demographics,1,1,0.078246432
+207,raising,3,TG,lab_echo,236,236 mg/dL,0.069532334
+207,raising,4,Age,demographics,62,62 years,0.057765436
+207,raising,5,Region RWMA,lab_echo,1,1,0.053819383
+208,lowering,1,Age,demographics,44,44 years,-0.244806572
+208,lowering,2,Tinversion,ecg,0,0,-0.069622975
+208,lowering,3,Region RWMA,lab_echo,0,0,-0.066443683
+208,lowering,4,EF-TTE,lab_echo,55,55 %,-0.054812696
+208,lowering,5,Dyspnea,symptoms_exam,Y,yes,-0.049383390
+208,raising,1,Typical Chest Pain,symptoms_exam,1,1,0.233749795
+208,raising,2,DM,demographics,1,1,0.199585966
+208,raising,3,Edema,symptoms_exam,1,1,0.137587284
+208,raising,4,FH,demographics,1,1,0.100397998
+208,raising,5,HTN,demographics,1,1,0.078246432
+209,lowering,1,Region RWMA,lab_echo,0,0,-0.228931647
+209,lowering,2,ESR,lab_echo,8,8 mm/h,-0.176834368
+209,lowering,3,EF-TTE,lab_echo,55,55 %,-0.164692910
+209,lowering,4,Obesity,demographics,N,no,-0.122098065
+209,lowering,5,St Depression,ecg,0,0,-0.118730745
+209,raising,1,Typical Chest Pain,symptoms_exam,1,1,0.644622222
+209,raising,2,DM,demographics,1,1,0.577097082
+209,raising,3,Tinversion,ecg,1,1,0.546975953
+209,raising,4,FBS,lab_echo,234,234 mg/dL,0.394379528
+209,raising,5,BMI,demographics,18.826793499801823,18.8 kg/m2,0.233750466
+210,lowering,1,Typical Chest Pain,symptoms_exam,0,0,-1.874843082
+210,lowering,2,Age,demographics,46,46 years,-1.620729681
+210,lowering,3,HTN,demographics,0,0,-0.853328662
+210,lowering,4,Tinversion,ecg,0,0,-0.822609240
+210,lowering,5,EF-TTE,lab_echo,55,55 %,-0.642962079
+210,raising,1,TG,lab_echo,304,304 mg/dL,1.639438023
+210,raising,2,VHD,lab_echo,N,no,0.584027084
+210,raising,3,Sex,demographics,Male,male,0.471753862
+210,raising,4,BUN,lab_echo,10,10 mg/dL,0.339804855
+210,raising,5,K,lab_echo,4.6,4.6 mEq/L,0.266103558
+211,lowering,1,Typical Chest Pain,symptoms_exam,0,0,-1.874843082
+211,lowering,2,HTN,demographics,0,0,-0.853328662
+211,lowering,3,Tinversion,ecg,0,0,-0.822609240
+211,lowering,4,Sex,demographics,Fmale,female (source typo Fmale),-0.657972492
+211,lowering,5,Region RWMA,lab_echo,0,0,-0.639110980
+211,raising,1,FH,demographics,1,1,1.749221226
+211,raising,2,Age,demographics,69,69 years,1.350963024
+211,raising,3,DM,demographics,1,1,1.183022571
+211,raising,4,HB,lab_echo,9.4,9.4 g/dL,0.668286567
+211,raising,5,EF-TTE,lab_echo,40,40 %,0.625308496
+212,lowering,1,Age,demographics,38,38 years,-0.922193692
+212,lowering,2,Typical Chest Pain,symptoms_exam,0,0,-0.874482426
+212,lowering,3,HTN,demographics,0,0,-0.420866705
+212,lowering,4,BP,symptoms_exam,110,110 mmHg,-0.310606001
+212,lowering,5,TG,lab_echo,41,41 mg/dL,-0.268638138
+212,raising,1,FH,demographics,1,1,1.120763552
+212,raising,2,Function Class,symptoms_exam,3,3,0.482584760
+212,raising,3,BUN,lab_echo,10,10 mg/dL,0.148264990
+212,raising,4,VHD,lab_echo,N,no,0.131383278
+212,raising,5,HB,lab_echo,10.0,10 g/dL,0.101858650
+213,lowering,1,DM,demographics,0,0,-0.082641064
+213,lowering,2,Tinversion,ecg,0,0,-0.069622975
+213,lowering,3,Region RWMA,lab_echo,0,0,-0.066443683
+213,lowering,4,TG,lab_echo,62,62 mg/dL,-0.064962895
+213,lowering,5,Lymph,lab_echo,44,44 %,-0.055861131
+213,raising,1,Age,demographics,73,73 years,0.242670551
+213,raising,2,Typical Chest Pain,symptoms_exam,1,1,0.233749795
+213,raising,3,Edema,symptoms_exam,1,1,0.137587284
+213,raising,4,HTN,demographics,1,1,0.078246432
+213,raising,5,PLT,lab_echo,166,166 cells/uL,0.054137763
+214,lowering,1,TG,lab_echo,43,43 mg/dL,-1.167228823
+214,lowering,2,HTN,demographics,0,0,-0.853328662
+214,lowering,3,Tinversion,ecg,0,0,-0.822609240
+214,lowering,4,Region RWMA,lab_echo,0,0,-0.639110980
+214,lowering,5,DM,demographics,0,0,-0.525787809
+214,raising,1,Typical Chest Pain,symptoms_exam,1,1,1.679546928
+214,raising,2,Age,demographics,66,66 years,0.963350932
+214,raising,3,BMI,demographics,18.115412710007302,18.1 kg/m2,0.620493956
+214,raising,4,Sex,demographics,Male,male,0.471753862
+214,raising,5,ESR,lab_echo,37,37 mm/h,0.409468528
+215,lowering,1,Tinversion,ecg,0,0,-0.822609240
+215,lowering,2,Sex,demographics,Fmale,female (source typo Fmale),-0.657972492
+215,lowering,3,Region RWMA,lab_echo,0,0,-0.639110980
+215,lowering,4,Age,demographics,55,55 years,-0.457893405
+215,lowering,5,TG,lab_echo,115,115 mg/dL,-0.392975900
+215,raising,1,Q Wave,ecg,1,1,2.282802592
+215,raising,2,Typical Chest Pain,symptoms_exam,1,1,1.679546928
+215,raising,3,DM,demographics,1,1,1.183022571
+215,raising,4,HTN,demographics,1,1,0.598127567
+215,raising,5,VHD,lab_echo,N,no,0.584027084
+216,lowering,1,Typical Chest Pain,symptoms_exam,0,0,-0.301803532
+216,lowering,2,BP,symptoms_exam,110,110 mmHg,-0.115977172
+216,lowering,3,HTN,demographics,0,0,-0.115761844
+216,lowering,4,Atypical,symptoms_exam,Y,yes,-0.101039419
+216,lowering,5,DM,demographics,0,0,-0.082641064
+216,raising,1,Tinversion,ecg,1,1,0.192913659
+216,raising,2,St Depression,ecg,1,1,0.168004151
+216,raising,3,EF-TTE,lab_echo,30,30 %,0.115185555
+216,raising,4,Age,demographics,64,64 years,0.091384547
+216,raising,5,CR,lab_echo,1.4,1.4 mg/dL,0.031914714
+217,lowering,1,Typical Chest Pain,symptoms_exam,0,0,-0.712082687
+217,lowering,2,Age,demographics,50,50 years,-0.450954886
+217,lowering,3,K,lab_echo,3.0,3 mEq/L,-0.370584453
+217,lowering,4,DM,demographics,0,0,-0.251907457
+217,lowering,5,Tinversion,ecg,0,0,-0.245045227
+217,raising,1,LVH,ecg,Y,yes,0.251970585
+217,raising,2,BP,symptoms_exam,150,150 mmHg,0.230708179
+217,raising,3,HTN,demographics,1,1,0.220779589
+217,raising,4,Sex,demographics,Male,male,0.150659071
+217,raising,5,Atypical,symptoms_exam,N,no,0.146273161
+218,lowering,1,Typical Chest Pain,symptoms_exam,0,0,-1.874843082
+218,lowering,2,Tinversion,ecg,0,0,-0.822609240
+218,lowering,3,Age,demographics,53,53 years,-0.716301467
+218,lowering,4,EF-TTE,lab_echo,55,55 %,-0.642962079
+218,lowering,5,Region RWMA,lab_echo,0,0,-0.639110980
+218,raising,1,HTN,demographics,1,1,0.598127567
+218,raising,2,VHD,lab_echo,N,no,0.584027084
+218,raising,3,Sex,demographics,Male,male,0.471753862
+218,raising,4,Atypical,symptoms_exam,Y,yes,0.256032061
+218,raising,5,Dyspnea,symptoms_exam,N,no,0.237807819
+219,lowering,1,Typical Chest Pain,symptoms_exam,0,0,-0.301803532
+219,lowering,2,Age,demographics,50,50 years,-0.143949236
+219,lowering,3,HTN,demographics,0,0,-0.115761844
+219,lowering,4,Atypical,symptoms_exam,Y,yes,-0.101039419
+219,lowering,5,Lymph,lab_echo,53,53 %,-0.097073895
+219,raising,1,FH,demographics,1,1,0.100397998
+219,raising,2,Current Smoker,demographics,1,1,0.046781534
+219,raising,3,Dyspnea,symptoms_exam,N,no,0.043724876
+219,raising,4,CR,lab_echo,1.4,1.4 mg/dL,0.031914714
+219,raising,5,BMI,demographics,22.49134948096886,22.5 kg/m2,0.017710379
+220,lowering,1,BUN,lab_echo,40,40 mg/dL,-0.462105668
+220,lowering,2,BP,symptoms_exam,110,110 mmHg,-0.310606001
+220,lowering,3,Region RWMA,lab_echo,0,0,-0.251088041
+220,lowering,4,DM,demographics,0,0,-0.244549926
+220,lowering,5,EF-TTE,lab_echo,55,55 %,-0.229590197
+220,raising,1,Typical Chest Pain,symptoms_exam,1,1,0.708330765
+220,raising,2,Function Class,symptoms_exam,3,3,0.482584760
+220,raising,3,Age,demographics,68,68 years,0.422465746
+220,raising,4,HTN,demographics,1,1,0.340902031
+220,raising,5,CR,lab_echo,1.9,1.9 mg/dL,0.295074024
+221,lowering,1,Typical Chest Pain,symptoms_exam,0,0,-0.874482426
+221,lowering,2,BUN,lab_echo,32,32 mg/dL,-0.299340159
+221,lowering,3,Region RWMA,lab_echo,0,0,-0.251088041
+221,lowering,4,DM,demographics,0,0,-0.244549926
+221,lowering,5,LDL,lab_echo,167,167 mg/dL,-0.230479661
+221,raising,1,BP,symptoms_exam,170,170 mmHg,0.706024852
+221,raising,2,HTN,demographics,1,1,0.340902031
+221,raising,3,CR,lab_echo,1.6,1.6 mg/dL,0.190042759
+221,raising,4,ESR,lab_echo,34,34 mm/h,0.174741636
+221,raising,5,TG,lab_echo,222,222 mg/dL,0.164880114
+222,lowering,1,Typical Chest Pain,symptoms_exam,0,0,-0.712082687
+222,lowering,2,Tinversion,ecg,0,0,-0.245045227
+222,lowering,3,Obesity,demographics,N,no,-0.122098065
+222,lowering,4,St Depression,ecg,0,0,-0.118730745
+222,lowering,5,FH,demographics,0,0,-0.109725012
+222,raising,1,DM,demographics,1,1,0.577097082
+222,raising,2,TG,lab_echo,250,250 mg/dL,0.250052988
+222,raising,3,BP,symptoms_exam,150,150 mmHg,0.230708179
+222,raising,4,HTN,demographics,1,1,0.220779589
+222,raising,5,FBS,lab_echo,180,180 mg/dL,0.209547809
+223,lowering,1,Typical Chest Pain,symptoms_exam,0,0,-1.874843082
+223,lowering,2,TG,lab_echo,77,77 mg/dL,-0.801609387
+223,lowering,3,Region RWMA,lab_echo,0,0,-0.639110980
+223,lowering,4,DM,demographics,0,0,-0.525787809
+223,lowering,5,PR,symptoms_exam,70,70 bpm,-0.302834317
+223,raising,1,FH,demographics,1,1,1.749221226
+223,raising,2,Tinversion,ecg,1,1,1.672638787
+223,raising,3,Current Smoker,demographics,1,1,0.737811070
+223,raising,4,Age,demographics,64,64 years,0.704942871
+223,raising,5,HTN,demographics,1,1,0.598127567
+224,lowering,1,Tinversion,ecg,0,0,-0.069138642
+224,lowering,2,DM,demographics,0,0,-0.060901143
+224,lowering,3,St Depression,ecg,0,0,-0.054143742
+224,lowering,4,Dyspnea,symptoms_exam,Y,yes,-0.047657175
+224,lowering,5,TG,lab_echo,88,88 mg/dL,-0.033857803
+224,raising,1,Typical Chest Pain,symptoms_exam,1,1,0.215711015
+224,raising,2,BP,symptoms_exam,160,160 mmHg,0.199134297
+224,raising,3,Age,demographics,70,70 years,0.195162051
+224,raising,4,HTN,demographics,1,1,0.098637978
+224,raising,5,Atypical,symptoms_exam,N,no,0.046519166
+225,lowering,1,Age,demographics,48,48 years,-0.473973879
+225,lowering,2,Region RWMA,lab_echo,0,0,-0.251088041
+225,lowering,3,DM,demographics,0,0,-0.244549926
+225,lowering,4,EF-TTE,lab_echo,55,55 %,-0.229590197
+225,lowering,5,Dyspnea,symptoms_exam,Y,yes,-0.227493895
+225,raising,1,TG,lab_echo,470,470 mg/dL,0.758871974
+225,raising,2,Typical Chest Pain,symptoms_exam,1,1,0.708330765
+225,raising,3,HTN,demographics,1,1,0.340902031
+225,raising,4,St Depression,ecg,1,1,0.189774883
+225,raising,5,Tinversion,ecg,1,1,0.162276812
+226,lowering,1,Region RWMA,lab_echo,0,0,-0.080258186
+226,lowering,2,BP,symptoms_exam,120,120 mmHg,-0.080190883
+226,lowering,3,DM,demographics,0,0,-0.060901143
+226,lowering,4,St Depression,ecg,0,0,-0.054143742
+226,lowering,5,TG,lab_echo,64,64 mg/dL,-0.046671083
+226,raising,1,Age,demographics,77,77 years,0.322864389
+226,raising,2,Typical Chest Pain,symptoms_exam,1,1,0.215711015
+226,raising,3,Tinversion,ecg,1,1,0.151619828
+226,raising,4,HTN,demographics,1,1,0.098637978
+226,raising,5,HB,lab_echo,9.0,9 g/dL,0.097314517
+227,lowering,1,HTN,demographics,0,0,-0.319235352
+227,lowering,2,DM,demographics,0,0,-0.251907457
+227,lowering,3,Age,demographics,54,54 years,-0.250160705
+227,lowering,4,Tinversion,ecg,0,0,-0.245045227
+227,lowering,5,Region RWMA,lab_echo,0,0,-0.228931647
+227,raising,1,Typical Chest Pain,symptoms_exam,1,1,0.644622222
+227,raising,2,Q Wave,ecg,1,1,0.587823134
+227,raising,3,Atypical,symptoms_exam,N,no,0.146273161
+227,raising,4,VHD,lab_echo,N,no,0.122607390
+227,raising,5,ESR,lab_echo,27,27 mm/h,0.117946724
+228,lowering,1,Tinversion,ecg,0,0,-0.822609240
+228,lowering,2,Sex,demographics,Fmale,female (source typo Fmale),-0.657972492
+228,lowering,3,EF-TTE,lab_echo,55,55 %,-0.642962079
+228,lowering,4,Region RWMA,lab_echo,0,0,-0.639110980
+228,lowering,5,TG,lab_echo,100,100 mg/dL,-0.554278592
+228,raising,1,FH,demographics,1,1,1.749221226
+228,raising,2,Typical Chest Pain,symptoms_exam,1,1,1.679546928
+228,raising,3,HTN,demographics,1,1,0.598127567
+228,raising,4,Function Class,symptoms_exam,2,2,0.280854775
+228,raising,5,Dyspnea,symptoms_exam,N,no,0.237807819
+229,lowering,1,HTN,demographics,0,0,-0.173363719
+229,lowering,2,Age,demographics,54,54 years,-0.096729008
+229,lowering,3,EF-TTE,lab_echo,55,55 %,-0.087463612
+229,lowering,4,BP,symptoms_exam,120,120 mmHg,-0.080190883
+229,lowering,5,Tinversion,ecg,0,0,-0.069138642
+229,raising,1,FBS,lab_echo,258,258 mg/dL,0.297008829
+229,raising,2,Typical Chest Pain,symptoms_exam,1,1,0.215711015
+229,raising,3,ESR,lab_echo,46,46 mm/h,0.202115655
+229,raising,4,DM,demographics,1,1,0.170015692
+229,raising,5,K,lab_echo,4.7,4.7 mEq/L,0.055188573
+230,lowering,1,DM,demographics,0,0,-0.525787809
+230,lowering,2,FH,demographics,0,0,-0.387411412
+230,lowering,3,DLP,demographics,Y,yes,-0.385904194
+230,lowering,4,PR,symptoms_exam,70,70 bpm,-0.302834317
+230,lowering,5,Current Smoker,demographics,0,0,-0.242346702
+230,raising,1,Region RWMA,lab_echo,3,3,2.716221664
+230,raising,2,Age,demographics,75,75 years,2.126187208
+230,raising,3,Typical Chest Pain,symptoms_exam,1,1,1.679546928
+230,raising,4,Tinversion,ecg,1,1,1.672638787
+230,raising,5,EF-TTE,lab_echo,35,35 %,1.048065355
+231,lowering,1,CVA,demographics,Y,yes,-0.854763376
+231,lowering,2,Tinversion,ecg,0,0,-0.822609240
+231,lowering,3,EF-TTE,lab_echo,55,55 %,-0.642962079
+231,lowering,4,VHD,lab_echo,mild,mild,-0.421199693
+231,lowering,5,FH,demographics,0,0,-0.387411412
+231,raising,1,TG,lab_echo,309,309 mg/dL,1.693205587
+231,raising,2,Typical Chest Pain,symptoms_exam,1,1,1.679546928
+231,raising,3,DM,demographics,1,1,1.183022571
+231,raising,4,Age,demographics,64,64 years,0.704942871
+231,raising,5,HTN,demographics,1,1,0.598127567
+232,lowering,1,Age,demographics,48,48 years,-0.551351976
+232,lowering,2,BMI,demographics,40.90065778377467,40.9 kg/m2,-0.379275656
+232,lowering,3,HTN,demographics,0,0,-0.319235352
+232,lowering,4,Tinversion,ecg,0,0,-0.245045227
+232,lowering,5,Sex,demographics,Fmale,female (source typo Fmale),-0.194521839
+232,raising,1,Typical Chest Pain,symptoms_exam,1,1,0.644622222
+232,raising,2,Region RWMA,lab_echo,2,2,0.634331439
+232,raising,3,DM,demographics,1,1,0.577097082
+232,raising,4,FBS,lab_echo,212,212 mg/dL,0.319077717
+232,raising,5,ESR,lab_echo,37,37 mm/h,0.273094667
+233,lowering,1,Typical Chest Pain,symptoms_exam,0,0,-0.874482426
+233,lowering,2,HTN,demographics,0,0,-0.420866705
+233,lowering,3,Region RWMA,lab_echo,0,0,-0.251088041
+233,lowering,4,DM,demographics,0,0,-0.244549926
+233,lowering,5,EF-TTE,lab_echo,55,55 %,-0.229590197
+233,raising,1,FH,demographics,1,1,1.120763552
+233,raising,2,Age,demographics,62,62 years,0.153533858
+233,raising,3,VHD,lab_echo,N,no,0.131383278
+233,raising,4,PLT,lab_echo,184,184 cells/uL,0.073035750
+233,raising,5,BUN,lab_echo,14,14 mg/dL,0.066882236
+234,lowering,1,Typical Chest Pain,symptoms_exam,0,0,-0.712082687
+234,lowering,2,HTN,demographics,0,0,-0.319235352
+234,lowering,3,Atypical,symptoms_exam,Y,yes,-0.267405623
+234,lowering,4,DM,demographics,0,0,-0.251907457
+234,lowering,5,Tinversion,ecg,0,0,-0.245045227
+234,raising,1,TG,lab_echo,281,281 mg/dL,0.326359472
+234,raising,2,ESR,lab_echo,32,32 mm/h,0.195520695
+234,raising,3,PLT,lab_echo,149,149 cells/uL,0.167258687
+234,raising,4,LDL,lab_echo,190,190 mg/dL,0.155284288
+234,raising,5,Sex,demographics,Male,male,0.150659071
+235,lowering,1,HTN,demographics,0,0,-0.319235352
+235,lowering,2,Na,lab_echo,156,156 mEq/L,-0.261368037
+235,lowering,3,ESR,lab_echo,3,3 mm/h,-0.254408340
+235,lowering,4,DM,demographics,0,0,-0.251907457
+235,lowering,5,Age,demographics,56,56 years,-0.149763615
+235,raising,1,Region RWMA,lab_echo,3,3,1.065962982
+235,raising,2,Typical Chest Pain,symptoms_exam,1,1,0.644622222
+235,raising,3,FH,demographics,1,1,0.599568816
+235,raising,4,Tinversion,ecg,1,1,0.546975953
+235,raising,5,Current Smoker,demographics,1,1,0.405494445
+236,lowering,1,Typical Chest Pain,symptoms_exam,0,0,-0.301803532
+236,lowering,2,Age,demographics,47,47 years,-0.194377904
+236,lowering,3,Atypical,symptoms_exam,Y,yes,-0.101039419
+236,lowering,4,BP,symptoms_exam,120,120 mmHg,-0.056928316
+236,lowering,5,Dyspnea,symptoms_exam,Y,yes,-0.049383390
+236,raising,1,DM,demographics,1,1,0.199585966
+236,raising,2,Tinversion,ecg,1,1,0.192913659
+236,raising,3,St Depression,ecg,1,1,0.168004151
+236,raising,4,FH,demographics,1,1,0.100397998
+236,raising,5,HTN,demographics,1,1,0.078246432
+237,lowering,1,Age,demographics,47,47 years,-0.601550521
+237,lowering,2,BP,symptoms_exam,100,100 mmHg,-0.330557687
+237,lowering,3,HTN,demographics,0,0,-0.319235352
+237,lowering,4,DM,demographics,0,0,-0.251907457
+237,lowering,5,Tinversion,ecg,0,0,-0.245045227
+237,raising,1,Typical Chest Pain,symptoms_exam,1,1,0.644622222
+237,raising,2,Current Smoker,demographics,1,1,0.405494445
+237,raising,3,St Depression,ecg,1,1,0.369684366
+237,raising,4,Sex,demographics,Male,male,0.150659071
+237,raising,5,Atypical,symptoms_exam,N,no,0.146273161
+238,lowering,1,Typical Chest Pain,symptoms_exam,0,0,-1.874843082
+238,lowering,2,HTN,demographics,0,0,-0.853328662
+238,lowering,3,Tinversion,ecg,0,0,-0.822609240
+238,lowering,4,TG,lab_echo,84,84 mg/dL,-0.726334797
+238,lowering,5,Region RWMA,lab_echo,0,0,-0.639110980
+238,raising,1,FH,demographics,1,1,1.749221226
+238,raising,2,VHD,lab_echo,N,no,0.584027084
+238,raising,3,Sex,demographics,Male,male,0.471753862
+238,raising,4,Atypical,symptoms_exam,Y,yes,0.256032061
+238,raising,5,Dyspnea,symptoms_exam,N,no,0.237807819
+239,lowering,1,HTN,demographics,0,0,-0.853328662
+239,lowering,2,Age,demographics,52,52 years,-0.845505497
+239,lowering,3,DM,demographics,0,0,-0.525787809
+239,lowering,4,FH,demographics,0,0,-0.387411412
+239,lowering,5,ESR,lab_echo,5,5 mm/h,-0.352430739
+239,raising,1,Typical Chest Pain,symptoms_exam,1,1,1.679546928
+239,raising,2,Tinversion,ecg,1,1,1.672638787
+239,raising,3,Region RWMA,lab_echo,2,2,1.597777449
+239,raising,4,EF-TTE,lab_echo,30,30 %,1.470822213
+239,raising,5,Current Smoker,demographics,1,1,0.737811070
+240,lowering,1,Edema,symptoms_exam,1,1,-0.157299046
+240,lowering,2,LDL,lab_echo,146,146 mg/dL,-0.055606771
+240,lowering,3,FBS,lab_echo,94,94 mg/dL,-0.043642859
+240,lowering,4,TG,lab_echo,90,90 mg/dL,-0.032790030
+240,lowering,5,ESR,lab_echo,14,14 mm/h,-0.032417434
+240,raising,1,Typical Chest Pain,symptoms_exam,1,1,0.215711015
+240,raising,2,St Depression,ecg,1,1,0.175022794
+240,raising,3,DM,demographics,1,1,0.170015692
+240,raising,4,Tinversion,ecg,1,1,0.151619828
+240,raising,5,Age,demographics,67,67 years,0.140432477
+241,lowering,1,Typical Chest Pain,symptoms_exam,0,0,-0.712082687
+241,lowering,2,Atypical,symptoms_exam,Y,yes,-0.267405623
+241,lowering,3,DM,demographics,0,0,-0.251907457
+241,lowering,4,Region RWMA,lab_echo,0,0,-0.228931647
+241,lowering,5,EF-TTE,lab_echo,55,55 %,-0.164692910
+241,raising,1,Tinversion,ecg,1,1,0.546975953
+241,raising,2,ESR,lab_echo,36,36 mm/h,0.257579873
+241,raising,3,HTN,demographics,1,1,0.220779589
+241,raising,4,Age,demographics,63,63 years,0.201626200
+241,raising,5,Sex,demographics,Male,male,0.150659071
+242,lowering,1,HTN,demographics,0,0,-0.319235352
+242,lowering,2,DM,demographics,0,0,-0.251907457
+242,lowering,3,Region RWMA,lab_echo,0,0,-0.228931647
+242,lowering,4,ESR,lab_echo,6,6 mm/h,-0.207863957
+242,lowering,5,Age,demographics,55,55 years,-0.199962160
+242,raising,1,Typical Chest Pain,symptoms_exam,1,1,0.644622222
+242,raising,2,FH,demographics,1,1,0.599568816
+242,raising,3,Tinversion,ecg,1,1,0.546975953
+242,raising,4,Sex,demographics,Male,male,0.150659071
+242,raising,5,Atypical,symptoms_exam,N,no,0.146273161
+243,lowering,1,BP,symptoms_exam,110,110 mmHg,-0.115977172
+243,lowering,2,DM,demographics,0,0,-0.082641064
+243,lowering,3,PLT,lab_echo,295,295 cells/uL,-0.072028783
+243,lowering,4,Tinversion,ecg,0,0,-0.069622975
+243,lowering,5,FBS,lab_echo,89,89 mg/dL,-0.069029118
+243,raising,1,Typical Chest Pain,symptoms_exam,1,1,0.233749795
+243,raising,2,Age,demographics,72,72 years,0.225860995
+243,raising,3,HTN,demographics,1,1,0.078246432
+243,raising,4,Dyspnea,symptoms_exam,N,no,0.043724876
+243,raising,5,Atypical,symptoms_exam,N,no,0.040729068
+244,lowering,1,Typical Chest Pain,symptoms_exam,0,0,-0.874482426
+244,lowering,2,HTN,demographics,0,0,-0.420866705
+244,lowering,3,BP,symptoms_exam,110,110 mmHg,-0.310606001
+244,lowering,4,Region RWMA,lab_echo,0,0,-0.251088041
+244,lowering,5,Dyspnea,symptoms_exam,Y,yes,-0.227493895
+244,raising,1,FH,demographics,1,1,1.120763552
+244,raising,2,DM,demographics,1,1,0.697227449
+244,raising,3,Age,demographics,66,66 years,0.332821783
+244,raising,4,VHD,lab_echo,N,no,0.131383278
+244,raising,5,PLT,lab_echo,170,170 cells/uL,0.100617358
+245,lowering,1,Typical Chest Pain,symptoms_exam,0,0,-0.712082687
+245,lowering,2,HTN,demographics,0,0,-0.319235352
+245,lowering,3,K,lab_echo,3.2,3.2 mEq/L,-0.310668610
+245,lowering,4,Atypical,symptoms_exam,Y,yes,-0.267405623
+245,lowering,5,DM,demographics,0,0,-0.251907457
+245,raising,1,Tinversion,ecg,1,1,0.546975953
+245,raising,2,Current Smoker,demographics,1,1,0.405494445
+245,raising,3,St Depression,ecg,1,1,0.369684366
+245,raising,4,HDL,lab_echo,59.0,59 mg/dL,0.243125415
+245,raising,5,Age,demographics,62,62 years,0.151427655
+246,lowering,1,Weight,demographics,105,105 kg,-0.119744799
+246,lowering,2,Region RWMA,lab_echo,0,0,-0.080258186
+246,lowering,3,BMI,demographics,32.407407407407405,32.4 kg/m2,-0.063867408
+246,lowering,4,FH,demographics,0,0,-0.030115589
+246,lowering,5,Length,demographics,180,180 cm,-0.028594803
+246,raising,1,FBS,lab_echo,377,377 mg/dL,0.544189017
+246,raising,2,Typical Chest Pain,symptoms_exam,1,1,0.215711015
+246,raising,3,St Depression,ecg,1,1,0.175022794
+246,raising,4,DM,demographics,1,1,0.170015692
+246,raising,5,Tinversion,ecg,1,1,0.151619828
+247,lowering,1,Typical Chest Pain,symptoms_exam,0,0,-0.301803532
+247,lowering,2,Age,demographics,51,51 years,-0.127139680
+247,lowering,3,Atypical,symptoms_exam,Y,yes,-0.101039419
+247,lowering,4,DM,demographics,0,0,-0.082641064
+247,lowering,5,Tinversion,ecg,0,0,-0.069622975
+247,raising,1,HTN,demographics,1,1,0.078246432
+247,raising,2,BP,symptoms_exam,140,140 mmHg,0.061169394
+247,raising,3,LVH,ecg,Y,yes,0.034727113
+247,raising,4,Lymph,lab_echo,28,28 %,0.017406005
+247,raising,5,HB,lab_echo,10.0,10 g/dL,0.015726818
+248,lowering,1,DM,demographics,0,0,-0.525787809
+248,lowering,2,FH,demographics,0,0,-0.387411412
+248,lowering,3,EX-Smoker,demographics,1,1,-0.332797702
+248,lowering,4,PR,symptoms_exam,70,70 bpm,-0.302834317
+248,lowering,5,Current Smoker,demographics,0,0,-0.242346702
+248,raising,1,Region RWMA,lab_echo,3,3,2.716221664
+248,raising,2,Typical Chest Pain,symptoms_exam,1,1,1.679546928
+248,raising,3,Tinversion,ecg,1,1,1.672638787
+248,raising,4,ESR,lab_echo,51,51 mm/h,0.742799457
+248,raising,5,TG,lab_echo,210,210 mg/dL,0.628607818
+249,lowering,1,Tinversion,ecg,0,0,-0.822609240
+249,lowering,2,Region RWMA,lab_echo,0,0,-0.639110980
+249,lowering,3,Age,demographics,54,54 years,-0.587097436
+249,lowering,4,DM,demographics,0,0,-0.525787809
+249,lowering,5,FH,demographics,0,0,-0.387411412
+249,raising,1,Q Wave,ecg,1,1,2.282802592
+249,raising,2,EF-TTE,lab_echo,25,25 %,1.893579072
+249,raising,3,Typical Chest Pain,symptoms_exam,1,1,1.679546928
+249,raising,4,HTN,demographics,1,1,0.598127567
+249,raising,5,Sex,demographics,Male,male,0.471753862
+250,lowering,1,K,lab_echo,3.7,3.7 mEq/L,-0.094495288
+250,lowering,2,Tinversion,ecg,0,0,-0.069622975
+250,lowering,3,Region RWMA,lab_echo,0,0,-0.066443683
+250,lowering,4,EF-TTE,lab_echo,55,55 %,-0.054812696
+250,lowering,5,PR,symptoms_exam,70,70 bpm,-0.049360642
+250,raising,1,Typical Chest Pain,symptoms_exam,1,1,0.233749795
+250,raising,2,DM,demographics,1,1,0.199585966
+250,raising,3,Age,demographics,64,64 years,0.091384547
+250,raising,4,HTN,demographics,1,1,0.078246432
+250,raising,5,FBS,lab_echo,141,141 mg/dL,0.050073001
+251,lowering,1,Typical Chest Pain,symptoms_exam,0,0,-0.874482426
+251,lowering,2,Age,demographics,49,49 years,-0.429151898
+251,lowering,3,HTN,demographics,0,0,-0.420866705
+251,lowering,4,Region RWMA,lab_echo,0,0,-0.251088041
+251,lowering,5,DM,demographics,0,0,-0.244549926
+251,raising,1,St Depression,ecg,1,1,0.189774883
+251,raising,2,Tinversion,ecg,1,1,0.162276812
+251,raising,3,Dyspnea,symptoms_exam,N,no,0.157332227
+251,raising,4,PR,symptoms_exam,85,85 bpm,0.132586627
+251,raising,5,BUN,lab_echo,11,11 mg/dL,0.127919302
+252,lowering,1,HTN,demographics,0,0,-0.173363719
+252,lowering,2,Age,demographics,51,51 years,-0.151458582
+252,lowering,3,BP,symptoms_exam,110,110 mmHg,-0.150022178
+252,lowering,4,LDL,lab_echo,180,180 mg/dL,-0.098087598
+252,lowering,5,Region RWMA,lab_echo,0,0,-0.080258186
+252,raising,1,Typical Chest Pain,symptoms_exam,1,1,0.215711015
+252,raising,2,Current Smoker,demographics,1,1,0.061920313
+252,raising,3,Atypical,symptoms_exam,N,no,0.046519166
+252,raising,4,Dyspnea,symptoms_exam,N,no,0.033404562
+252,raising,5,EF-TTE,lab_echo,45,45 %,0.020092992
+253,lowering,1,Age,demographics,49,49 years,-1.233117589
+253,lowering,2,Tinversion,ecg,0,0,-0.822609240
+253,lowering,3,Region RWMA,lab_echo,0,0,-0.639110980
+253,lowering,4,DM,demographics,0,0,-0.525787809
+253,lowering,5,HB,lab_echo,15.9,15.9 g/dL,-0.503641997
+253,raising,1,Typical Chest Pain,symptoms_exam,1,1,1.679546928
+253,raising,2,HTN,demographics,1,1,0.598127567
+253,raising,3,Sex,demographics,Male,male,0.471753862
+253,raising,4,WBC,lab_echo,10400,10400 cells/uL,0.262956474
+253,raising,5,Dyspnea,symptoms_exam,N,no,0.237807819
+254,lowering,1,Age,demographics,48,48 years,-0.551351976
+254,lowering,2,HTN,demographics,0,0,-0.319235352
+254,lowering,3,BMI,demographics,37.04474505723204,37.0 kg/m2,-0.272190862
+254,lowering,4,TG,lab_echo,46,46 mg/dL,-0.252092905
+254,lowering,5,DM,demographics,0,0,-0.251907457
+254,raising,1,ESR,lab_echo,67,67 mm/h,0.738538496
+254,raising,2,Typical Chest Pain,symptoms_exam,1,1,0.644622222
+254,raising,3,HDL,lab_echo,83.0,83 mg/dL,0.552842954
+254,raising,4,St Depression,ecg,1,1,0.369684366
+254,raising,5,Atypical,symptoms_exam,N,no,0.146273161
+255,lowering,1,Age,demographics,38,38 years,-1.053337427
+255,lowering,2,Typical Chest Pain,symptoms_exam,0,0,-0.712082687
+255,lowering,3,Nonanginal,symptoms_exam,Y,yes,-0.323119352
+255,lowering,4,HTN,demographics,0,0,-0.319235352
+255,lowering,5,ESR,lab_echo,3,3 mm/h,-0.254408340
+255,raising,1,Sex,demographics,Male,male,0.150659071
+255,raising,2,TG,lab_echo,209,209 mg/dL,0.149131510
+255,raising,3,Atypical,symptoms_exam,N,no,0.146273161
+255,raising,4,VHD,lab_echo,N,no,0.122607390
+255,raising,5,Obesity,demographics,Y,yes,0.054699933
+256,lowering,1,Typical Chest Pain,symptoms_exam,0,0,-0.712082687
+256,lowering,2,Age,demographics,52,52 years,-0.350557796
+256,lowering,3,BP,symptoms_exam,100,100 mmHg,-0.330557687
+256,lowering,4,HTN,demographics,0,0,-0.319235352
+256,lowering,5,Atypical,symptoms_exam,Y,yes,-0.267405623
+256,raising,1,TG,lab_echo,388,388 mg/dL,0.589739915
+256,raising,2,Sex,demographics,Male,male,0.150659071
+256,raising,3,BUN,lab_echo,9,9 mg/dL,0.143548086
+256,raising,4,PLT,lab_echo,174,174 cells/uL,0.109440081
+256,raising,5,Dyspnea,symptoms_exam,N,no,0.073237271
+257,lowering,1,Typical Chest Pain,symptoms_exam,0,0,-0.301803532
+257,lowering,2,BP,symptoms_exam,110,110 mmHg,-0.115977172
+257,lowering,3,HTN,demographics,0,0,-0.115761844
+257,lowering,4,Atypical,symptoms_exam,Y,yes,-0.101039419
+257,lowering,5,DM,demographics,0,0,-0.082641064
+257,raising,1,Age,demographics,67,67 years,0.141813215
+257,raising,2,ESR,lab_echo,45,45 mm/h,0.085902705
+257,raising,3,Dyspnea,symptoms_exam,N,no,0.043724876
+257,raising,4,LDL,lab_echo,52,52 mg/dL,0.035262115
+257,raising,5,PLT,lab_echo,213,213 cells/uL,0.008170107
+258,lowering,1,Typical Chest Pain,symptoms_exam,0,0,-0.712082687
+258,lowering,2,BP,symptoms_exam,100,100 mmHg,-0.330557687
+258,lowering,3,Nonanginal,symptoms_exam,Y,yes,-0.323119352
+258,lowering,4,HTN,demographics,0,0,-0.319235352
+258,lowering,5,HB,lab_echo,17.5,17.5 g/dL,-0.277195384
+258,raising,1,Sex,demographics,Male,male,0.150659071
+258,raising,2,Atypical,symptoms_exam,N,no,0.146273161
+258,raising,3,CR,lab_echo,1.3,1.3 mg/dL,0.136333694
+258,raising,4,BUN,lab_echo,11,11 mg/dL,0.109848730
+258,raising,5,PLT,lab_echo,176,176 cells/uL,0.104814592
+259,lowering,1,BP,symptoms_exam,90,90 mmHg,-0.649482952
+259,lowering,2,HTN,demographics,0,0,-0.420866705
+259,lowering,3,Region RWMA,lab_echo,0,0,-0.251088041
+259,lowering,4,EF-TTE,lab_echo,55,55 %,-0.229590197
+259,lowering,5,FH,demographics,0,0,-0.213829888
+259,raising,1,Typical Chest Pain,symptoms_exam,1,1,0.708330765
+259,raising,2,DM,demographics,1,1,0.697227449
+259,raising,3,St Depression,ecg,1,1,0.189774883
+259,raising,4,Dyspnea,symptoms_exam,N,no,0.157332227
+259,raising,5,ESR,lab_echo,27,27 mm/h,0.089555929
+260,lowering,1,Age,demographics,53,53 years,-0.300359251
+260,lowering,2,Tinversion,ecg,0,0,-0.245045227
+260,lowering,3,Region RWMA,lab_echo,0,0,-0.228931647
+260,lowering,4,VHD,lab_echo,Moderate,Moderate,-0.131975035
+260,lowering,5,CR,lab_echo,0.8,0.8 mg/dL,-0.126181185
+260,raising,1,TG,lab_echo,680,680 mg/dL,1.308497762
+260,raising,2,Typical Chest Pain,symptoms_exam,1,1,0.644622222
+260,raising,3,DM,demographics,1,1,0.577097082
+260,raising,4,EF-TTE,lab_echo,25,25 %,0.490939422
+260,raising,5,HTN,demographics,1,1,0.220779589
+261,lowering,1,Typical Chest Pain,symptoms_exam,0,0,-0.281243475
+261,lowering,2,BP,symptoms_exam,100,100 mmHg,-0.219853473
+261,lowering,3,Age,demographics,49,49 years,-0.187944964
+261,lowering,4,HTN,demographics,0,0,-0.173363719
+261,lowering,5,Atypical,symptoms_exam,Y,yes,-0.110267654
+261,raising,1,Dyspnea,symptoms_exam,N,no,0.033404562
+261,raising,2,DLP,demographics,N,no,0.014562818
+261,raising,3,BMI,demographics,26.365603028664147,26.4 kg/m2,0.010042797
+261,raising,4,Edema,symptoms_exam,0,0,0.005362467
+261,raising,5,CR,lab_echo,1.1,1.1 mg/dL,0.003063925
+262,lowering,1,EF-TTE,lab_echo,55,55 %,-0.087463612
+262,lowering,2,Region RWMA,lab_echo,0,0,-0.080258186
+262,lowering,3,Tinversion,ecg,0,0,-0.069138642
+262,lowering,4,FBS,lab_echo,85,85 mg/dL,-0.062337159
+262,lowering,5,DM,demographics,0,0,-0.060901143
+262,raising,1,Typical Chest Pain,symptoms_exam,1,1,0.215711015
+262,raising,2,HTN,demographics,1,1,0.098637978
+262,raising,3,BP,symptoms_exam,140,140 mmHg,0.059471707
+262,raising,4,Atypical,symptoms_exam,N,no,0.046519166
+262,raising,5,Weight,demographics,64,64 kg,0.039077755
+263,lowering,1,Typical Chest Pain,symptoms_exam,0,0,-1.874843082
+263,lowering,2,Age,demographics,51,51 years,-0.974709528
+263,lowering,3,HTN,demographics,0,0,-0.853328662
+263,lowering,4,Tinversion,ecg,0,0,-0.822609240
+263,lowering,5,TG,lab_echo,88,88 mg/dL,-0.683320746
+263,raising,1,Sex,demographics,Male,male,0.471753862
+263,raising,2,Atypical,symptoms_exam,Y,yes,0.256032061
+263,raising,3,BUN,lab_echo,12,12 mg/dL,0.250110172
+263,raising,4,PR,symptoms_exam,80,80 bpm,0.227635805
+263,raising,5,DLP,demographics,N,no,0.185108516
+264,lowering,1,Typical Chest Pain,symptoms_exam,0,0,-0.874482426
+264,lowering,2,Age,demographics,50,50 years,-0.384329917
+264,lowering,3,Nonanginal,symptoms_exam,Y,yes,-0.301550521
+264,lowering,4,Region RWMA,lab_echo,0,0,-0.251088041
+264,lowering,5,DM,demographics,0,0,-0.244549926
+264,raising,1,BP,symptoms_exam,160,160 mmHg,0.536586377
+264,raising,2,HTN,demographics,1,1,0.340902031
+264,raising,3,CR,lab_echo,1.6,1.6 mg/dL,0.190042759
+264,raising,4,Tinversion,ecg,1,1,0.162276812
+264,raising,5,Atypical,symptoms_exam,N,no,0.080775580
+265,lowering,1,EF-TTE,lab_echo,60,60 %,-0.141241914
+265,lowering,2,Age,demographics,52,52 years,-0.133215390
+265,lowering,3,Region RWMA,lab_echo,0,0,-0.080258186
+265,lowering,4,Tinversion,ecg,0,0,-0.069138642
+265,lowering,5,St Depression,ecg,0,0,-0.054143742
+265,raising,1,Typical Chest Pain,symptoms_exam,1,1,0.215711015
+265,raising,2,FBS,lab_echo,208,208 mg/dL,0.193151607
+265,raising,3,DM,demographics,1,1,0.170015692
+265,raising,4,HTN,demographics,1,1,0.098637978
+265,raising,5,BP,symptoms_exam,140,140 mmHg,0.059471707
+266,lowering,1,Age,demographics,48,48 years,-0.206188155
+266,lowering,2,Region RWMA,lab_echo,0,0,-0.080258186
+266,lowering,3,BMI,demographics,33.694937541091385,33.7 kg/m2,-0.079617938
+266,lowering,4,Tinversion,ecg,0,0,-0.069138642
+266,lowering,5,ESR,lab_echo,11,11 mm/h,-0.054404911
+266,raising,1,FBS,lab_echo,232,232 mg/dL,0.243003074
+266,raising,2,Typical Chest Pain,symptoms_exam,1,1,0.215711015
+266,raising,3,DM,demographics,1,1,0.170015692
+266,raising,4,BP,symptoms_exam,150,150 mmHg,0.129303002
+266,raising,5,HTN,demographics,1,1,0.098637978
+267,lowering,1,HTN,demographics,0,0,-0.115761844
+267,lowering,2,DM,demographics,0,0,-0.082641064
+267,lowering,3,Tinversion,ecg,0,0,-0.069622975
+267,lowering,4,Region RWMA,lab_echo,0,0,-0.066443683
+267,lowering,5,ESR,lab_echo,3,3 mm/h,-0.050004135
+267,raising,1,Typical Chest Pain,symptoms_exam,1,1,0.233749795
+267,raising,2,PLT,lab_echo,170,170 cells/uL,0.050225622
+267,raising,3,Current Smoker,demographics,1,1,0.046781534
+267,raising,4,Lymph,lab_echo,22,22 %,0.044881181
+267,raising,5,Dyspnea,symptoms_exam,N,no,0.043724876
+268,lowering,1,Typical Chest Pain,symptoms_exam,0,0,-0.301803532
+268,lowering,2,HTN,demographics,0,0,-0.115761844
+268,lowering,3,Atypical,symptoms_exam,Y,yes,-0.101039419
+268,lowering,4,FBS,lab_echo,80,80 mg/dL,-0.089642946
+268,lowering,5,DM,demographics,0,0,-0.082641064
+268,raising,1,St Depression,ecg,1,1,0.168004151
+268,raising,2,Region RWMA,lab_echo,1,1,0.053819383
+268,raising,3,Dyspnea,symptoms_exam,N,no,0.043724876
+268,raising,4,Lymph,lab_echo,28,28 %,0.017406005
+268,raising,5,VHD,lab_echo,mild,mild,0.010152200
+269,lowering,1,Lymph,lab_echo,54,54 %,-0.101653091
+269,lowering,2,PR,symptoms_exam,65,65 bpm,-0.094211425
+269,lowering,3,DM,demographics,0,0,-0.082641064
+269,lowering,4,Region RWMA,lab_echo,0,0,-0.066443683
+269,lowering,5,FBS,lab_echo,99,99 mg/dL,-0.046124864
+269,raising,1,Typical Chest Pain,symptoms_exam,1,1,0.233749795
+269,raising,2,Tinversion,ecg,1,1,0.192913659
+269,raising,3,Age,demographics,70,70 years,0.192241883
+269,raising,4,St Depression,ecg,1,1,0.168004151
+269,raising,5,HTN,demographics,1,1,0.078246432
+270,lowering,1,Typical Chest Pain,symptoms_exam,0,0,-0.301803532
+270,lowering,2,Age,demographics,48,48 years,-0.177568348
+270,lowering,3,HTN,demographics,0,0,-0.115761844
+270,lowering,4,PLT,lab_echo,330,330 cells/uL,-0.106260017
+270,lowering,5,Atypical,symptoms_exam,Y,yes,-0.101039419
+270,raising,1,Dyspnea,symptoms_exam,N,no,0.043724876
+270,raising,2,PR,symptoms_exam,80,80 bpm,0.040340926
+270,raising,3,HB,lab_echo,11.0,11 g/dL,0.010813884
+270,raising,4,LDL,lab_echo,90,90 mg/dL,0.009214126
+270,raising,5,Lymph,lab_echo,30,30 %,0.008247613
+271,lowering,1,HTN,demographics,0,0,-0.115761844
+271,lowering,2,DM,demographics,0,0,-0.082641064
+271,lowering,3,FBS,lab_echo,88,88 mg/dL,-0.071319543
+271,lowering,4,Tinversion,ecg,0,0,-0.069622975
+271,lowering,5,TG,lab_echo,70,70 mg/dL,-0.058779207
+271,raising,1,Region RWMA,lab_echo,4,4,0.414608581
+271,raising,2,Typical Chest Pain,symptoms_exam,1,1,0.233749795
+271,raising,3,EF-TTE,lab_echo,25,25 %,0.149185205
+271,raising,4,Age,demographics,64,64 years,0.091384547
+271,raising,5,Lymph,lab_echo,13,13 %,0.086093944
+272,lowering,1,Typical Chest Pain,symptoms_exam,0,0,-0.712082687
+272,lowering,2,HTN,demographics,0,0,-0.319235352
+272,lowering,3,DM,demographics,0,0,-0.251907457
+272,lowering,4,Tinversion,ecg,0,0,-0.245045227
+272,lowering,5,Region RWMA,lab_echo,0,0,-0.228931647
+272,raising,1,Age,demographics,76,76 years,0.854207287
+272,raising,2,EX-Smoker,demographics,1,1,0.807650847
+272,raising,3,St Depression,ecg,1,1,0.369684366
+272,raising,4,Na,lab_echo,131,131 mEq/L,0.179605254
+272,raising,5,Sex,demographics,Male,male,0.150659071
+273,lowering,1,Tinversion,ecg,0,0,-0.069622975
+273,lowering,2,Region RWMA,lab_echo,0,0,-0.066443683
+273,lowering,3,K,lab_echo,3.9,3.9 mEq/L,-0.061316535
+273,lowering,4,Dyspnea,symptoms_exam,Y,yes,-0.049383390
+273,lowering,5,St Depression,ecg,0,0,-0.044644460
+273,raising,1,Age,demographics,76,76 years,0.293099219
+273,raising,2,Typical Chest Pain,symptoms_exam,1,1,0.233749795
+273,raising,3,DM,demographics,1,1,0.199585966
+273,raising,4,FBS,lab_echo,160,160 mg/dL,0.093591083
+273,raising,5,HTN,demographics,1,1,0.078246432
+274,lowering,1,Sex,demographics,Fmale,female (source typo Fmale),-0.657972492
+274,lowering,2,Age,demographics,55,55 years,-0.457893405
+274,lowering,3,VHD,lab_echo,mild,mild,-0.421199693
+274,lowering,4,FH,demographics,0,0,-0.387411412
+274,lowering,5,DLP,demographics,Y,yes,-0.385904194
+274,raising,1,Typical Chest Pain,symptoms_exam,1,1,1.679546928
+274,raising,2,Tinversion,ecg,1,1,1.672638787
+274,raising,3,Region RWMA,lab_echo,2,2,1.597777449
+274,raising,4,PR,symptoms_exam,100,100 bpm,1.288576050
+274,raising,5,DM,demographics,1,1,1.183022571
+275,lowering,1,DM,demographics,0,0,-0.251907457
+275,lowering,2,Region RWMA,lab_echo,0,0,-0.228931647
+275,lowering,3,Sex,demographics,Fmale,female (source typo Fmale),-0.194521839
+275,lowering,4,St Depression,ecg,0,0,-0.118730745
+275,lowering,5,TG,lab_echo,103,103 mg/dL,-0.111787435
+275,raising,1,ESR,lab_echo,64,64 mm/h,0.691994113
+275,raising,2,Typical Chest Pain,symptoms_exam,1,1,0.644622222
+275,raising,3,Tinversion,ecg,1,1,0.546975953
+275,raising,4,HTN,demographics,1,1,0.220779589
+275,raising,5,Atypical,symptoms_exam,N,no,0.146273161
+276,lowering,1,Typical Chest Pain,symptoms_exam,0,0,-0.301803532
+276,lowering,2,BP,symptoms_exam,100,100 mmHg,-0.175026027
+276,lowering,3,Lymph,lab_echo,60,60 %,-0.129128267
+276,lowering,4,HTN,demographics,0,0,-0.115761844
+276,lowering,5,Atypical,symptoms_exam,Y,yes,-0.101039419
+276,raising,1,Tinversion,ecg,1,1,0.192913659
+276,raising,2,St Depression,ecg,1,1,0.168004151
+276,raising,3,TG,lab_echo,244,244 mg/dL,0.075716023
+276,raising,4,Dyspnea,symptoms_exam,N,no,0.043724876
+276,raising,5,ESR,lab_echo,31,31 mm/h,0.040600425
+277,lowering,1,DM,demographics,0,0,-0.082641064
+277,lowering,2,FBS,lab_echo,87,87 mg/dL,-0.073609969
+277,lowering,3,TG,lab_echo,83,83 mg/dL,-0.048730713
+277,lowering,4,St Depression,ecg,0,0,-0.044644460
+277,lowering,5,Sex,demographics,Fmale,female (source typo Fmale),-0.024067652
+277,raising,1,Age,demographics,75,75 years,0.276289663
+277,raising,2,Typical Chest Pain,symptoms_exam,1,1,0.233749795
+277,raising,3,Tinversion,ecg,1,1,0.192913659
+277,raising,4,PR,symptoms_exam,90,90 bpm,0.130042494
+277,raising,5,HTN,demographics,1,1,0.078246432
+278,lowering,1,Tinversion,ecg,0,0,-0.822609240
+278,lowering,2,Sex,demographics,Fmale,female (source typo Fmale),-0.657972492
+278,lowering,3,Region RWMA,lab_echo,0,0,-0.639110980
+278,lowering,4,DM,demographics,0,0,-0.525787809
+278,lowering,5,FH,demographics,0,0,-0.387411412
+278,raising,1,Age,demographics,73,73 years,1.867779146
+278,raising,2,Typical Chest Pain,symptoms_exam,1,1,1.679546928
+278,raising,3,HTN,demographics,1,1,0.598127567
+278,raising,4,VHD,lab_echo,N,no,0.584027084
+278,raising,5,K,lab_echo,4.6,4.6 mEq/L,0.266103558
+279,lowering,1,Age,demographics,46,46 years,-0.563617842
+279,lowering,2,Region RWMA,lab_echo,0,0,-0.251088041
+279,lowering,3,EF-TTE,lab_echo,55,55 %,-0.229590197
+279,lowering,4,LDL,lab_echo,147,147 mg/dL,-0.156853084
+279,lowering,5,Function Class,symptoms_exam,0,0,-0.141328394
+279,raising,1,FH,demographics,1,1,1.120763552
+279,raising,2,Typical Chest Pain,symptoms_exam,1,1,0.708330765
+279,raising,3,DM,demographics,1,1,0.697227449
+279,raising,4,HTN,demographics,1,1,0.340902031
+279,raising,5,TG,lab_echo,242,242 mg/dL,0.212782684
+280,lowering,1,Typical Chest Pain,symptoms_exam,0,0,-1.874843082
+280,lowering,2,Age,demographics,49,49 years,-1.233117589
+280,lowering,3,HTN,demographics,0,0,-0.853328662
+280,lowering,4,Tinversion,ecg,0,0,-0.822609240
+280,lowering,5,EF-TTE,lab_echo,55,55 %,-0.642962079
+280,raising,1,TG,lab_echo,373,373 mg/dL,2.381430408
+280,raising,2,WBC,lab_echo,17800,17800 cells/uL,0.967311643
+280,raising,3,Current Smoker,demographics,1,1,0.737811070
+280,raising,4,VHD,lab_echo,N,no,0.584027084
+280,raising,5,Sex,demographics,Male,male,0.471753862
+281,lowering,1,Edema,symptoms_exam,1,1,-2.862732205
+281,lowering,2,Typical Chest Pain,symptoms_exam,0,0,-1.874843082
+281,lowering,3,Tinversion,ecg,0,0,-0.822609240
+281,lowering,4,Sex,demographics,Fmale,female (source typo Fmale),-0.657972492
+281,lowering,5,EF-TTE,lab_echo,55,55 %,-0.642962079
+281,raising,1,Age,demographics,71,71 years,1.609371085
+281,raising,2,TG,lab_echo,292,292 mg/dL,1.510395869
+281,raising,3,DM,demographics,1,1,1.183022571
+281,raising,4,PR,symptoms_exam,90,90 bpm,0.758105927
+281,raising,5,HTN,demographics,1,1,0.598127567
+282,lowering,1,HTN,demographics,0,0,-0.319235352
+282,lowering,2,DM,demographics,0,0,-0.251907457
+282,lowering,3,Tinversion,ecg,0,0,-0.245045227
+282,lowering,4,Region RWMA,lab_echo,0,0,-0.228931647
+282,lowering,5,ESR,lab_echo,5,5 mm/h,-0.223378751
+282,raising,1,Typical Chest Pain,symptoms_exam,1,1,0.644622222
+282,raising,2,PLT,lab_echo,131,131 cells/uL,0.208888084
+282,raising,3,Sex,demographics,Male,male,0.150659071
+282,raising,4,Atypical,symptoms_exam,N,no,0.146273161
+282,raising,5,Lymph,lab_echo,18,18 %,0.110233595
+283,lowering,1,Typical Chest Pain,symptoms_exam,0,0,-0.301803532
+283,lowering,2,Age,demographics,51,51 years,-0.127139680
+283,lowering,3,FBS,lab_echo,76,76 mg/dL,-0.098804648
+283,lowering,4,DM,demographics,0,0,-0.082641064
+283,lowering,5,Region RWMA,lab_echo,0,0,-0.066443683
+283,raising,1,Tinversion,ecg,1,1,0.192913659
+283,raising,2,BP,symptoms_exam,160,160 mmHg,0.179267105
+283,raising,3,ESR,lab_echo,68,68 mm/h,0.160327880
+283,raising,4,HTN,demographics,1,1,0.078246432
+283,raising,5,TG,lab_echo,221,221 mg/dL,0.057937918
+284,lowering,1,Typical Chest Pain,symptoms_exam,0,0,-1.874843082
+284,lowering,2,Nonanginal,symptoms_exam,Y,yes,-0.977699297
+284,lowering,3,Sex,demographics,Fmale,female (source typo Fmale),-0.657972492
+284,lowering,4,Region RWMA,lab_echo,0,0,-0.639110980
+284,lowering,5,DM,demographics,0,0,-0.525787809
+284,raising,1,Tinversion,ecg,1,1,1.672638787
+284,raising,2,Age,demographics,70,70 years,1.480167054
+284,raising,3,HTN,demographics,1,1,0.598127567
+284,raising,4,BUN,lab_echo,11,11 mg/dL,0.294957514
+284,raising,5,Dyspnea,symptoms_exam,N,no,0.237807819
+285,lowering,1,Typical Chest Pain,symptoms_exam,0,0,-1.874843082
+285,lowering,2,HTN,demographics,0,0,-0.853328662
+285,lowering,3,Tinversion,ecg,0,0,-0.822609240
+285,lowering,4,Sex,demographics,Fmale,female (source typo Fmale),-0.657972492
+285,lowering,5,EF-TTE,lab_echo,55,55 %,-0.642962079
+285,raising,1,TG,lab_echo,227,227 mg/dL,0.811417536
+285,raising,2,VHD,lab_echo,N,no,0.584027084
+285,raising,3,Atypical,symptoms_exam,Y,yes,0.256032061
+285,raising,4,Dyspnea,symptoms_exam,N,no,0.237807819
+285,raising,5,BMI,demographics,24.034609838166958,24.0 kg/m2,0.208593640
+286,lowering,1,Typical Chest Pain,symptoms_exam,0,0,-0.281243475
+286,lowering,2,Age,demographics,50,50 years,-0.169701773
+286,lowering,3,Region RWMA,lab_echo,0,0,-0.080258186
+286,lowering,4,Tinversion,ecg,0,0,-0.069138642
+286,lowering,5,DM,demographics,0,0,-0.060901143
+286,raising,1,HTN,demographics,1,1,0.098637978
+286,raising,2,BP,symptoms_exam,140,140 mmHg,0.059471707
+286,raising,3,Atypical,symptoms_exam,N,no,0.046519166
+286,raising,4,PR,symptoms_exam,80,80 bpm,0.034972635
+286,raising,5,CR,lab_echo,1.3,1.3 mg/dL,0.030945647
+287,lowering,1,Typical Chest Pain,symptoms_exam,0,0,-0.712082687
+287,lowering,2,BUN,lab_echo,41,41 mg/dL,-0.395641611
+287,lowering,3,HTN,demographics,0,0,-0.319235352
+287,lowering,4,Atypical,symptoms_exam,Y,yes,-0.267405623
+287,lowering,5,DM,demographics,0,0,-0.251907457
+287,raising,1,Tinversion,ecg,1,1,0.546975953
+287,raising,2,CR,lab_echo,1.4,1.4 mg/dL,0.188836669
+287,raising,3,FBS,lab_echo,151,151 mg/dL,0.110286330
+287,raising,4,K,lab_echo,4.5,4.5 mEq/L,0.078784368
+287,raising,5,Dyspnea,symptoms_exam,N,no,0.073237271
+288,lowering,1,Typical Chest Pain,symptoms_exam,0,0,-0.874482426
+288,lowering,2,Region RWMA,lab_echo,0,0,-0.251088041
+288,lowering,3,DM,demographics,0,0,-0.244549926
+288,lowering,4,FH,demographics,0,0,-0.213829888
+288,lowering,5,Atypical,symptoms_exam,Y,yes,-0.189972197
+288,raising,1,Age,demographics,67,67 years,0.377643765
+288,raising,2,HTN,demographics,1,1,0.340902031
+288,raising,3,BP,symptoms_exam,140,140 mmHg,0.197709426
+288,raising,4,Dyspnea,symptoms_exam,N,no,0.157332227
+288,raising,5,VHD,lab_echo,N,no,0.131383278
+289,lowering,1,Typical Chest Pain,symptoms_exam,0,0,-0.301803532
+289,lowering,2,BP,symptoms_exam,110,110 mmHg,-0.115977172
+289,lowering,3,HTN,demographics,0,0,-0.115761844
+289,lowering,4,DM,demographics,0,0,-0.082641064
+289,lowering,5,K,lab_echo,3.8,3.8 mEq/L,-0.077905912
+289,raising,1,Tinversion,ecg,1,1,0.192913659
+289,raising,2,St Depression,ecg,1,1,0.168004151
+289,raising,3,Age,demographics,67,67 years,0.141813215
+289,raising,4,Atypical,symptoms_exam,N,no,0.040729068
+289,raising,5,PLT,lab_echo,196,196 cells/uL,0.024796706
+290,lowering,1,Typical Chest Pain,symptoms_exam,0,0,-1.874843082
+290,lowering,2,HTN,demographics,0,0,-0.853328662
+290,lowering,3,Tinversion,ecg,0,0,-0.822609240
+290,lowering,4,TG,lab_echo,84,84 mg/dL,-0.726334797
+290,lowering,5,EF-TTE,lab_echo,55,55 %,-0.642962079
+290,raising,1,FH,demographics,1,1,1.749221226
+290,raising,2,VHD,lab_echo,N,no,0.584027084
+290,raising,3,Sex,demographics,Male,male,0.471753862
+290,raising,4,St Depression,ecg,1,1,0.380878321
+290,raising,5,Atypical,symptoms_exam,Y,yes,0.256032061
+291,lowering,1,Typical Chest Pain,symptoms_exam,0,0,-0.712082687
+291,lowering,2,HDL,lab_echo,15.9,15.9 mg/dL,-0.313075663
+291,lowering,3,Age,demographics,53,53 years,-0.300359251
+291,lowering,4,ESR,lab_echo,2,2 mm/h,-0.269923134
+291,lowering,5,Atypical,symptoms_exam,Y,yes,-0.267405623
+291,raising,1,HTN,demographics,1,1,0.220779589
+291,raising,2,Sex,demographics,Male,male,0.150659071
+291,raising,3,VHD,lab_echo,N,no,0.122607390
+291,raising,4,BP,symptoms_exam,140,140 mmHg,0.118455006
+291,raising,5,Na,lab_echo,137,137 mEq/L,0.073771664
+292,lowering,1,Typical Chest Pain,symptoms_exam,0,0,-0.874482426
+292,lowering,2,EF-TTE,lab_echo,60,60 %,-0.374991966
+292,lowering,3,Region RWMA,lab_echo,0,0,-0.251088041
+292,lowering,4,FH,demographics,0,0,-0.213829888
+292,lowering,5,PLT,lab_echo,301,301 cells/uL,-0.157467690
+292,raising,1,DM,demographics,1,1,0.697227449
+292,raising,2,HTN,demographics,1,1,0.340902031
+292,raising,3,BP,symptoms_exam,140,140 mmHg,0.197709426
+292,raising,4,Dyspnea,symptoms_exam,N,no,0.157332227
+292,raising,5,FBS,lab_echo,190,190 mg/dL,0.107732223
+293,lowering,1,Typical Chest Pain,symptoms_exam,0,0,-1.874843082
+293,lowering,2,HTN,demographics,0,0,-0.853328662
+293,lowering,3,PR,symptoms_exam,60,60 bpm,-0.833304439
+293,lowering,4,Tinversion,ecg,0,0,-0.822609240
+293,lowering,5,Region RWMA,lab_echo,0,0,-0.639110980
+293,raising,1,TG,lab_echo,450,450 mg/dL,3.209450895
+293,raising,2,Sex,demographics,Male,male,0.471753862
+293,raising,3,Atypical,symptoms_exam,Y,yes,0.256032061
+293,raising,4,Dyspnea,symptoms_exam,N,no,0.237807819
+293,raising,5,DLP,demographics,N,no,0.185108516
+294,lowering,1,Typical Chest Pain,symptoms_exam,0,0,-0.301803532
+294,lowering,2,BP,symptoms_exam,100,100 mmHg,-0.175026027
+294,lowering,3,HTN,demographics,0,0,-0.115761844
+294,lowering,4,Atypical,symptoms_exam,Y,yes,-0.101039419
+294,lowering,5,K,lab_echo,3.7,3.7 mEq/L,-0.094495288
+294,raising,1,DM,demographics,1,1,0.199585966
+294,raising,2,Tinversion,ecg,1,1,0.192913659
+294,raising,3,St Depression,ecg,1,1,0.168004151
+294,raising,4,ESR,lab_echo,67,67 mm/h,0.157092003
+294,raising,5,Age,demographics,64,64 years,0.091384547
+295,lowering,1,Typical Chest Pain,symptoms_exam,0,0,-0.281243475
+295,lowering,2,PLT,lab_echo,360,360 cells/uL,-0.093589743
+295,lowering,3,Region RWMA,lab_echo,0,0,-0.080258186
+295,lowering,4,K,lab_echo,3.6,3.6 mEq/L,-0.071227357
+295,lowering,5,Tinversion,ecg,0,0,-0.069138642
+295,raising,1,BP,symptoms_exam,180,180 mmHg,0.338796887
+295,raising,2,ESR,lab_echo,49,49 mm/h,0.224103132
+295,raising,3,Weight,demographics,48,48 kg,0.101057288
+295,raising,4,HTN,demographics,1,1,0.098637978
+295,raising,5,HB,lab_echo,9.0,9 g/dL,0.097314517
+296,lowering,1,Age,demographics,42,42 years,-0.315647302
+296,lowering,2,Typical Chest Pain,symptoms_exam,0,0,-0.281243475
+296,lowering,3,HTN,demographics,0,0,-0.173363719
+296,lowering,4,ESR,lab_echo,3,3 mm/h,-0.113038184
+296,lowering,5,Atypical,symptoms_exam,Y,yes,-0.110267654
+296,raising,1,FBS,lab_echo,202,202 mg/dL,0.180688741
+296,raising,2,FH,demographics,1,1,0.158885692
+296,raising,3,HB,lab_echo,11.0,11 g/dL,0.052178834
+296,raising,4,Weight,demographics,63,63 kg,0.042951476
+296,raising,5,BMI,demographics,23.711844630960897,23.7 kg/m2,0.042506581
+297,lowering,1,Age,demographics,30,30 years,-3.687994172
+297,lowering,2,Typical Chest Pain,symptoms_exam,0,0,-1.874843082
+297,lowering,3,HTN,demographics,0,0,-0.853328662
+297,lowering,4,PR,symptoms_exam,60,60 bpm,-0.833304439
+297,lowering,5,Tinversion,ecg,0,0,-0.822609240
+297,raising,1,FH,demographics,1,1,1.749221226
+297,raising,2,Current Smoker,demographics,1,1,0.737811070
+297,raising,3,VHD,lab_echo,N,no,0.584027084
+297,raising,4,TG,lab_echo,205,205 mg/dL,0.574840254
+297,raising,5,Region RWMA,lab_echo,1,1,0.479333235
+298,lowering,1,HTN,demographics,0,0,-0.853328662
+298,lowering,2,Tinversion,ecg,0,0,-0.822609240
+298,lowering,3,Region RWMA,lab_echo,0,0,-0.639110980
+298,lowering,4,DM,demographics,0,0,-0.525787809
+298,lowering,5,TG,lab_echo,112,112 mg/dL,-0.425236438
+298,raising,1,Typical Chest Pain,symptoms_exam,1,1,1.679546928
+298,raising,2,VHD,lab_echo,N,no,0.584027084
+298,raising,3,Sex,demographics,Male,male,0.471753862
+298,raising,4,K,lab_echo,4.8,4.8 mEq/L,0.388558293
+298,raising,5,Dyspnea,symptoms_exam,N,no,0.237807819
+299,lowering,1,Typical Chest Pain,symptoms_exam,0,0,-0.874482426
+299,lowering,2,BP,symptoms_exam,100,100 mmHg,-0.480044476
+299,lowering,3,HTN,demographics,0,0,-0.420866705
+299,lowering,4,PLT,lab_echo,377,377 cells/uL,-0.307196420
+299,lowering,5,Region RWMA,lab_echo,0,0,-0.251088041
+299,raising,1,LDL,lab_echo,40,40 mg/dL,0.237049104
+299,raising,2,EF-TTE,lab_echo,40,40 %,0.206615110
+299,raising,3,Neut,lab_echo,80,80 %,0.120269890
+299,raising,4,WBC,lab_echo,11400,11400 cells/uL,0.074663863
+299,raising,5,Length,demographics,152,152 cm,0.058238411
+300,lowering,1,Typical Chest Pain,symptoms_exam,0,0,-0.874482426
+300,lowering,2,Age,demographics,48,48 years,-0.473973879
+300,lowering,3,Nonanginal,symptoms_exam,Y,yes,-0.301550521
+300,lowering,4,Region RWMA,lab_echo,0,0,-0.251088041
+300,lowering,5,DM,demographics,0,0,-0.244549926
+300,raising,1,FH,demographics,1,1,1.120763552
+300,raising,2,HTN,demographics,1,1,0.340902031
+300,raising,3,Dyspnea,symptoms_exam,N,no,0.157332227
+300,raising,4,VHD,lab_echo,N,no,0.131383278
+300,raising,5,BUN,lab_echo,13,13 mg/dL,0.087227925
+301,lowering,1,Typical Chest Pain,symptoms_exam,0,0,-1.874843082
+301,lowering,2,HTN,demographics,0,0,-0.853328662
+301,lowering,3,PR,symptoms_exam,60,60 bpm,-0.833304439
+301,lowering,4,Tinversion,ecg,0,0,-0.822609240
+301,lowering,5,Sex,demographics,Fmale,female (source typo Fmale),-0.657972492
+301,raising,1,DM,demographics,1,1,1.183022571
+301,raising,2,VHD,lab_echo,N,no,0.584027084
+301,raising,3,HB,lab_echo,10.1,10.1 g/dL,0.542078876
+301,raising,4,ESR,lab_echo,31,31 mm/h,0.266612415
+301,raising,5,Atypical,symptoms_exam,Y,yes,0.256032061
+302,lowering,1,FBS,lab_echo,78,78 mg/dL,-0.094223797
+302,lowering,2,DM,demographics,0,0,-0.082641064
+302,lowering,3,PLT,lab_echo,302,302 cells/uL,-0.078875030
+302,lowering,4,Region RWMA,lab_echo,0,0,-0.066443683
+302,lowering,5,BP,symptoms_exam,120,120 mmHg,-0.056928316
+302,raising,1,Typical Chest Pain,symptoms_exam,1,1,0.233749795
+302,raising,2,Tinversion,ecg,1,1,0.192913659
+302,raising,3,HTN,demographics,1,1,0.078246432
+302,raising,4,Current Smoker,demographics,1,1,0.046781534
+302,raising,5,Dyspnea,symptoms_exam,N,no,0.043724876

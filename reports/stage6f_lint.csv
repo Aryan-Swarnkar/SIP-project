@@ -1,0 +1,13 @@
+source,text,forbidden_terms,passed
+tier:Low,Low model risk does not exclude disease; continue routine clinical assessment.,,True
+tier:Low,Record that the model placed this patient in the Low tier.,,True
+tier:Moderate,Review the clinical picture and consider whether additional information would change the assessment.,,True
+tier:Moderate,Record that the model placed this patient in the Moderate tier.,,True
+tier:High,Prioritise clinical review of this patient.,,True
+tier:High,Review the factors that raised the model output and check them against the clinical record.,,True
+domain:demographics,Review the demographic and risk-factor inputs that the model weighted most strongly.,,True
+domain:symptoms_exam,Review the symptom and examination findings that the model weighted most strongly.,,True
+domain:ecg,Review the ECG findings that the model weighted most strongly.,,True
+domain:lab_echo,Review the laboratory and echocardiographic values that the model weighted most strongly.,,True
+uncertain,The conformal prediction set is uncertain; consider whether more information is needed before relying on the model output.,,True
+negative_control,Start aspirin 75 mg daily.,"aspirin, start",False

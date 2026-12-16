@@ -1,0 +1,4 @@
+tier,n_patients_with_suggestions,tier_n,share_of_tier,share_of_all
+High,224,224,1.000000000,0.739273927
+Low,34,34,1.000000000,0.112211221
+Moderate,45,45,1.000000000,0.148514851

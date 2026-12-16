@@ -1,0 +1,36 @@
+variant,n_rows,metric,value,ci_low,ci_high,valid_draws,boundary_share,note
+logreg_raw,1515,calibration_slope,1.863820960,1.487858342,2.446556530,500,0.000000000,
+logreg_raw,1515,calibration_intercept,-0.541537694,-1.035402889,-0.157183788,500,0.000000000,
+logreg_raw,1515,brier,0.113443742,0.096532724,0.129639042,500,0.000000000,
+logreg_raw,1515,ece_equal_width,0.100614080,0.081812319,0.135784113,500,0.000000000,
+logreg_raw,1515,ece_quantile,0.101138611,0.078785890,0.134527196,500,0.000000000,
+random_forest_raw,1515,calibration_slope,1.999808705,1.632786668,2.552086094,500,0.000000000,
+random_forest_raw,1515,calibration_intercept,-0.507250029,-0.957474933,-0.145612731,500,0.000000000,
+random_forest_raw,1515,brier,0.115428649,0.099071795,0.132359056,500,0.000000000,
+random_forest_raw,1515,ece_equal_width,0.106610220,0.080331683,0.139701533,500,0.000000000,
+random_forest_raw,1515,ece_quantile,0.105839415,0.081638971,0.137771031,500,0.000000000,
+xgboost_raw,1515,calibration_slope,0.673225796,0.547755472,0.863474357,500,0.000000000,
+xgboost_raw,1515,calibration_intercept,0.036733306,-0.359570834,0.342948303,500,0.000000000,
+xgboost_raw,1515,brier,0.107714459,0.082759982,0.131413046,500,0.000000000,
+xgboost_raw,1515,ece_equal_width,0.043004350,0.029452311,0.077723658,500,0.000000000,
+xgboost_raw,1515,ece_quantile,0.041533758,0.025413463,0.076463484,500,0.000000000,
+logreg_stage5_isotonic,1515,calibration_slope,0.212933243,0.173151484,0.279697055,500,0.578217822,57.8% of risks are exactly 0 or 1; the slope is unstable
+logreg_stage5_isotonic,1515,calibration_intercept,0.337551576,0.033779073,0.654105847,500,0.578217822,57.8% of risks are exactly 0 or 1; the slope is unstable
+logreg_stage5_isotonic,1515,brier,0.108302704,0.084703301,0.130479347,500,0.578217822,57.8% of risks are exactly 0 or 1; the slope is unstable
+logreg_stage5_isotonic,1515,ece_equal_width,0.051825972,0.037954153,0.080026642,500,0.578217822,57.8% of risks are exactly 0 or 1; the slope is unstable
+logreg_stage5_isotonic,1515,ece_quantile,0.046871560,0.029810254,0.074286427,500,0.578217822,57.8% of risks are exactly 0 or 1; the slope is unstable
+logreg_crossfit_isotonic,1515,calibration_slope,0.801214312,0.588388094,1.082160215,500,0.119471947,11.9% of risks are exactly 0 or 1; the slope is unstable
+logreg_crossfit_isotonic,1515,calibration_intercept,0.075057180,-0.270309468,0.377566169,500,0.119471947,11.9% of risks are exactly 0 or 1; the slope is unstable
+logreg_crossfit_isotonic,1515,brier,0.099799321,0.078906491,0.120234666,500,0.119471947,11.9% of risks are exactly 0 or 1; the slope is unstable
+logreg_crossfit_isotonic,1515,ece_equal_width,0.032869306,0.025164440,0.061942879,500,0.119471947,11.9% of risks are exactly 0 or 1; the slope is unstable
+logreg_crossfit_isotonic,1515,ece_quantile,0.030326895,0.025472402,0.068671627,500,0.119471947,11.9% of risks are exactly 0 or 1; the slope is unstable
+random_forest_crossfit_isotonic,1515,calibration_slope,0.807872279,0.599244096,1.101296646,500,0.136633663,13.7% of risks are exactly 0 or 1; the slope is unstable
+random_forest_crossfit_isotonic,1515,calibration_intercept,0.090289515,-0.274312516,0.410354119,500,0.136633663,13.7% of risks are exactly 0 or 1; the slope is unstable
+random_forest_crossfit_isotonic,1515,brier,0.107385420,0.084291561,0.130178577,500,0.136633663,13.7% of risks are exactly 0 or 1; the slope is unstable
+random_forest_crossfit_isotonic,1515,ece_equal_width,0.035371780,0.028695098,0.070615283,500,0.136633663,13.7% of risks are exactly 0 or 1; the slope is unstable
+random_forest_crossfit_isotonic,1515,ece_quantile,0.035553162,0.027293114,0.070175002,500,0.136633663,13.7% of risks are exactly 0 or 1; the slope is unstable
+xgboost_crossfit_isotonic,1515,calibration_slope,0.822708134,0.623188204,1.100002607,500,0.139933993,14.0% of risks are exactly 0 or 1; the slope is unstable
+xgboost_crossfit_isotonic,1515,calibration_intercept,0.095167471,-0.275138363,0.407992908,500,0.139933993,14.0% of risks are exactly 0 or 1; the slope is unstable
+xgboost_crossfit_isotonic,1515,brier,0.110305002,0.086689643,0.132556262,500,0.139933993,14.0% of risks are exactly 0 or 1; the slope is unstable
+xgboost_crossfit_isotonic,1515,ece_equal_width,0.027929236,0.021873486,0.061070884,500,0.139933993,14.0% of risks are exactly 0 or 1; the slope is unstable
+xgboost_crossfit_isotonic,1515,ece_quantile,0.039723505,0.034043887,0.076410504,500,0.139933993,14.0% of risks are exactly 0 or 1; the slope is unstable

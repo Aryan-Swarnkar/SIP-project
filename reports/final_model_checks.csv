@@ -1,0 +1,5 @@
+check,value,passed,tolerance
+python_exported_vs_pipeline_raw_max,0.000000000,True,1e-06
+python_exported_vs_pipeline_calibrated_max,0.000000000,True,1e-06
+javascript_vs_python_calibrated_max,0.000000000,True,1e-06
+n_parity_patients,20.000000000,True,

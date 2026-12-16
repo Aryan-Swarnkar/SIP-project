@@ -1,0 +1,19 @@
+# Stage 5a risk tiers.
+# Selected from mean calibrated out-of-fold probabilities (5 repeats per patient).
+# The outer test folds were never used for fitting, calibration or cutoff selection.
+low_cutoff: 0.10612531355043131
+high_cutoff: 0.4892637503047311
+low_rule_max_rate: 0.1
+high_rule_min_rate: 0.9
+low_rule_met: true
+high_rule_met: true
+monotonic: true
+selection: independent
+selected_on: mean calibrated OOF probability across 5 repeats
+n_patients: 303
+low_n: 34
+moderate_n: 45
+high_n: 224
+low_rate: 0.08823529411764706
+moderate_rate: 0.24444444444444444
+high_rate: 0.9017857142857143

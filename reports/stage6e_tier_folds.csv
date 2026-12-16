@@ -1,0 +1,6 @@
+fold,low_cutoff,high_cutoff,method,train_n,test_n
+0,0.106125300,0.529543800,independent,242,61
+1,0.097232000,0.508288000,independent,242,61
+2,0.268880900,0.442869900,independent,242,61
+3,0.296570000,0.511765900,independent,243,60
+4,0.268675000,0.427429800,independent,243,60

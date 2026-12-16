@@ -1,0 +1,74 @@
+# Stage 6f recommendation prompts.
+# These are review prompts for a clinician, not treatment orders.
+# Wording rules:
+#   - never name a drug, dose or procedure;
+#   - never claim that a feature causes disease;
+#   - the domain-specific prompt is only used when that domain has the
+#     largest absolute summed SHAP contribution for the patient.
+
+version: 1
+disclaimer: >-
+  Research prototype. These prompts are for clinical review and are not
+  treatment advice. They do not establish a diagnosis.
+
+# Checked by src/recommend.py against every generated suggestion.
+forbidden_terms:
+  - aspirin
+  - statin
+  - beta blocker
+  - nitrate
+  - anticoagulant
+  - heparin
+  - clopidogrel
+  - thrombolysis
+  - angioplasty
+  - bypass
+  - prescribe
+  - prescription
+  - dose
+  - dosage
+  - milligram
+  - medication
+  - surgery
+  - catheter
+  - start
+  - stop
+  - treat
+  - treatment
+  - therapy
+
+tiers:
+  Low:
+    label: Low model risk
+    suggestions:
+      - "Low model risk does not exclude disease; continue routine clinical assessment."
+      - "Record that the model placed this patient in the Low tier."
+  Moderate:
+    label: Moderate model risk
+    suggestions:
+      - "Review the clinical picture and consider whether additional information would change the assessment."
+      - "Record that the model placed this patient in the Moderate tier."
+  High:
+    label: High model risk
+    suggestions:
+      - "Prioritise clinical review of this patient."
+      - "Review the factors that raised the model output and check them against the clinical record."
+
+domains:
+  demographics:
+    label: Demographics
+    prompt: "Review the demographic and risk-factor inputs that the model weighted most strongly."
+  symptoms_exam:
+    label: Symptoms/exam
+    prompt: "Review the symptom and examination findings that the model weighted most strongly."
+  ecg:
+    label: ECG
+    prompt: "Review the ECG findings that the model weighted most strongly."
+  lab_echo:
+    label: Lab/echo
+    prompt: "Review the laboratory and echocardiographic values that the model weighted most strongly."
+
+uncertain:
+  prompt: >-
+    The conformal prediction set is uncertain; consider whether more
+    information is needed before relying on the model output.

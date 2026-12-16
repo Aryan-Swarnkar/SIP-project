@@ -1,0 +1,616 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CARP · a CAD model audited for leakage</title>
+  <meta name="description" content="A student research demo of leakage-safe CAD risk prediction: nested cross-validation, a leakage audit, cross-hospital tests, risk tiers, conformal uncertainty and SHAP explanations.">
+  <meta name="theme-color" content="#F7F4EE">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="data.js" defer></script>
+  <script src="charts.js" defer></script>
+  <script src="charts2.js" defer></script>
+  <script src="app.js" defer></script>
+  <script src="interactions.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="notice" role="note">
+    <div class="wrap notice-inner">
+      <span>Research demo for a student project. Not medical advice and not a diagnostic tool.</span>
+      <span class="notice-meta">AI&amp;DS · MITS Gwalior</span>
+    </div>
+  </div>
+
+  <header class="site-head">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#top" aria-label="CARP, back to top">
+        <svg class="brand-mark" viewBox="0 0 52 20" aria-hidden="true" focusable="false">
+          <path d="M0 11h10l2-1 2 2 2-8 3 13 2-6 2 1h9l2-1 1 2 2-6 2 9 2-4 1 1h8" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="brand-text">CARP</span>
+        <span class="brand-sub">leakage audit</span>
+      </a>
+
+      <nav class="nav-desktop" aria-label="Contents">
+        <a href="#problem">Problem</a>
+        <a href="#data">Data</a>
+        <a href="#method">Method</a>
+        <a href="#results">Results</a>
+        <a href="#audit">Leakage</a>
+        <a href="#hospitals">Hospitals</a>
+        <a href="#uncertainty">Uncertainty</a>
+        <a href="#explanations">SHAP</a>
+        <a href="#limits">Limits</a>
+      </nav>
+
+      <details class="nav-mobile">
+        <summary>Contents</summary>
+        <nav aria-label="Contents">
+          <a href="#problem">Problem</a>
+          <a href="#data">Data</a>
+          <a href="#method">Method</a>
+          <a href="#results">Results</a>
+          <a href="#audit">Leakage</a>
+          <a href="#hospitals">Hospitals</a>
+          <a href="#uncertainty">Uncertainty</a>
+          <a href="#explanations">SHAP</a>
+          <a href="#limits">Limits</a>
+        </nav>
+      </details>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="hero-title" data-requires="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-rule" aria-hidden="true"></span>Student research · MITS Gwalior</p>
+          <h1 id="hero-title">Good numbers,<br>checked for leaks.</h1>
+          <p class="hero-lede">
+            A CAD model built on ZAS patients reaches
+            <strong>AUC <span data-bind="hero.baseline.value" data-fmt="num3">0.918</span></strong>
+            under leakage-safe cross-validation. The same <span data-bind="shared.features.length" data-fmt="wordlower">five</span> shared features average
+            <strong><span data-bind="hero.external.mean" data-fmt="num3">0.618</span></strong>
+            across <span data-bind="external.sites.length" data-fmt="wordlower">four</span> Heart Disease sites. This page shows where each number comes from.
+          </p>
+          <p class="hero-note">AUC is a ranking score, not accuracy. The cohort is imbalanced, so the results table keeps sensitivity and specificity beside it.</p>
+          <dl class="hero-cohorts">
+            <div>
+              <dt>Main cohort</dt>
+              <dd>ZAS · <span data-bind="cohorts.zas.n" data-fmt="int">303</span> patients · <span data-bind="cohorts.zas.features" data-fmt="int">54</span> features</dd>
+            </div>
+            <div>
+              <dt>External cohort</dt>
+              <dd>Heart Disease · <span data-bind="cohorts.hd.n" data-fmt="int">920</span> patients · <span data-bind="external.sites.length" data-fmt="int">4</span> sites</dd>
+            </div>
+          </dl>
+        </div>
+
+        <aside class="result-strip" aria-labelledby="headline-results">
+          <svg class="ecg-line" viewBox="0 0 340 56" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+            <path class="ecg-path" pathLength="1" d="M0 30H34c4 0 4-4 8-4s4 4 8 4h16l5 0 4-4 4 8 5-26 6 36 5-14 4 2h16c5 0 5-8 10-8s5 8 10 8h24l4 0 4-3 4 6 4-18 5 28 4-13 4 2h24c5 0 5-6 10-6s5 6 10 6h52" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <p class="strip-label" id="headline-results">Three headline results</p>
+          <ol class="strip-list">
+            <li>
+              <span class="strip-name">Honest pooled AUC</span>
+              <span class="strip-value"><span data-bind="hero.baseline.value" data-fmt="num3">0.918</span></span>
+              <span class="strip-range">95% CI <span data-bind="hero.baseline.low" data-fmt="num3">0.885</span>–<span data-bind="hero.baseline.high" data-fmt="num3">0.947</span> · LogReg · set D</span>
+            </li>
+            <li>
+              <span class="strip-name">SMOTE-first AUC inflation</span>
+              <span class="strip-value strip-value-red">+<span data-bind="hero.inflation.mean" data-fmt="num3">0.054</span></span>
+              <span class="strip-range">model range +<span data-bind="hero.inflation.min" data-fmt="num3">0.034</span> to +<span data-bind="hero.inflation.max" data-fmt="num3">0.070</span></span>
+            </li>
+            <li>
+              <span class="strip-name">Cross-hospital mean AUC</span>
+              <span class="strip-value"><span data-bind="hero.external.mean" data-fmt="num3">0.618</span></span>
+              <span class="strip-range">site range <span data-bind="hero.external.min" data-fmt="num3">0.575</span>–<span data-bind="hero.external.max" data-fmt="num3">0.645</span> · <span data-bind="hero.external.nSites" data-fmt="int">4</span> sites</span>
+            </li>
+          </ol>
+          <p class="strip-foot">The first is the honest ZAS score. The second is how much a common mistake inflates it. The third is the same model on new hospitals.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="problem" aria-labelledby="problem-title">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="kicker"><span>01</span> · Problem</p>
+          <h2 id="problem-title">Three ways a good score can be wrong</h2>
+          <p class="lede">None of these needs a bug. Each is a normal way to run an experiment that answers a slightly different question.</p>
+        </header>
+        <ol class="problem-list">
+          <li>
+            <p class="item-number">01</p>
+            <h3>Leakage before the split</h3>
+            <p>If scaling, feature selection or SMOTE runs on all rows before cross-validation, information from the test rows reaches training. The score rises because the test set is no longer untouched.</p>
+          </li>
+          <li>
+            <p class="item-number">02</p>
+            <h3>One split, one story</h3>
+            <p>A single train/test split can make <span data-bind="cohorts.zas.n" data-fmt="int">303</span> patients look better or worse by chance. We use <span data-bind="protocol.outerFolds" data-fmt="int">5</span> stratified outer folds, repeated <span data-bind="protocol.repeats" data-fmt="int">5</span> times, and every patient stays out of the fold that scores them.</p>
+          </li>
+          <li>
+            <p class="item-number">03</p>
+            <h3>Tested where it was trained</h3>
+            <p>ZAS is one hospital population. A model that only sees ZAS has not been tested on different recording habits, a different case mix, or a different site.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section" id="data" aria-labelledby="data-title" data-requires="cohorts">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="kicker"><span>02</span> · Data</p>
+          <h2 id="data-title">Two cohorts, one label</h2>
+          <p class="lede">CAD means at least <span data-bind="protocol.narrowingPercent" data-fmt="int">50</span>% narrowing on angiography. ZAS is the development cohort. Heart Disease is used only for external tests.</p>
+        </header>
+
+        <div class="cohort-grid">
+          <article class="cohort">
+            <div class="cohort-head">
+              <h3>ZAS</h3>
+              <p class="source">UCI 411 · main cohort</p>
+            </div>
+            <dl class="cohort-counts">
+              <div><dt>Patients</dt><dd data-bind="cohorts.zas.n" data-fmt="int">303</dd></div>
+              <div><dt>CAD</dt><dd data-bind="cohorts.zas.nEvents" data-fmt="int">216</dd></div>
+              <div><dt>Normal</dt><dd data-bind="cohorts.zas.nNormals" data-fmt="int">87</dd></div>
+              <div><dt>CAD share</dt><dd><span data-bind="cohorts.zas.rate" data-fmt="pct1">71.3%</span></dd></div>
+            </dl>
+            <p class="cohort-note">ZAS has <span data-bind="cohorts.balance.zasRatio" data-fmt="num1">2.5</span> CAD patients for every normal patient. Predicting CAD often is a cheap way to look accurate, so accuracy is never read alone here.</p>
+          </article>
+
+          <article class="cohort">
+            <div class="cohort-head">
+              <h3>Heart Disease</h3>
+              <p class="source">UCI 45 · external cohort</p>
+            </div>
+            <dl class="cohort-counts">
+              <div><dt>Patients</dt><dd data-bind="cohorts.hd.n" data-fmt="int">920</dd></div>
+              <div><dt>CAD</dt><dd data-bind="cohorts.hd.nEvents" data-fmt="int">509</dd></div>
+              <div><dt>Normal</dt><dd data-bind="cohorts.hd.nNormals" data-fmt="int">411</dd></div>
+              <div><dt>CAD share</dt><dd><span data-bind="cohorts.hd.rate" data-fmt="pct1">55.3%</span></dd></div>
+            </dl>
+            <p class="cohort-note"><span data-bind="cohorts.hd.sites.length" data-fmt="word">Four</span> sites are pooled here, but their prevalence is not the same. Heart Disease has <span data-bind="cohorts.balance.hdRatio" data-fmt="num1">1.2</span> CAD patients per normal patient overall.</p>
+          </article>
+        </div>
+
+        <figure class="figure figure-wide">
+          <div class="figure-head">
+            <p class="figure-label">Fig. 1 · CAD share by cohort</p>
+            <p class="figure-note">Exact counts, not model estimates.</p>
+          </div>
+          <div class="chart" id="prevalence-chart"></div>
+          <figcaption>Prevalence varies by site. Switzerland is the extreme case: <span data-bind="external.sites.2.nEvents" data-fmt="int">115</span> CAD and <span data-bind="external.sites.2.nNormals" data-fmt="int">8</span> normal patients.</figcaption>
+        </figure>
+        <details class="data-details">
+          <summary>Data table · cohort counts</summary>
+          <div id="prevalence-table"></div>
+        </details>
+
+        <div class="leak-note">
+          <div>
+            <p class="kicker kicker-plain">What we drop</p>
+            <h3>The columns that would hand over the answer</h3>
+          </div>
+          <div>
+            <p><code>LAD</code>, <code>LCX</code>, <code>RCA</code> and <code>Cath</code> are outcome measurements. <code>Cath</code> defines the label; the other three name the diseased vessels. They are removed before modelling.</p>
+            <p class="small">The processed ZAS table keeps <span data-bind="cohorts.zas.features" data-fmt="int">54</span> features for the full model. The exact list is in <code>configs/feature_groups.yaml</code>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="method" aria-labelledby="method-title">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="kicker"><span>03</span> · Method</p>
+          <h2 id="method-title">The split comes first</h2>
+          <p class="lede">Every data-dependent step lives inside the training fold: imputation, scaling, encoding, feature selection and SMOTE. The outer test rows are only used to score.</p>
+        </header>
+
+        <ol class="pipeline">
+          <li><span class="step-number">01</span><h3>Define the label</h3><p>CAD if angiography shows at least <span data-bind="protocol.narrowingPercent" data-fmt="int">50</span>% narrowing. <span data-bind="cohorts.zas.leakColumns.length" data-fmt="word">Four</span> outcome columns are dropped.</p></li>
+          <li><span class="step-number">02</span><h3>Split before touching data</h3><p><span data-bind="protocol.outerFolds" data-fmt="int">5</span> outer folds, repeated <span data-bind="protocol.repeats" data-fmt="int">5</span> times. Each patient is held out once per repeat.</p></li>
+          <li><span class="step-number">03</span><h3>Fit transforms in the fold</h3><p>Impute, scale and one-hot encode on training rows only. The test rows stay raw until scoring.</p></li>
+          <li><span class="step-number">04</span><h3>Tune inside training</h3><p><span data-bind="protocol.innerFolds" data-fmt="int">3</span> inner folds search hyperparameters. The outer test block never enters the search.</p></li>
+          <li><span class="step-number">05</span><h3>Score untouched rows</h3><p>Pool all out-of-fold predictions. Intervals come from patient-level bootstrap resamples.</p></li>
+          <li><span class="step-number">06</span><h3>Calibrate and flag</h3><p>A calibration layer and split-conformal sets show when the model can separate the two labels, and when it cannot.</p></li>
+        </ol>
+
+        <div class="method-grid">
+          <figure class="figure cv-figure">
+            <div class="figure-head">
+              <p class="figure-label">Fig. 2 · Nested cross-validation</p>
+              <p class="figure-note">Outer test blocks stay out of every fit.</p>
+            </div>
+            <div id="cv-diagram" class="cv-diagram"></div>
+            <figcaption>Each row is one repeat. The filled block is the outer test fold; the rest are training blocks. The inner folds exist only inside those training blocks.</figcaption>
+          </figure>
+
+          <div class="model-list">
+            <p class="figure-label"><span data-bind="baseline.models.length" data-fmt="word">Three</span> models, one protocol</p>
+            <dl>
+              <div><dt>Logistic regression</dt><dd>L2 penalty. Linear and easy to inspect; the reference model for the audit.</dd></div>
+              <div><dt>Random forest</dt><dd><span data-bind="protocol.rfTrees" data-fmt="int">150</span> trees. Nonlinear and stable, but not automatically better on small data.</dd></div>
+              <div><dt>XGBoost</dt><dd>Boosted trees. The strongest tabular learner in many settings, not in every split.</dd></div>
+            </dl>
+          </div>
+        </div>
+
+        <div class="glossary">
+          <div class="glossary-head">
+            <p class="kicker kicker-plain">Metric glossary</p>
+            <h3><span data-bind="baseline.metrics.length" data-fmt="word">Eight</span> numbers, <span data-bind="baseline.metrics.length" data-fmt="wordlower">eight</span> questions</h3>
+          </div>
+          <dl class="glossary-list">
+            <div><dt>ROC-AUC</dt><dd>Chance that a random CAD patient ranks above a random normal patient. Threshold-free.</dd></div>
+            <div><dt>PR-AUC</dt><dd>Precision–recall area. More sensitive to the CAD/normal balance than ROC-AUC.</dd></div>
+            <div><dt>Accuracy</dt><dd>Share of all predictions that are correct. Easy to inflate when one class dominates.</dd></div>
+            <div><dt>Precision</dt><dd>Of the patients flagged CAD, the share who have CAD.</dd></div>
+            <div><dt>Recall</dt><dd>Of the patients with CAD, the share the model flags.</dd></div>
+            <div><dt>Specificity</dt><dd>Of the normal patients, the share the model leaves alone.</dd></div>
+            <div><dt>F1</dt><dd>Harmonic mean of precision and recall. Ignores true negatives.</dd></div>
+            <div><dt>Brier score</dt><dd>Mean squared error of the probabilities. Lower is better.</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="results" aria-labelledby="results-title" data-requires="baseline">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="kicker"><span>04</span> · Results</p>
+          <h2 id="results-title">What the full model actually scores</h2>
+          <p class="lede">Pooled out-of-fold scores for all <span data-bind="cohorts.zas.features" data-fmt="int">54</span> ZAS features. Threshold <span data-bind="protocol.threshold">0.5</span>. Every interval is a 95% patient-level bootstrap.</p>
+        </header>
+
+        <figure class="figure">
+          <div class="figure-head">
+            <p class="figure-label">Table 1 · Set D, all four domains</p>
+            <p class="figure-note">Value with 95% CI below.</p>
+          </div>
+          <div id="baseline-table" class="table-host"></div>
+          <figcaption>LogReg has the best AUC and recall. XGBoost has the best accuracy and specificity. The metrics disagree, which is why all <span data-bind="baseline.metrics.length" data-fmt="wordlower">eight</span> are shown.</figcaption>
+        </figure>
+
+        <figure class="figure figure-wide ablation-figure" data-requires="ablation">
+          <div class="figure-head">
+            <p class="figure-label">Fig. 3 · Domain ablation</p>
+            <p class="figure-note">ROC-AUC with 95% CI. Set A is the reference.</p>
+          </div>
+          <div class="chart" id="ablation-chart"></div>
+          <div class="marker-key" id="ablation-key" aria-hidden="true"></div>
+          <figcaption id="ablation-caption"></figcaption>
+        </figure>
+        <details class="data-details" data-requires="ablation">
+          <summary>Data table · ablation values</summary>
+          <div id="ablation-table"></div>
+        </details>
+      </div>
+    </section>
+
+    <section class="section audit-section" id="audit" aria-labelledby="audit-title" data-requires="leakage">
+      <div class="wrap">
+        <svg class="ecg-mark" viewBox="0 0 260 24" aria-hidden="true" focusable="false">
+          <path d="M0 12h34l3-1 3 3 3-9 4 15 3-7 2 1h18l3-1 2 3 2-7 3 10 3-5 1 1h28l3-1 3 3 3-9 4 15 3-7 2 1h18l3-1 2 3 2-7 3 10 3-5 1 1h20" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <header class="section-head">
+          <p class="kicker"><span>05</span> · Leakage audit</p>
+          <h2 id="audit-title">Same patients. Same models. Different order.</h2>
+          <p class="lede"><span data-bind="leakage.variants.length" data-fmt="word">Five</span> ways to run the <span data-bind="cohorts.zas.n" data-fmt="int">303</span> ZAS patients. <span data-bind="leakage.wrongCount" data-fmt="word">Three</span> are deliberately wrong. The gap is the size of the mistake, not a performance estimate.</p>
+        </header>
+
+        <div class="chart-controls" role="group" aria-label="Choose a metric">
+          <span class="control-label">Metric</span>
+          <div class="segmented" id="leakage-metrics"></div>
+        </div>
+
+        <figure class="figure audit-figure">
+          <div class="figure-head">
+            <p class="figure-label" id="audit-figure-label">Fig. 4 · AUC by pipeline order</p>
+            <p class="figure-note" id="audit-figure-note">95% CI. Ink is valid; red is intentionally leaky.</p>
+          </div>
+          <div class="chart" id="leakage-chart"></div>
+          <div class="marker-key" id="leakage-key" aria-hidden="true"></div>
+          <figcaption id="leakage-caption"></figcaption>
+        </figure>
+
+        <div class="audit-callout">
+          <p>Read the red rows as a measurement of the mistake. They are not estimates of model performance.</p>
+          <p class="small">The <span data-bind="leakage.wrongCount" data-fmt="wordlower">three</span> leaking variants carry <code>INTENTIONALLY LEAKY, FOR AUDIT ONLY</code> in the code and in every output row.</p>
+        </div>
+
+        <div class="table-block">
+          <div class="table-head">
+            <p class="figure-label" id="inflation-label">Table 2 · Inflation against the correct baseline</p>
+            <p class="figure-note">Difference with 95% bootstrap interval.</p>
+          </div>
+          <div id="leakage-inflation" class="table-host"></div>
+        </div>
+
+        <details class="data-details">
+          <summary>Data table · all audit values</summary>
+          <div id="leakage-table"></div>
+        </details>
+      </div>
+    </section>
+
+    <section class="section" id="hospitals" aria-labelledby="hospitals-title" data-requires="external">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="kicker"><span>06</span> · Cross-hospital</p>
+          <h2 id="hospitals-title"><span data-bind="shared.features.length" data-fmt="word">Five</span> shared features, <span data-bind="external.sites.length" data-fmt="wordlower">four</span> new hospitals</h2>
+          <p class="lede">A ZAS-trained model applied unchanged to Heart Disease. This is a domain-shift stress test, not external validation: the shared columns do not mean the same thing at every site.</p>
+        </header>
+
+        <figure class="figure" data-requires="shared">
+          <div class="figure-head">
+            <p class="figure-label">Table 3 · AUC of the <span data-bind="shared.features.length" data-fmt="wordlower">five</span> shared features</p>
+            <p class="figure-note">Univariate AUC by cohort, a direction check. * unreliable estimate.</p>
+          </div>
+          <div id="shared-table" class="table-host"></div>
+          <figcaption>Age is the most transferable feature. Typical chest pain is the least: its direction flips outside ZAS. These univariate AUCs are descriptive and the source table carries no interval; Fig. 5 shows the model AUCs with 95% CIs.</figcaption>
+        </figure>
+
+        <figure class="figure figure-wide">
+          <div class="figure-head">
+            <p class="figure-label">Fig. 5 · ROC-AUC by target site</p>
+            <p class="figure-note">LogReg on the <span data-bind="shared.features.length" data-fmt="wordlower">five</span> shared features. 95% CI.</p>
+          </div>
+          <div class="chart" id="external-chart"></div>
+          <figcaption id="external-caption"></figcaption>
+        </figure>
+        <details class="data-details">
+          <summary>Data table · site AUC values</summary>
+          <div id="external-table"></div>
+        </details>
+
+        <aside class="warning">
+          <p class="warning-label">Unreliable site</p>
+          <p>Switzerland has <strong><span data-bind="external.sites.2.nEvents" data-fmt="int">115</span> CAD patients and only <span data-bind="external.sites.2.nNormals" data-fmt="int">8</span> normal patients</strong>. Its AUC of <span data-bind="external.sites.2.auc" data-fmt="num3">0.575</span> with a <span data-bind="external.sites.2.aucLow" data-fmt="num3">0.280</span>–<span data-bind="external.sites.2.aucHigh" data-fmt="num3">0.829</span> interval cannot support a conclusion. It is shown so the instability is visible, not to fill a slot.</p>
+        </aside>
+
+        <figure class="figure figure-wide" data-requires="shared">
+          <div class="figure-head">
+            <p class="figure-label">Fig. 6 · Typical chest pain, by site</p>
+            <p class="figure-note">CAD share with and without typical chest pain. Red = direction reverses; dashed = unreliable site.</p>
+          </div>
+          <div class="chart" id="chestpain-chart"></div>
+          <div class="marker-key" id="chestpain-key" aria-hidden="true"></div>
+          <figcaption id="chestpain-caption"></figcaption>
+        </figure>
+        <details class="data-details" data-requires="shared">
+          <summary>Data table · chest-pain direction</summary>
+          <div id="chestpain-table"></div>
+        </details>
+
+        <figure class="figure figure-wide" data-requires="recalibration">
+          <div class="figure-head">
+            <p class="figure-label">Fig. 7 · Predicted vs observed before and after recalibration</p>
+            <p class="figure-note">Hollow = before. Filled = after. Vertical rule = observed CAD share.</p>
+          </div>
+          <div class="chart" id="calibration-chart"></div>
+          <div class="marker-key" id="calibration-key" aria-hidden="true"></div>
+          <figcaption id="calibration-caption"></figcaption>
+        </figure>
+        <details class="data-details" data-requires="recalibration">
+          <summary>Data table · calibration before and after</summary>
+          <div id="calibration-table"></div>
+        </details>
+
+        <p class="section-foot" data-requires="recalibration">Recalibration is a post-hoc local correction, fitted on <span data-bind="protocol.recalibrationFraction" data-fmt="pct0">20%</span> of the target cohort and repeated <span data-bind="protocol.recalibrationRepeats" data-fmt="int">200</span> times. It does not turn this into an externally validated model.</p>
+      </div>
+    </section>
+
+    <section class="section" id="uncertainty" aria-labelledby="uncertainty-title" data-requires="conformal">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="kicker"><span>07</span> · Tiers and uncertainty</p>
+          <h2 id="uncertainty-title">When the model should not choose</h2>
+          <p class="lede">A probability can be useful without being certain. The tier table and the conformal sets answer different questions: how high is the score, and can the model separate the labels at all?</p>
+        </header>
+
+        <div class="tier-grid" data-requires="tiers">
+          <div>
+            <p class="figure-label">Table 4 · Probability tiers</p>
+            <div id="tier-table" class="table-host"></div>
+          </div>
+          <div class="tier-note">
+            <p>Cutoffs come from the mean calibrated out-of-fold probability across <span data-bind="protocol.repeats" data-fmt="int">5</span> repeats, not from the test folds. The bands are monotonic: observed CAD rises from <span data-bind="tiers.rows.0.rate" data-fmt="pct1">8.8%</span> to <span data-bind="tiers.rows.1.rate" data-fmt="pct1">24.4%</span> to <span data-bind="tiers.rows.2.rate" data-fmt="pct1">90.2%</span>.</p>
+            <p class="small">These are descriptive bands for a research demo, not treatment thresholds. A high tier is not a diagnosis. The tier file reports no intervals; the conformal table below is where uncertainty is quantified.</p>
+          </div>
+        </div>
+
+        <div class="stat-strip" aria-label="Conformal uncertainty summary">
+          <div><span class="stat-label">Coverage at <span data-bind="conformal.target" data-fmt="pct0">90%</span> target</span><span class="stat-value"><span data-bind="conformal.overall.coverage" data-fmt="pct1">92.4%</span></span><span class="stat-range">95% CI <span data-bind="conformal.overall.coverageLow" data-fmt="pct1">90.0%</span>–<span data-bind="conformal.overall.coverageHigh" data-fmt="pct1">94.7%</span></span></div>
+          <div><span class="stat-label">Predictions with both labels</span><span class="stat-value"><span data-bind="conformal.overall.uncertain" data-fmt="pct1">21.7%</span></span><span class="stat-range">95% CI <span data-bind="conformal.overall.uncertainLow" data-fmt="pct1">18.0%</span>–<span data-bind="conformal.overall.uncertainHigh" data-fmt="pct1">25.4%</span></span></div>
+          <div><span class="stat-label">Accuracy when unambiguous</span><span class="stat-value"><span data-bind="conformal.overall.accuracyNotFlagged" data-fmt="pct1">90.3%</span></span><span class="stat-range">all predictions <span data-bind="conformal.overall.accuracyAll" data-fmt="pct1">85.7%</span></span></div>
+        </div>
+
+        <figure class="figure figure-wide">
+          <div class="figure-head">
+            <p class="figure-label">Fig. 8 · Uncertain predictions by age band</p>
+            <p class="figure-note">Share of predictions containing both labels. 95% CI.</p>
+          </div>
+          <div class="chart" id="age-chart"></div>
+          <figcaption id="age-caption"></figcaption>
+        </figure>
+        <details class="data-details">
+          <summary>Data table · conformal coverage</summary>
+          <div id="conformal-table"></div>
+        </details>
+
+        <div class="explorer" id="explorer" data-requires="patients">
+          <div class="explorer-head">
+            <div>
+              <p class="figure-label">Fig. 9 · Out-of-fold result slip</p>
+              <h3>Pick a row, then ask for the truth</h3>
+            </div>
+            <p class="figure-note">Row ids are positions in the OOF table, not patient identifiers.</p>
+          </div>
+
+          <div class="explorer-grid">
+            <div class="explorer-controls">
+              <label for="patient-range">Row id</label>
+              <div class="range-row">
+                <input type="range" id="patient-range" min="0" max="302" step="1" value="0">
+                <output for="patient-range" id="patient-id">000</output>
+              </div>
+              <p class="small">Of <span data-bind="patients.n" data-fmt="int">303</span> rows. Use the arrow keys for single steps.</p>
+
+              <p class="control-label" id="repeat-label">Repeat</p>
+              <div class="repeat-buttons" id="repeat-buttons" role="group" aria-labelledby="repeat-label"></div>
+              <p class="small">Risk is one repeat. The tier uses the mean of all <span data-bind="patients.repeats" data-fmt="int">5</span>.</p>
+
+              <button class="reveal-button" id="reveal-truth" type="button" aria-pressed="false">Reveal true label</button>
+            </div>
+
+            <div class="result-slip" aria-live="polite">
+              <div class="slip-head">
+                <span>OOF row <span id="slip-id">000</span></span>
+                <span id="slip-repeat">Repeat 1 / 5</span>
+              </div>
+              <p class="slip-label">Calibrated probability</p>
+              <p class="slip-risk" id="slip-risk">—</p>
+              <div class="risk-ruler" aria-hidden="true"><span id="risk-marker"></span></div>
+              <dl class="slip-facts">
+                <div><dt>Tier, mean of repeats</dt><dd id="slip-tier">—</dd></div>
+                <div><dt>Conformal set</dt><dd id="slip-set">—</dd></div>
+                <div><dt>Age band</dt><dd id="slip-age">—</dd></div>
+                <div><dt>True label</dt><dd id="slip-truth">Hidden</dd></div>
+              </dl>
+              <p class="slip-note" id="slip-note">The true label is in the OOF file. It is hidden until you ask for it.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="explanations" aria-labelledby="explanations-title" data-requires="shap">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="kicker"><span>08</span> · Explanations</p>
+          <h2 id="explanations-title">What the model leans on</h2>
+          <p class="lede">SHAP ranks the inputs by their contribution to the model's output. It describes the model, not the disease.</p>
+        </header>
+
+        <p class="caveat">SHAP shows what the model uses, not what causes CAD. A high contribution is not a diagnosis, a risk factor or a treatment target.</p>
+
+        <div class="chart-controls" role="group" aria-label="Choose a model">
+          <span class="control-label">Model</span>
+          <div class="segmented" id="shap-models"></div>
+        </div>
+
+        <div class="shap-grid">
+          <figure class="figure">
+            <div class="figure-head">
+              <p class="figure-label" id="shap-figure-label">Fig. 10 · Mean absolute SHAP</p>
+              <p class="figure-note" id="shap-figure-note">Top 10 features. 95% fold interval.</p>
+            </div>
+            <div class="chart" id="shap-chart"></div>
+            <figcaption id="shap-caption"></figcaption>
+          </figure>
+
+          <figure class="figure">
+            <div class="figure-head">
+              <p class="figure-label">Fig. 11 · Domain share</p>
+              <p class="figure-note">Mean absolute SHAP. 95% fold interval.</p>
+            </div>
+            <div class="chart" id="shap-domains"></div>
+            <figcaption id="shap-domain-caption"></figcaption>
+          </figure>
+        </div>
+
+        <p class="section-foot" id="shap-stability"></p>
+        <details class="data-details">
+          <summary>Data table · SHAP ranks, domain shares and fold stability</summary>
+          <div id="shap-table"></div>
+        </details>
+      </div>
+    </section>
+
+    <section class="section" id="limits" aria-labelledby="limits-title">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="kicker"><span>09</span> · Limits and reproducibility</p>
+          <h2 id="limits-title">What this does not prove</h2>
+          <p class="lede">The project is useful because the boundaries are written down. These are the ones that matter most.</p>
+        </header>
+
+        <div class="limits-grid">
+          <ul class="limit-list">
+            <li><strong>One main cohort.</strong> ZAS has <span data-bind="cohorts.zas.n" data-fmt="int">303</span> patients from a single centre. The confidence intervals are honest about that size, not a substitute for more patients.</li>
+            <li><strong><span data-bind="shared.features.length" data-fmt="word">Five</span> shared features are not interchangeable.</strong> Typical chest pain, fasting sugar and blood pressure are recorded differently in the two cohorts. The cross-hospital result is a stress test.</li>
+            <li><strong>Recalibration is local.</strong> It uses part of the target cohort. It fixes the average level for that site; it is not a new externally validated model.</li>
+            <li><strong>Conformal coverage is marginal.</strong> The <span data-bind="conformal.target" data-fmt="pct0">90%</span> target is met on average, not guaranteed inside every age or sex subgroup.</li>
+            <li><strong>SHAP is associational.</strong> Correlated features share credit. The ranking is not causal evidence.</li>
+            <li><strong>Not a clinical tool.</strong> No diagnosis, no treatment suggestion, no deployment claim.</li>
+          </ul>
+
+          <div class="repro" data-requires="repro">
+            <p class="figure-label">Rebuild</p>
+            <p>All page data is generated from <code>reports/</code> and <code>configs/</code> by one script. No result is typed into the HTML.</p>
+            <pre><code>python site/build_data.py</code></pre>
+            <dl class="repro-facts">
+              <div><dt>Seed</dt><dd data-bind="protocol.seed" data-fmt="int">42</dd></div>
+              <div><dt>Captured</dt><dd id="captured-at" data-bind="repro.capturedAt">2026-12-12</dd></div>
+              <div><dt>Python</dt><dd class="mono" data-bind="repro.python">3.11.15</dd></div>
+              <div><dt>Repository</dt><dd><a href="https://github.com/Aryan-Swarnkar/SIP-project" target="_blank" rel="noopener noreferrer">Aryan-Swarnkar/SIP-project</a></dd></div>
+            </dl>
+
+            <details class="repro-details">
+              <summary>Package versions</summary>
+              <div id="versions-table"></div>
+            </details>
+            <details class="repro-details">
+              <summary>Data file SHA-256</summary>
+              <div id="files-table"></div>
+            </details>
+          </div>
+        </div>
+
+        <div class="references">
+          <div>
+            <p class="figure-label">References</p>
+            <ol id="reference-list"></ol>
+          </div>
+          <div class="authors">
+            <p class="figure-label">Built by</p>
+            <p class="author-names">Priyanshi Nagariya and Aryan Swarnkar</p>
+            <p>AI&amp;DS, 2nd year, MITS Gwalior. Mentor: Dr. Sanjay Dhanka.</p>
+            <p class="small">A student project about measurement: what a model scores, what inflates it, and what survives a change of hospital.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <svg class="foot-ecg" viewBox="0 0 300 26" aria-hidden="true" focusable="false">
+        <path d="M0 13h40l3-1 3 3 3-9 4 16 3-8 2 1h22l3-1 2 3 2-7 3 11 3-6 1 1h28l3-1 3 3 3-9 4 16 3-8 2 1h22l3-1 2 3 2-7 3 11 3-6 1 1h24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <p class="foot-disclaimer">Research demo for a student project. Not medical advice and not a diagnostic tool.</p>
+      <div class="foot-grid">
+        <p>Priyanshi Nagariya and Aryan Swarnkar · AI&amp;DS, 2nd year · MITS Gwalior<br>Mentor: Dr. Sanjay Dhanka</p>
+        <p><a href="https://github.com/Aryan-Swarnkar/SIP-project" target="_blank" rel="noopener noreferrer">Source and report outputs</a><br><a href="#top">Back to top</a></p>
+        <p>Design process: unslop by Damir Sokolovsky (<a href="https://x.com/heydamir" target="_blank" rel="noopener noreferrer">@heydamir</a>), CC BY 4.0</p>
+      </div>
+      <p class="foot-fine">Every reported result on this page is generated by <code>site/build_data.py</code> from the project's report files. The page is static and works from a local file.</p>
+    </div>
+  </footer>
+
+  <noscript>
+    <p class="noscript">This page needs JavaScript to read its generated data file. The underlying CSVs and the build script are in the repository.</p>
+  </noscript>
+</body>
+</html>

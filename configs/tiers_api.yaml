@@ -1,0 +1,15 @@
+source: final demo LogReg fit on all 303 ZAS rows
+selection: independent
+low_rule_max_rate: 0.1
+high_rule_min_rate: 0.9
+low_cutoff: 0.06578947368421052
+high_cutoff: 0.6609848484848485
+n_patients: 303
+low_n: 5
+moderate_n: 98
+high_n: 200
+low_rate: 0.0
+moderate_rate: 0.2653061224489796
+high_rate: 0.95
+note: Cutoffs recomputed on the final model's calibrated OOF risks; they can differ
+  from configs/tiers.yaml, which came from the fold-local Stage 5a model.
