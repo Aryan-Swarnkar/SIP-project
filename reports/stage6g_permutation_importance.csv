@@ -1,0 +1,271 @@
+model,model_label,feature,domain,importance_mean,ci_low,ci_high,rank,top10_folds,n_folds,fit_scope,model_quality_note
+elasticnet,Elastic-net LogReg,Typical Chest Pain,symptoms_exam,0.137747737,0.080373917,0.180197598,1,25,25,25 outer folds; permutation on outer test rows only,
+elasticnet,Elastic-net LogReg,Age,demographics,0.036519255,0.005034200,0.057364341,2,24,25,25 outer folds; permutation on outer test rows only,
+elasticnet,Elastic-net LogReg,Region RWMA,lab_echo,0.027429010,0.008532935,0.046554188,3,25,25,25 outer folds; permutation on outer test rows only,
+elasticnet,Elastic-net LogReg,Tinversion,ecg,0.012805428,-0.006675787,0.030050160,4,21,25,25 outer folds; permutation on outer test rows only,
+elasticnet,Elastic-net LogReg,DM,demographics,0.011083862,-0.007320261,0.025754674,5,22,25,25 outer folds; permutation on outer test rows only,
+elasticnet,Elastic-net LogReg,HTN,demographics,0.009527450,-0.004719562,0.020984952,6,21,25,25 outer folds; permutation on outer test rows only,
+elasticnet,Elastic-net LogReg,TG,lab_echo,0.009498349,-0.003392613,0.028399453,7,18,25,25 outer folds; permutation on outer test rows only,
+elasticnet,Elastic-net LogReg,FH,demographics,0.005332090,-0.004596443,0.015775401,8,17,25,25 outer folds; permutation on outer test rows only,
+elasticnet,Elastic-net LogReg,PR,symptoms_exam,0.002401912,-0.007700258,0.010642955,9,12,25,25 outer folds; permutation on outer test rows only,
+elasticnet,Elastic-net LogReg,BP,symptoms_exam,0.002393041,-0.006949384,0.011363429,10,10,25,25 outer folds; permutation on outer test rows only,
+elasticnet,Elastic-net LogReg,Current Smoker,demographics,0.001925769,-0.002881897,0.007715458,11,6,25,25 outer folds; permutation on outer test rows only,
+elasticnet,Elastic-net LogReg,EF-TTE,lab_echo,0.001583109,-0.005463251,0.009702773,12,7,25,25 outer folds; permutation on outer test rows only,
+elasticnet,Elastic-net LogReg,St Elevation,ecg,0.001219472,-0.001134187,0.005964432,13,2,25,25 outer folds; permutation on outer test rows only,
+elasticnet,Elastic-net LogReg,Dyspnea,symptoms_exam,0.001058630,-0.012749658,0.007472260,14,8,25,25 outer folds; permutation on outer test rows only,
+elasticnet,Elastic-net LogReg,St Depression,ecg,0.000992469,-0.005143639,0.005134519,15,3,25,25 outer folds; permutation on outer test rows only,
+elasticnet,Elastic-net LogReg,Q Wave,ecg,0.000876812,-0.001586867,0.005034200,16,1,25,25 outer folds; permutation on outer test rows only,
+elasticnet,Elastic-net LogReg,FBS,lab_echo,0.000855891,-0.005307798,0.009560171,17,5,25,25 outer folds; permutation on outer test rows only,
+elasticnet,Elastic-net LogReg,ESR,lab_echo,0.000843345,-0.005763794,0.009944037,18,4,25,25 outer folds; permutation on outer test rows only,
+elasticnet,Elastic-net LogReg,PLT,lab_echo,0.000396468,-0.004660283,0.005244373,19,1,25,25 outer folds; permutation on outer test rows only,
+elasticnet,Elastic-net LogReg,BMI,demographics,0.000267684,-0.003830369,0.005462836,20,2,25,25 outer folds; permutation on outer test rows only,
+elasticnet,Elastic-net LogReg,Lymph,lab_echo,0.000207934,-0.002790698,0.002681259,21,1,25,25 outer folds; permutation on outer test rows only,
+elasticnet,Elastic-net LogReg,Sex,demographics,0.000207216,-0.000734292,0.001963824,22,3,25,25 outer folds; permutation on outer test rows only,
+elasticnet,Elastic-net LogReg,Na,lab_echo,0.000195774,-0.000991032,0.003152455,23,0,25,25 outer folds; permutation on outer test rows only,
+elasticnet,Elastic-net LogReg,Atypical,symptoms_exam,0.000143045,-0.001696306,0.002737636,24,0,25,25 outer folds; permutation on outer test rows only,
+elasticnet,Elastic-net LogReg,Nonanginal,symptoms_exam,0.000136550,-0.001641587,0.003410853,25,1,25,25 outer folds; permutation on outer test rows only,
+elasticnet,Elastic-net LogReg,K,lab_echo,0.000124418,-0.005824593,0.004487004,26,1,25,25 outer folds; permutation on outer test rows only,
+elasticnet,Elastic-net LogReg,EX-Smoker,demographics,0.000075999,0.000000000,0.000811674,27,2,25,25 outer folds; permutation on outer test rows only,
+elasticnet,Elastic-net LogReg,Weight,demographics,0.000051680,0.000000000,0.000516796,28,4,25,25 outer folds; permutation on outer test rows only,
+elasticnet,Elastic-net LogReg,BUN,lab_echo,0.000000000,0.000000000,0.000000000,29,0,25,25 outer folds; permutation on outer test rows only,
+elasticnet,Elastic-net LogReg,Obesity,demographics,0.000000000,0.000000000,0.000000000,30,1,25,25 outer folds; permutation on outer test rows only,
+elasticnet,Elastic-net LogReg,CRF,demographics,0.000000000,0.000000000,0.000000000,31,0,25,25 outer folds; permutation on outer test rows only,
+elasticnet,Elastic-net LogReg,CVA,demographics,0.000000000,0.000000000,0.000000000,32,0,25,25 outer folds; permutation on outer test rows only,
+elasticnet,Elastic-net LogReg,Airway disease,demographics,0.000000000,0.000000000,0.000000000,33,0,25,25 outer folds; permutation on outer test rows only,
+elasticnet,Elastic-net LogReg,Thyroid Disease,demographics,0.000000000,0.000000000,0.000000000,34,0,25,25 outer folds; permutation on outer test rows only,
+elasticnet,Elastic-net LogReg,CHF,demographics,0.000000000,0.000000000,0.000000000,35,0,25,25 outer folds; permutation on outer test rows only,
+elasticnet,Elastic-net LogReg,Weak Peripheral Pulse,symptoms_exam,0.000000000,0.000000000,0.000000000,36,0,25,25 outer folds; permutation on outer test rows only,
+elasticnet,Elastic-net LogReg,Lung rales,symptoms_exam,0.000000000,0.000000000,0.000000000,37,0,25,25 outer folds; permutation on outer test rows only,
+elasticnet,Elastic-net LogReg,Systolic Murmur,symptoms_exam,0.000000000,0.000000000,0.000000000,38,0,25,25 outer folds; permutation on outer test rows only,
+elasticnet,Elastic-net LogReg,Diastolic Murmur,symptoms_exam,0.000000000,0.000000000,0.000000000,39,0,25,25 outer folds; permutation on outer test rows only,
+elasticnet,Elastic-net LogReg,LowTH Ang,symptoms_exam,0.000000000,0.000000000,0.000000000,40,0,25,25 outer folds; permutation on outer test rows only,
+elasticnet,Elastic-net LogReg,LVH,ecg,0.000000000,0.000000000,0.000000000,41,0,25,25 outer folds; permutation on outer test rows only,
+elasticnet,Elastic-net LogReg,Poor R Progression,ecg,0.000000000,0.000000000,0.000000000,42,0,25,25 outer folds; permutation on outer test rows only,
+elasticnet,Elastic-net LogReg,DLP,demographics,-0.000022385,-0.001094391,0.000977490,43,0,25,25 outer folds; permutation on outer test rows only,
+elasticnet,Elastic-net LogReg,Function Class,symptoms_exam,-0.000054112,-0.001404469,0.000921113,44,0,25,25 outer folds; permutation on outer test rows only,
+elasticnet,Elastic-net LogReg,BBB,ecg,-0.000054720,-0.000547196,0.000000000,45,0,25,25 outer folds; permutation on outer test rows only,
+elasticnet,Elastic-net LogReg,WBC,lab_echo,-0.000153215,-0.003319653,0.001258550,46,1,25,25 outer folds; permutation on outer test rows only,
+elasticnet,Elastic-net LogReg,VHD,lab_echo,-0.000171455,-0.001495668,0.000000000,47,0,25,25 outer folds; permutation on outer test rows only,
+elasticnet,Elastic-net LogReg,HB,lab_echo,-0.000218878,-0.002571819,0.000000000,48,0,25,25 outer folds; permutation on outer test rows only,
+elasticnet,Elastic-net LogReg,HDL,lab_echo,-0.000251710,-0.002462380,0.000109439,49,0,25,25 outer folds; permutation on outer test rows only,
+elasticnet,Elastic-net LogReg,Edema,symptoms_exam,-0.000285730,-0.002346861,0.000206718,50,0,25,25 outer folds; permutation on outer test rows only,
+elasticnet,Elastic-net LogReg,Length,demographics,-0.000361895,-0.004158687,0.001619202,51,2,25,25 outer folds; permutation on outer test rows only,
+elasticnet,Elastic-net LogReg,LDL,lab_echo,-0.000384253,-0.002863657,0.000206718,52,0,25,25 outer folds; permutation on outer test rows only,
+elasticnet,Elastic-net LogReg,CR,lab_echo,-0.000473545,-0.006566347,0.001678896,53,0,25,25 outer folds; permutation on outer test rows only,
+elasticnet,Elastic-net LogReg,Neut,lab_echo,-0.000555044,-0.006548108,0.001586867,54,0,25,25 outer folds; permutation on outer test rows only,
+knn,kNN,Typical Chest Pain,symptoms_exam,0.095182454,0.051573187,0.141845265,1,25,25,25 outer folds; permutation on outer test rows only,
+knn,kNN,Age,demographics,0.023793489,-0.003837831,0.070250798,2,19,25,25 outer folds; permutation on outer test rows only,
+knn,kNN,Region RWMA,lab_echo,0.012839475,-0.003715956,0.025740165,3,21,25,25 outer folds; permutation on outer test rows only,
+knn,kNN,Current Smoker,demographics,0.007108624,-0.007629855,0.025045392,4,12,25,25 outer folds; permutation on outer test rows only,
+knn,kNN,Tinversion,ecg,0.006829692,-0.007770178,0.031852865,5,11,25,25 outer folds; permutation on outer test rows only,
+knn,kNN,DM,demographics,0.006421120,-0.016735895,0.019097127,6,12,25,25 outer folds; permutation on outer test rows only,
+knn,kNN,HTN,demographics,0.005266799,-0.013712225,0.028007296,7,10,25,25 outer folds; permutation on outer test rows only,
+knn,kNN,Atypical,symptoms_exam,0.004773619,-0.023633047,0.033877213,8,10,25,25 outer folds; permutation on outer test rows only,
+knn,kNN,Nonanginal,symptoms_exam,0.003896613,-0.004758944,0.025481076,9,4,25,25 outer folds; permutation on outer test rows only,
+knn,kNN,St Elevation,ecg,0.002037958,-0.003855242,0.007421548,10,5,25,25 outer folds; permutation on outer test rows only,
+knn,kNN,Dyspnea,symptoms_exam,0.001991046,-0.014993160,0.022972267,11,9,25,25 outer folds; permutation on outer test rows only,
+knn,kNN,PLT,lab_echo,0.001975086,-0.017674419,0.022992165,12,4,25,25 outer folds; permutation on outer test rows only,
+knn,kNN,BP,symptoms_exam,0.001436762,-0.012433777,0.019252166,13,6,25,25 outer folds; permutation on outer test rows only,
+knn,kNN,Obesity,demographics,0.001430309,-0.013746770,0.015067778,14,4,25,25 outer folds; permutation on outer test rows only,
+knn,kNN,Q Wave,ecg,0.001422474,-0.002428802,0.007934337,15,1,25,25 outer folds; permutation on outer test rows only,
+knn,kNN,Function Class,symptoms_exam,0.001194572,-0.021450068,0.015540356,16,9,25,25 outer folds; permutation on outer test rows only,
+knn,kNN,PR,symptoms_exam,0.000788943,-0.009439263,0.013155080,17,6,25,25 outer folds; permutation on outer test rows only,
+knn,kNN,Poor R Progression,ecg,0.000582294,0.000000000,0.003793061,18,2,25,25 outer folds; permutation on outer test rows only,
+knn,kNN,Edema,symptoms_exam,0.000558734,-0.006380356,0.007952576,19,2,25,25 outer folds; permutation on outer test rows only,
+knn,kNN,Diastolic Murmur,symptoms_exam,0.000513452,-0.000206718,0.002881897,20,0,25,25 outer folds; permutation on outer test rows only,
+knn,kNN,BUN,lab_echo,0.000500587,-0.011782946,0.013653774,21,2,25,25 outer folds; permutation on outer test rows only,
+knn,kNN,FBS,lab_echo,0.000494701,-0.021692368,0.017619699,22,7,25,25 outer folds; permutation on outer test rows only,
+knn,kNN,EF-TTE,lab_echo,0.000395072,-0.017577416,0.013552212,23,6,25,25 outer folds; permutation on outer test rows only,
+knn,kNN,Sex,demographics,0.000358993,-0.021103511,0.021808786,24,7,25,25 outer folds; permutation on outer test rows only,
+knn,kNN,Airway disease,demographics,0.000165844,-0.002681259,0.004158687,25,1,25,25 outer folds; permutation on outer test rows only,
+knn,kNN,Thyroid Disease,demographics,0.000134726,-0.000516796,0.001343669,26,1,25,25 outer folds; permutation on outer test rows only,
+knn,kNN,DLP,demographics,0.000117619,-0.026976744,0.019297766,27,6,25,25 outer folds; permutation on outer test rows only,
+knn,kNN,CHF,demographics,0.000000000,0.000000000,0.000000000,28,1,25,25 outer folds; permutation on outer test rows only,
+knn,kNN,LowTH Ang,symptoms_exam,0.000000000,0.000000000,0.000000000,29,0,25,25 outer folds; permutation on outer test rows only,
+knn,kNN,TG,lab_echo,-0.000005306,-0.018604651,0.014865067,30,3,25,25 outer folds; permutation on outer test rows only,
+knn,kNN,CRF,demographics,-0.000021888,-0.000218878,0.000000000,31,1,25,25 outer folds; permutation on outer test rows only,
+knn,kNN,Weak Peripheral Pulse,symptoms_exam,-0.000043776,-0.000437756,0.000000000,32,0,25,25 outer folds; permutation on outer test rows only,
+knn,kNN,LVH,ecg,-0.000045019,-0.005788114,0.005951996,33,0,25,25 outer folds; permutation on outer test rows only,
+knn,kNN,CVA,demographics,-0.000065663,-0.000766074,0.000000000,34,1,25,25 outer folds; permutation on outer test rows only,
+knn,kNN,Lung rales,symptoms_exam,-0.000102143,-0.001343669,0.000218878,35,0,25,25 outer folds; permutation on outer test rows only,
+knn,kNN,Na,lab_echo,-0.000230707,-0.013602786,0.009621523,36,1,25,25 outer folds; permutation on outer test rows only,
+knn,kNN,Length,demographics,-0.000395943,-0.014351034,0.015350495,37,4,25,25 outer folds; permutation on outer test rows only,
+knn,kNN,BBB,ecg,-0.000609322,-0.006356589,0.001860465,38,1,25,25 outer folds; permutation on outer test rows only,
+knn,kNN,Systolic Murmur,symptoms_exam,-0.000769363,-0.012585499,0.006491730,39,1,25,25 outer folds; permutation on outer test rows only,
+knn,kNN,CR,lab_echo,-0.000923006,-0.015689591,0.016485788,40,3,25,25 outer folds; permutation on outer test rows only,
+knn,kNN,BMI,demographics,-0.001034794,-0.019416325,0.015047880,41,1,25,25 outer folds; permutation on outer test rows only,
+knn,kNN,FH,demographics,-0.001125800,-0.009192886,0.009875845,42,3,25,25 outer folds; permutation on outer test rows only,
+knn,kNN,HDL,lab_echo,-0.001517127,-0.011381669,0.010232558,43,2,25,25 outer folds; permutation on outer test rows only,
+knn,kNN,Neut,lab_echo,-0.001582625,-0.019927041,0.016945032,44,2,25,25 outer folds; permutation on outer test rows only,
+knn,kNN,HB,lab_echo,-0.001608423,-0.014463375,0.012340919,45,3,25,25 outer folds; permutation on outer test rows only,
+knn,kNN,St Depression,ecg,-0.001719880,-0.011326949,0.008372093,46,2,25,25 outer folds; permutation on outer test rows only,
+knn,kNN,WBC,lab_echo,-0.001869682,-0.020550236,0.010931753,47,2,25,25 outer folds; permutation on outer test rows only,
+knn,kNN,EX-Smoker,demographics,-0.001937390,-0.011265597,0.002375672,48,1,25,25 outer folds; permutation on outer test rows only,
+knn,kNN,Lymph,lab_echo,-0.002239592,-0.021076151,0.016973013,49,4,25,25 outer folds; permutation on outer test rows only,
+knn,kNN,LDL,lab_echo,-0.002389932,-0.015773328,0.010439276,50,1,25,25 outer folds; permutation on outer test rows only,
+knn,kNN,ESR,lab_echo,-0.002721593,-0.029548564,0.019465241,51,7,25,25 outer folds; permutation on outer test rows only,
+knn,kNN,VHD,lab_echo,-0.002785447,-0.017002584,0.013475936,52,2,25,25 outer folds; permutation on outer test rows only,
+knn,kNN,K,lab_echo,-0.004193467,-0.018952728,0.011731266,53,1,25,25 outer folds; permutation on outer test rows only,
+knn,kNN,Weight,demographics,-0.004581257,-0.025499316,0.009284086,54,1,25,25 outer folds; permutation on outer test rows only,
+svm,SVM (RBF),Typical Chest Pain,symptoms_exam,0.081881828,0.020317125,0.125633075,1,25,25,25 outer folds; permutation on outer test rows only,
+svm,SVM (RBF),Age,demographics,0.028882173,0.000698780,0.051606627,2,23,25,25 outer folds; permutation on outer test rows only,
+svm,SVM (RBF),Region RWMA,lab_echo,0.009019221,-0.001925134,0.021456148,3,18,25,25 outer folds; permutation on outer test rows only,
+svm,SVM (RBF),HTN,demographics,0.009018060,0.001790822,0.018811370,4,21,25,25 outer folds; permutation on outer test rows only,
+svm,SVM (RBF),Tinversion,ecg,0.008610842,-0.004487004,0.023255814,5,18,25,25 outer folds; permutation on outer test rows only,
+svm,SVM (RBF),DM,demographics,0.007955506,-0.001686081,0.022051984,6,16,25,25 outer folds; permutation on outer test rows only,
+svm,SVM (RBF),FH,demographics,0.004919427,-0.004432285,0.012158935,7,19,25,25 outer folds; permutation on outer test rows only,
+svm,SVM (RBF),TG,lab_echo,0.004099352,-0.004605563,0.013679891,8,11,25,25 outer folds; permutation on outer test rows only,
+svm,SVM (RBF),Current Smoker,demographics,0.002958587,-0.007918584,0.020583675,9,9,25,25 outer folds; permutation on outer test rows only,
+svm,SVM (RBF),St Elevation,ecg,0.002690323,-0.004652406,0.008490652,10,8,25,25 outer folds; permutation on outer test rows only,
+svm,SVM (RBF),St Depression,ecg,0.002474347,-0.007359781,0.008882809,11,8,25,25 outer folds; permutation on outer test rows only,
+svm,SVM (RBF),PR,symptoms_exam,0.002459285,-0.012764858,0.017783858,12,12,25,25 outer folds; permutation on outer test rows only,
+svm,SVM (RBF),Edema,symptoms_exam,0.002111346,-0.002260913,0.015813953,13,4,25,25 outer folds; permutation on outer test rows only,
+svm,SVM (RBF),BP,symptoms_exam,0.001678039,-0.006715583,0.011679587,14,5,25,25 outer folds; permutation on outer test rows only,
+svm,SVM (RBF),Q Wave,ecg,0.001523885,-0.001997264,0.006839945,15,3,25,25 outer folds; permutation on outer test rows only,
+svm,SVM (RBF),FBS,lab_echo,0.001162487,-0.007116859,0.011620583,16,3,25,25 outer folds; permutation on outer test rows only,
+svm,SVM (RBF),ESR,lab_echo,0.000999682,-0.008614600,0.011905927,17,7,25,25 outer folds; permutation on outer test rows only,
+svm,SVM (RBF),Dyspnea,symptoms_exam,0.000967541,-0.013108375,0.009819121,18,7,25,25 outer folds; permutation on outer test rows only,
+svm,SVM (RBF),Nonanginal,symptoms_exam,0.000752753,-0.006383949,0.004974506,19,3,25,25 outer folds; permutation on outer test rows only,
+svm,SVM (RBF),K,lab_echo,0.000538767,-0.005463251,0.007461758,20,2,25,25 outer folds; permutation on outer test rows only,
+svm,SVM (RBF),Poor R Progression,ecg,0.000388067,-0.000766074,0.004113916,21,1,25,25 outer folds; permutation on outer test rows only,
+svm,SVM (RBF),BMI,demographics,0.000217275,-0.005143639,0.004754522,22,2,25,25 outer folds; permutation on outer test rows only,
+svm,SVM (RBF),Diastolic Murmur,symptoms_exam,0.000183836,-0.002018544,0.003617571,23,1,25,25 outer folds; permutation on outer test rows only,
+svm,SVM (RBF),CRF,demographics,0.000061518,-0.000547196,0.001261866,24,0,25,25 outer folds; permutation on outer test rows only,
+svm,SVM (RBF),LowTH Ang,symptoms_exam,0.000061297,-0.000213904,0.000826873,25,0,25,25 outer folds; permutation on outer test rows only,
+svm,SVM (RBF),Airway disease,demographics,0.000041565,-0.000218878,0.000534759,26,0,25,25 outer folds; permutation on outer test rows only,
+svm,SVM (RBF),CHF,demographics,-0.000010944,-0.000109439,0.000000000,27,0,25,25 outer folds; permutation on outer test rows only,
+svm,SVM (RBF),Weak Peripheral Pulse,symptoms_exam,-0.000044494,-0.000766074,0.000741754,28,0,25,25 outer folds; permutation on outer test rows only,
+svm,SVM (RBF),Lung rales,symptoms_exam,-0.000063950,-0.000547196,0.000747834,29,1,25,25 outer folds; permutation on outer test rows only,
+svm,SVM (RBF),EF-TTE,lab_echo,-0.000099214,-0.012946151,0.010287278,30,5,25,25 outer folds; permutation on outer test rows only,
+svm,SVM (RBF),PLT,lab_echo,-0.000113861,-0.005253078,0.008362973,31,3,25,25 outer folds; permutation on outer test rows only,
+svm,SVM (RBF),CVA,demographics,-0.000195774,-0.001422709,0.000000000,32,0,25,25 outer folds; permutation on outer test rows only,
+svm,SVM (RBF),LVH,ecg,-0.000422501,-0.004924761,0.002881897,33,0,25,25 outer folds; permutation on outer test rows only,
+svm,SVM (RBF),BBB,ecg,-0.000476419,-0.002735978,0.001319349,34,0,25,25 outer folds; permutation on outer test rows only,
+svm,SVM (RBF),Systolic Murmur,symptoms_exam,-0.000496953,-0.003921569,0.003143888,35,0,25,25 outer folds; permutation on outer test rows only,
+svm,SVM (RBF),Thyroid Disease,demographics,-0.000530172,-0.003708770,0.000206718,36,0,25,25 outer folds; permutation on outer test rows only,
+svm,SVM (RBF),Na,lab_echo,-0.000721607,-0.004943000,0.003830369,37,2,25,25 outer folds; permutation on outer test rows only,
+svm,SVM (RBF),Weight,demographics,-0.000760712,-0.004870041,0.003723417,38,0,25,25 outer folds; permutation on outer test rows only,
+svm,SVM (RBF),Obesity,demographics,-0.000792494,-0.003416933,0.002346861,39,0,25,25 outer folds; permutation on outer test rows only,
+svm,SVM (RBF),EX-Smoker,demographics,-0.000822783,-0.004857605,0.002443726,40,0,25,25 outer folds; permutation on outer test rows only,
+svm,SVM (RBF),Sex,demographics,-0.000828034,-0.008907681,0.009740082,41,5,25,25 outer folds; permutation on outer test rows only,
+svm,SVM (RBF),Lymph,lab_echo,-0.001075350,-0.011520955,0.006143514,42,1,25,25 outer folds; permutation on outer test rows only,
+svm,SVM (RBF),BUN,lab_echo,-0.001127278,-0.004009452,0.002778538,43,0,25,25 outer folds; permutation on outer test rows only,
+svm,SVM (RBF),CR,lab_echo,-0.001135928,-0.008098495,0.003875969,44,1,25,25 outer folds; permutation on outer test rows only,
+svm,SVM (RBF),HDL,lab_echo,-0.001152317,-0.007168263,0.002924457,45,0,25,25 outer folds; permutation on outer test rows only,
+svm,SVM (RBF),DLP,demographics,-0.001318852,-0.005514240,0.004049248,46,0,25,25 outer folds; permutation on outer test rows only,
+svm,SVM (RBF),LDL,lab_echo,-0.001459575,-0.006876425,0.002309829,47,0,25,25 outer folds; permutation on outer test rows only,
+svm,SVM (RBF),Length,demographics,-0.001501306,-0.010834473,0.005034200,48,0,25,25 outer folds; permutation on outer test rows only,
+svm,SVM (RBF),WBC,lab_echo,-0.001618704,-0.008542332,0.002580801,49,0,25,25 outer folds; permutation on outer test rows only,
+svm,SVM (RBF),Neut,lab_echo,-0.001626415,-0.011998508,0.004929735,50,0,25,25 outer folds; permutation on outer test rows only,
+svm,SVM (RBF),Function Class,symptoms_exam,-0.001638409,-0.014781744,0.007013224,51,1,25,25 outer folds; permutation on outer test rows only,
+svm,SVM (RBF),HB,lab_echo,-0.001895452,-0.008599677,0.002511020,52,0,25,25 outer folds; permutation on outer test rows only,
+svm,SVM (RBF),VHD,lab_echo,-0.001950614,-0.006773066,0.003619782,53,1,25,25 outer folds; permutation on outer test rows only,
+svm,SVM (RBF),Atypical,symptoms_exam,-0.002868908,-0.026446959,0.013953488,54,4,25,25 outer folds; permutation on outer test rows only,
+mlp_v2,MLP v2 (early stopping tuned in inner CV),Typical Chest Pain,symptoms_exam,0.079680471,0.024593956,0.135607235,1,25,25,25 outer folds; permutation on outer test rows only,
+mlp_v2,MLP v2 (early stopping tuned in inner CV),Age,demographics,0.036096091,0.002580939,0.074965800,2,22,25,25 outer folds; permutation on outer test rows only,
+mlp_v2,MLP v2 (early stopping tuned in inner CV),Region RWMA,lab_echo,0.024283685,0.005559010,0.052117343,3,24,25,25 outer folds; permutation on outer test rows only,
+mlp_v2,MLP v2 (early stopping tuned in inner CV),DM,demographics,0.013451284,-0.004031008,0.031757244,4,17,25,25 outer folds; permutation on outer test rows only,
+mlp_v2,MLP v2 (early stopping tuned in inner CV),HTN,demographics,0.013026545,-0.005408117,0.028499772,5,18,25,25 outer folds; permutation on outer test rows only,
+mlp_v2,MLP v2 (early stopping tuned in inner CV),FH,demographics,0.010975362,-0.040547196,0.027088671,6,19,25,25 outer folds; permutation on outer test rows only,
+mlp_v2,MLP v2 (early stopping tuned in inner CV),TG,lab_echo,0.009981152,-0.000206718,0.025839793,7,13,25,25 outer folds; permutation on outer test rows only,
+mlp_v2,MLP v2 (early stopping tuned in inner CV),EF-TTE,lab_echo,0.009491606,-0.010500767,0.026889690,8,13,25,25 outer folds; permutation on outer test rows only,
+mlp_v2,MLP v2 (early stopping tuned in inner CV),Tinversion,ecg,0.009334853,-0.013077975,0.026593707,9,15,25,25 outer folds; permutation on outer test rows only,
+mlp_v2,MLP v2 (early stopping tuned in inner CV),St Elevation,ecg,0.006298166,-0.003497077,0.023298374,10,6,25,25 outer folds; permutation on outer test rows only,
+mlp_v2,MLP v2 (early stopping tuned in inner CV),Nonanginal,symptoms_exam,0.005298899,-0.001860465,0.019488870,11,9,25,25 outer folds; permutation on outer test rows only,
+mlp_v2,MLP v2 (early stopping tuned in inner CV),BMI,demographics,0.004337714,-0.006830825,0.014724537,12,5,25,25 outer folds; permutation on outer test rows only,
+mlp_v2,MLP v2 (early stopping tuned in inner CV),BP,symptoms_exam,0.004295762,-0.002298222,0.014263566,13,3,25,25 outer folds; permutation on outer test rows only,
+mlp_v2,MLP v2 (early stopping tuned in inner CV),ESR,lab_echo,0.004095207,-0.004596443,0.027711589,14,5,25,25 outer folds; permutation on outer test rows only,
+mlp_v2,MLP v2 (early stopping tuned in inner CV),PR,symptoms_exam,0.004038718,-0.009043928,0.017002584,15,4,25,25 outer folds; permutation on outer test rows only,
+mlp_v2,MLP v2 (early stopping tuned in inner CV),St Depression,ecg,0.004035899,-0.010013680,0.016357971,16,7,25,25 outer folds; permutation on outer test rows only,
+mlp_v2,MLP v2 (early stopping tuned in inner CV),Q Wave,ecg,0.004022109,-0.002202877,0.012348381,17,5,25,25 outer folds; permutation on outer test rows only,
+mlp_v2,MLP v2 (early stopping tuned in inner CV),Sex,demographics,0.004016305,-0.006608631,0.015759234,18,7,25,25 outer folds; permutation on outer test rows only,
+mlp_v2,MLP v2 (early stopping tuned in inner CV),Current Smoker,demographics,0.002924429,-0.002571819,0.009670715,19,2,25,25 outer folds; permutation on outer test rows only,
+mlp_v2,MLP v2 (early stopping tuned in inner CV),Atypical,symptoms_exam,0.002771656,-0.007583634,0.016589147,20,4,25,25 outer folds; permutation on outer test rows only,
+mlp_v2,MLP v2 (early stopping tuned in inner CV),BBB,ecg,0.002155205,-0.003556772,0.010533516,21,3,25,25 outer folds; permutation on outer test rows only,
+mlp_v2,MLP v2 (early stopping tuned in inner CV),K,lab_echo,0.001313933,-0.005830673,0.007660739,22,0,25,25 outer folds; permutation on outer test rows only,
+mlp_v2,MLP v2 (early stopping tuned in inner CV),Dyspnea,symptoms_exam,0.001213503,-0.026041399,0.016119886,23,8,25,25 outer folds; permutation on outer test rows only,
+mlp_v2,MLP v2 (early stopping tuned in inner CV),PLT,lab_echo,0.001162045,-0.007550056,0.010007600,24,2,25,25 outer folds; permutation on outer test rows only,
+mlp_v2,MLP v2 (early stopping tuned in inner CV),FBS,lab_echo,0.000915420,-0.005397339,0.009367823,25,0,25,25 outer folds; permutation on outer test rows only,
+mlp_v2,MLP v2 (early stopping tuned in inner CV),Function Class,symptoms_exam,0.000875485,-0.008580055,0.012206608,26,2,25,25 outer folds; permutation on outer test rows only,
+mlp_v2,MLP v2 (early stopping tuned in inner CV),Na,lab_echo,0.000846578,-0.007502660,0.007892053,27,1,25,25 outer folds; permutation on outer test rows only,
+mlp_v2,MLP v2 (early stopping tuned in inner CV),Obesity,demographics,0.000814354,-0.006785226,0.010095759,28,2,25,25 outer folds; permutation on outer test rows only,
+mlp_v2,MLP v2 (early stopping tuned in inner CV),Lung rales,symptoms_exam,0.000804682,-0.002583979,0.004278075,29,0,25,25 outer folds; permutation on outer test rows only,
+mlp_v2,MLP v2 (early stopping tuned in inner CV),LVH,ecg,0.000641960,-0.004888281,0.006476806,30,1,25,25 outer folds; permutation on outer test rows only,
+mlp_v2,MLP v2 (early stopping tuned in inner CV),Poor R Progression,ecg,0.000618110,-0.001191394,0.003631389,31,0,25,25 outer folds; permutation on outer test rows only,
+mlp_v2,MLP v2 (early stopping tuned in inner CV),Airway disease,demographics,0.000602578,-0.001154914,0.004060164,32,0,25,25 outer folds; permutation on outer test rows only,
+mlp_v2,MLP v2 (early stopping tuned in inner CV),HB,lab_echo,0.000303307,-0.008755130,0.007715458,33,0,25,25 outer folds; permutation on outer test rows only,
+mlp_v2,MLP v2 (early stopping tuned in inner CV),Diastolic Murmur,symptoms_exam,0.000204618,-0.001605107,0.002380301,34,0,25,25 outer folds; permutation on outer test rows only,
+mlp_v2,MLP v2 (early stopping tuned in inner CV),DLP,demographics,0.000163164,-0.009329685,0.009074327,35,1,25,25 outer folds; permutation on outer test rows only,
+mlp_v2,MLP v2 (early stopping tuned in inner CV),Weight,demographics,0.000103553,-0.008010336,0.007952576,36,0,25,25 outer folds; permutation on outer test rows only,
+mlp_v2,MLP v2 (early stopping tuned in inner CV),CHF,demographics,0.000041095,-0.000109439,0.000470505,37,0,25,25 outer folds; permutation on outer test rows only,
+mlp_v2,MLP v2 (early stopping tuned in inner CV),CRF,demographics,0.000021390,-0.001298346,0.001677652,38,0,25,25 outer folds; permutation on outer test rows only,
+mlp_v2,MLP v2 (early stopping tuned in inner CV),Weak Peripheral Pulse,symptoms_exam,-0.000024320,-0.001027235,0.000785972,39,0,25,25 outer folds; permutation on outer test rows only,
+mlp_v2,MLP v2 (early stopping tuned in inner CV),LowTH Ang,symptoms_exam,-0.000066299,-0.001203830,0.000534759,40,0,25,25 outer folds; permutation on outer test rows only,
+mlp_v2,MLP v2 (early stopping tuned in inner CV),Length,demographics,-0.000323730,-0.009138167,0.007441860,41,2,25,25 outer folds; permutation on outer test rows only,
+mlp_v2,MLP v2 (early stopping tuned in inner CV),BUN,lab_echo,-0.000388758,-0.007614725,0.004103967,42,1,25,25 outer folds; permutation on outer test rows only,
+mlp_v2,MLP v2 (early stopping tuned in inner CV),Thyroid Disease,demographics,-0.000442786,-0.002681259,0.001422294,43,0,25,25 outer folds; permutation on outer test rows only,
+mlp_v2,MLP v2 (early stopping tuned in inner CV),CR,lab_echo,-0.000630076,-0.009092567,0.005086432,44,0,25,25 outer folds; permutation on outer test rows only,
+mlp_v2,MLP v2 (early stopping tuned in inner CV),Neut,lab_echo,-0.000932195,-0.012804378,0.009366994,45,0,25,25 outer folds; permutation on outer test rows only,
+mlp_v2,MLP v2 (early stopping tuned in inner CV),CVA,demographics,-0.001163426,-0.006073871,0.000638395,46,0,25,25 outer folds; permutation on outer test rows only,
+mlp_v2,MLP v2 (early stopping tuned in inner CV),Lymph,lab_echo,-0.001201730,-0.008419627,0.006046512,47,0,25,25 outer folds; permutation on outer test rows only,
+mlp_v2,MLP v2 (early stopping tuned in inner CV),EX-Smoker,demographics,-0.001644129,-0.010123119,0.000930233,48,0,25,25 outer folds; permutation on outer test rows only,
+mlp_v2,MLP v2 (early stopping tuned in inner CV),HDL,lab_echo,-0.001673866,-0.009028728,0.004919786,49,0,25,25 outer folds; permutation on outer test rows only,
+mlp_v2,MLP v2 (early stopping tuned in inner CV),Systolic Murmur,symptoms_exam,-0.001971866,-0.009284086,0.001498708,50,0,25,25 outer folds; permutation on outer test rows only,
+mlp_v2,MLP v2 (early stopping tuned in inner CV),VHD,lab_echo,-0.002284182,-0.029876881,0.013062223,51,3,25,25 outer folds; permutation on outer test rows only,
+mlp_v2,MLP v2 (early stopping tuned in inner CV),Edema,symptoms_exam,-0.002349625,-0.012308585,0.005283478,52,0,25,25 outer folds; permutation on outer test rows only,
+mlp_v2,MLP v2 (early stopping tuned in inner CV),LDL,lab_echo,-0.002394755,-0.015491716,0.008800730,53,1,25,25 outer folds; permutation on outer test rows only,
+mlp_v2,MLP v2 (early stopping tuned in inner CV),WBC,lab_echo,-0.002736724,-0.015075239,0.005508021,54,0,25,25 outer folds; permutation on outer test rows only,
+gnb,GaussianNB,Region RWMA,lab_echo,0.088177244,0.025656013,0.154374663,1,25,25,25 outer folds; permutation on outer test rows only,"weak model (AUC 0.82, 71% saturated probabilities): importances explain a poor predictor"
+gnb,GaussianNB,Nonanginal,symptoms_exam,0.028157747,-0.000218878,0.098062430,2,18,25,25 outer folds; permutation on outer test rows only,"weak model (AUC 0.82, 71% saturated probabilities): importances explain a poor predictor"
+gnb,GaussianNB,Q Wave,ecg,0.025517224,-0.000528956,0.066267877,3,19,25,25 outer folds; permutation on outer test rows only,"weak model (AUC 0.82, 71% saturated probabilities): importances explain a poor predictor"
+gnb,GaussianNB,St Elevation,ecg,0.025510080,-0.000591966,0.054804129,4,19,25,25 outer folds; permutation on outer test rows only,"weak model (AUC 0.82, 71% saturated probabilities): importances explain a poor predictor"
+gnb,GaussianNB,Poor R Progression,ecg,0.023520015,-0.004365405,0.074157167,5,14,25,25 outer folds; permutation on outer test rows only,"weak model (AUC 0.82, 71% saturated probabilities): importances explain a poor predictor"
+gnb,GaussianNB,Typical Chest Pain,symptoms_exam,0.019823377,-0.002581768,0.047235142,6,19,25,25 outer folds; permutation on outer test rows only,"weak model (AUC 0.82, 71% saturated probabilities): importances explain a poor predictor"
+gnb,GaussianNB,Airway disease,demographics,0.016098606,-0.001196369,0.074418605,7,11,25,25 outer folds; permutation on outer test rows only,"weak model (AUC 0.82, 71% saturated probabilities): importances explain a poor predictor"
+gnb,GaussianNB,Weak Peripheral Pulse,symptoms_exam,0.013837085,-0.003100775,0.055013058,8,10,25,25 outer folds; permutation on outer test rows only,"weak model (AUC 0.82, 71% saturated probabilities): importances explain a poor predictor"
+gnb,GaussianNB,CRF,demographics,0.013260650,-0.002279982,0.062672139,9,11,25,25 outer folds; permutation on outer test rows only,"weak model (AUC 0.82, 71% saturated probabilities): importances explain a poor predictor"
+gnb,GaussianNB,Age,demographics,0.012980751,-0.006024126,0.055230278,10,8,25,25 outer folds; permutation on outer test rows only,"weak model (AUC 0.82, 71% saturated probabilities): importances explain a poor predictor"
+gnb,GaussianNB,Atypical,symptoms_exam,0.012529730,-0.012197488,0.039483204,11,15,25,25 outer folds; permutation on outer test rows only,"weak model (AUC 0.82, 71% saturated probabilities): importances explain a poor predictor"
+gnb,GaussianNB,Diastolic Murmur,symptoms_exam,0.008419544,-0.016677307,0.050779754,12,7,25,25 outer folds; permutation on outer test rows only,"weak model (AUC 0.82, 71% saturated probabilities): importances explain a poor predictor"
+gnb,GaussianNB,FBS,lab_echo,0.007933107,-0.018133455,0.050788874,13,5,25,25 outer folds; permutation on outer test rows only,"weak model (AUC 0.82, 71% saturated probabilities): importances explain a poor predictor"
+gnb,GaussianNB,CVA,demographics,0.007069491,-0.001954981,0.044186047,14,5,25,25 outer folds; permutation on outer test rows only,"weak model (AUC 0.82, 71% saturated probabilities): importances explain a poor predictor"
+gnb,GaussianNB,TG,lab_echo,0.006608271,-0.014053808,0.032047424,15,5,25,25 outer folds; permutation on outer test rows only,"weak model (AUC 0.82, 71% saturated probabilities): importances explain a poor predictor"
+gnb,GaussianNB,Tinversion,ecg,0.005419807,-0.009472564,0.014987080,16,7,25,25 outer folds; permutation on outer test rows only,"weak model (AUC 0.82, 71% saturated probabilities): importances explain a poor predictor"
+gnb,GaussianNB,LowTH Ang,symptoms_exam,0.004678688,0.000000000,0.030006218,17,6,25,25 outer folds; permutation on outer test rows only,"weak model (AUC 0.82, 71% saturated probabilities): importances explain a poor predictor"
+gnb,GaussianNB,HTN,demographics,0.003813069,-0.002326825,0.012351421,18,2,25,25 outer folds; permutation on outer test rows only,"weak model (AUC 0.82, 71% saturated probabilities): importances explain a poor predictor"
+gnb,GaussianNB,DM,demographics,0.003594578,-0.004322845,0.012366621,19,2,25,25 outer folds; permutation on outer test rows only,"weak model (AUC 0.82, 71% saturated probabilities): importances explain a poor predictor"
+gnb,GaussianNB,ESR,lab_echo,0.003379071,-0.008755130,0.019930081,20,3,25,25 outer folds; permutation on outer test rows only,"weak model (AUC 0.82, 71% saturated probabilities): importances explain a poor predictor"
+gnb,GaussianNB,BP,symptoms_exam,0.003113764,-0.005034200,0.015588995,21,3,25,25 outer folds; permutation on outer test rows only,"weak model (AUC 0.82, 71% saturated probabilities): importances explain a poor predictor"
+gnb,GaussianNB,PLT,lab_echo,0.002912269,-0.001677652,0.009958960,22,4,25,25 outer folds; permutation on outer test rows only,"weak model (AUC 0.82, 71% saturated probabilities): importances explain a poor predictor"
+gnb,GaussianNB,PR,symptoms_exam,0.002509997,-0.003027816,0.012080311,23,3,25,25 outer folds; permutation on outer test rows only,"weak model (AUC 0.82, 71% saturated probabilities): importances explain a poor predictor"
+gnb,GaussianNB,CR,lab_echo,0.002080255,-0.003529412,0.008578811,24,1,25,25 outer folds; permutation on outer test rows only,"weak model (AUC 0.82, 71% saturated probabilities): importances explain a poor predictor"
+gnb,GaussianNB,Dyspnea,symptoms_exam,0.002070942,-0.007077063,0.011162791,25,4,25,25 outer folds; permutation on outer test rows only,"weak model (AUC 0.82, 71% saturated probabilities): importances explain a poor predictor"
+gnb,GaussianNB,K,lab_echo,0.002024292,-0.001498708,0.008113695,26,1,25,25 outer folds; permutation on outer test rows only,"weak model (AUC 0.82, 71% saturated probabilities): importances explain a poor predictor"
+gnb,GaussianNB,St Depression,ecg,0.001986127,-0.004103967,0.007770178,27,2,25,25 outer folds; permutation on outer test rows only,"weak model (AUC 0.82, 71% saturated probabilities): importances explain a poor predictor"
+gnb,GaussianNB,Lung rales,symptoms_exam,0.001882629,-0.024812282,0.035148199,28,3,25,25 outer folds; permutation on outer test rows only,"weak model (AUC 0.82, 71% saturated probabilities): importances explain a poor predictor"
+gnb,GaussianNB,HDL,lab_echo,0.001122331,-0.001960784,0.006621067,29,1,25,25 outer folds; permutation on outer test rows only,"weak model (AUC 0.82, 71% saturated probabilities): importances explain a poor predictor"
+gnb,GaussianNB,Edema,symptoms_exam,0.001060965,-0.007010322,0.011085271,30,1,25,25 outer folds; permutation on outer test rows only,"weak model (AUC 0.82, 71% saturated probabilities): importances explain a poor predictor"
+gnb,GaussianNB,BMI,demographics,0.000865785,-0.004322845,0.006365709,31,1,25,25 outer folds; permutation on outer test rows only,"weak model (AUC 0.82, 71% saturated probabilities): importances explain a poor predictor"
+gnb,GaussianNB,Sex,demographics,0.000818859,-0.003258025,0.004900441,32,1,25,25 outer folds; permutation on outer test rows only,"weak model (AUC 0.82, 71% saturated probabilities): importances explain a poor predictor"
+gnb,GaussianNB,Current Smoker,demographics,0.000730479,-0.001751026,0.004924761,33,0,25,25 outer folds; permutation on outer test rows only,"weak model (AUC 0.82, 71% saturated probabilities): importances explain a poor predictor"
+gnb,GaussianNB,FH,demographics,0.000715970,-0.002526220,0.003848609,34,0,25,25 outer folds; permutation on outer test rows only,"weak model (AUC 0.82, 71% saturated probabilities): importances explain a poor predictor"
+gnb,GaussianNB,DLP,demographics,0.000677472,-0.001276790,0.004487004,35,1,25,25 outer folds; permutation on outer test rows only,"weak model (AUC 0.82, 71% saturated probabilities): importances explain a poor predictor"
+gnb,GaussianNB,BUN,lab_echo,0.000624743,-0.009548564,0.011180201,36,2,25,25 outer folds; permutation on outer test rows only,"weak model (AUC 0.82, 71% saturated probabilities): importances explain a poor predictor"
+gnb,GaussianNB,Function Class,symptoms_exam,0.000342550,-0.004974506,0.005088919,37,0,25,25 outer folds; permutation on outer test rows only,"weak model (AUC 0.82, 71% saturated probabilities): importances explain a poor predictor"
+gnb,GaussianNB,Lymph,lab_echo,0.000215092,-0.003556772,0.003727010,38,0,25,25 outer folds; permutation on outer test rows only,"weak model (AUC 0.82, 71% saturated probabilities): importances explain a poor predictor"
+gnb,GaussianNB,Neut,lab_echo,0.000212190,-0.003283174,0.004094847,39,1,25,25 outer folds; permutation on outer test rows only,"weak model (AUC 0.82, 71% saturated probabilities): importances explain a poor predictor"
+gnb,GaussianNB,Obesity,demographics,0.000158023,-0.004651163,0.004268126,40,0,25,25 outer folds; permutation on outer test rows only,"weak model (AUC 0.82, 71% saturated probabilities): importances explain a poor predictor"
+gnb,GaussianNB,Length,demographics,0.000127209,-0.003691083,0.002635659,41,0,25,25 outer folds; permutation on outer test rows only,"weak model (AUC 0.82, 71% saturated probabilities): importances explain a poor predictor"
+gnb,GaussianNB,WBC,lab_echo,0.000124832,-0.009186807,0.006997333,42,0,25,25 outer folds; permutation on outer test rows only,"weak model (AUC 0.82, 71% saturated probabilities): importances explain a poor predictor"
+gnb,GaussianNB,HB,lab_echo,0.000069533,-0.003565891,0.002760298,43,0,25,25 outer folds; permutation on outer test rows only,"weak model (AUC 0.82, 71% saturated probabilities): importances explain a poor predictor"
+gnb,GaussianNB,CHF,demographics,0.000000000,0.000000000,0.000000000,44,0,25,25 outer folds; permutation on outer test rows only,"weak model (AUC 0.82, 71% saturated probabilities): importances explain a poor predictor"
+gnb,GaussianNB,VHD,lab_echo,-0.000043181,-0.020647515,0.019946524,45,3,25,25 outer folds; permutation on outer test rows only,"weak model (AUC 0.82, 71% saturated probabilities): importances explain a poor predictor"
+gnb,GaussianNB,Systolic Murmur,symptoms_exam,-0.000132322,-0.005107159,0.002334701,46,0,25,25 outer folds; permutation on outer test rows only,"weak model (AUC 0.82, 71% saturated probabilities): importances explain a poor predictor"
+gnb,GaussianNB,Weight,demographics,-0.000469621,-0.005982672,0.003337893,47,0,25,25 outer folds; permutation on outer test rows only,"weak model (AUC 0.82, 71% saturated probabilities): importances explain a poor predictor"
+gnb,GaussianNB,Na,lab_echo,-0.000780362,-0.006095428,0.003958048,48,0,25,25 outer folds; permutation on outer test rows only,"weak model (AUC 0.82, 71% saturated probabilities): importances explain a poor predictor"
+gnb,GaussianNB,EX-Smoker,demographics,-0.000839227,-0.011983584,0.006073871,49,0,25,25 outer folds; permutation on outer test rows only,"weak model (AUC 0.82, 71% saturated probabilities): importances explain a poor predictor"
+gnb,GaussianNB,BBB,ecg,-0.001716232,-0.029658003,0.011773826,50,3,25,25 outer folds; permutation on outer test rows only,"weak model (AUC 0.82, 71% saturated probabilities): importances explain a poor predictor"
+gnb,GaussianNB,EF-TTE,lab_echo,-0.001748235,-0.024464619,0.008785530,51,2,25,25 outer folds; permutation on outer test rows only,"weak model (AUC 0.82, 71% saturated probabilities): importances explain a poor predictor"
+gnb,GaussianNB,LDL,lab_echo,-0.001878125,-0.015601155,0.001422709,52,0,25,25 outer folds; permutation on outer test rows only,"weak model (AUC 0.82, 71% saturated probabilities): importances explain a poor predictor"
+gnb,GaussianNB,Thyroid Disease,demographics,-0.003372881,-0.039179207,0.014618414,53,2,25,25 outer folds; permutation on outer test rows only,"weak model (AUC 0.82, 71% saturated probabilities): importances explain a poor predictor"
+gnb,GaussianNB,LVH,ecg,-0.004498473,-0.035883873,0.005812434,54,0,25,25 outer folds; permutation on outer test rows only,"weak model (AUC 0.82, 71% saturated probabilities): importances explain a poor predictor"

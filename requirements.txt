@@ -18,3 +18,8 @@ lightgbm
 fastapi
 uvicorn
 httpx
+# Stage 6g research-only models
+interpret
+# Optional, off by default (enable with --with-catboost / --with-tabpfn):
+# catboost
+# tabpfn

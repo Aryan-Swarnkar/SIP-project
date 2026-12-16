@@ -1,0 +1,13 @@
+Stage 6g research-only models
+captured_at: 2026-12-16T15:16:03+05:30
+python: 3.11.15 (C:\Users\swarn\Desktop\CARP\.venv\Scripts\python.exe)
+platform: Windows-10-10.0.26200-SP0
+
+packages:
+  scikit-learn: 1.9.1
+  interpret: 0.7.8
+  interpret-core: 0.7.8
+  numpy: 2.4.6
+  pandas: 3.1.2
+  catboost: not used (optional, --with-catboost off)
+  tabpfn: not used (optional, --with-tabpfn off)

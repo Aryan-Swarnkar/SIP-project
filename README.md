@@ -1,10 +1,12 @@
 # CARP - Trustworthy Multi-Domain Cardiac Risk Prediction
 
-Implementation of the research brief in `BRIEF.md`, currently through **Stage 5b**:
+Implementation of the research brief in `BRIEF.md`, currently through **Stage 6g**:
 Stage 1 setup and audit, Stage 2 nested-CV domain ablation, Stage 3 leakage audit,
 Stage 4 cross-hospital testing with recalibration, Stage 5a shared-feature
-direction checks, calibrated risk tiers, and split-conformal uncertainty, and
-Stage 5b SHAP explanations with fold-stability checks.
+direction checks, calibrated risk tiers and split-conformal uncertainty,
+Stage 5b SHAP explanations with fold-stability checks, and Stage 6g additional
+Set-D model families with nested CV, paired comparisons, calibration diagnostics
+and permutation importance.
 
 Main cohort: Z-Alizadeh Sani extension (UCI 411). External cohort: Heart Disease,
 four sites (UCI 45). Task: CAD diagnosis, defined as >=50% angiographic narrowing.
@@ -15,9 +17,9 @@ four sites (UCI 45). Task: CAD diagnosis, defined as >=50% angiographic narrowin
 data/raw/            # untouched downloads (never edited)
 data/processed/      # cleaned modelling tables
 notebooks/           # exploratory work (stages 2+)
-src/                 # data.py, audit.py, versions.py, run_stage1.py, cv.py, stage2.py, stage3.py, shared.py, stage4.py, stage5a.py, stage5b.py
+src/                 # data.py, audit.py, versions.py, run_stage1.py, cv.py, stage2.py, stage3.py, shared.py, stage4.py, stage5a.py, stage5b.py, stage6g.py
 configs/             # feature_groups.yaml, tiers.yaml
-reports/             # audit.md, versions.txt, stage2_*, stage3_*, stage4_*, stage5_*, stage5b_*, shap_examples.csv, shared_features.md, shared_feature_direction.csv
+reports/             # audit.md, versions.txt, stage2_*, stage3_*, stage4_*, stage5_*, stage5b_*, stage6g_*, shap_examples.csv, shared_features.md, shared_feature_direction.csv
 reports/figures/     # figures (stages 2+)
 requirements.txt
 README.md
@@ -723,6 +725,235 @@ percentile intervals describe fold-to-fold variation rather than sampling
 uncertainty. RandomForest `TreeExplainer` assumes feature independence, and the
 interventional values can differ from conditional explanations when predictors
 are correlated.
+
+<!-- STAGE6G_START -->
+## Stage 6g - Additional model families (Set D, nested CV)
+
+Run: `.venv/Scripts/python.exe -m src.stage6g` (helpers: `--reports-only`, `--importance-only`, `--write-readme`).
+
+### Protocol
+
+- Feature set: Set D across all four domains; 54 effective features after the in-pipeline `Exertional CP` drop (one-hot columns are aggregated back to the original features for importance). The pooled OOF table has 1515 rows per model (303 unique patients), 1080 event rows and 435 normal rows; prevalence is 0.712871.
+- Outer CV: the same 5x5 repeated stratified splits (25 outer folds, seed 42); inner 3-fold `StratifiedKFold(shuffle=True, random_state=42)` with `GridSearchCV(scoring="roc_auc")` on outer training rows only. Drop-constant, sex-typo fix, imputation, one-hot encoding and scaling (for kNN, MLP and Elastic-net) all live inside the sklearn Pipeline; `n_jobs=1`.
+- Models (12 total): LogReg (`logreg`); RandomForest (`random_forest`); XGBoost (`xgboost`); SVM (RBF) (`svm`); LightGBM (`lightgbm`); Four-domain stack (`stack`); kNN (`knn`); GaussianNB (`gnb`); MLP spec v1 (early_stopping=True fixed) (`mlp`); MLP v2 (early stopping tuned in inner CV) (`mlp_v2`); Elastic-net LogReg (`elasticnet`); EBM (`ebm`).
+- Model selection note: mlp_v2 was added after seeing mlp v1, and both are reported side by side: `MLP spec v1 (early_stopping=True fixed)` and `MLP v2 (early stopping tuned in inner CV)`.
+- Tuning note: inner CV tuned on ROC-AUC, so calibration quality was not optimised; Brier and calibration tables are descriptive, and the paired Brier comparisons are labelled secondary, exploratory (pre-declared).
+- Comparison protocol: paired differences use shared patient bootstrap draws (1,000-draw percentile CIs; 10,000-draw p-values with floor 2/(n+1) = 0.0002, displayed as `< 0.0002 (floor 2/(n+1))`). Holm adjustment is applied separately within each comparison table. No model is named a winner when a paired-difference interval contains zero.
+
+### Pooled out-of-fold performance
+
+| model | ROC-AUC [95% CI] | PR-AUC [95% CI] | Accuracy | Recall | Specificity | F1 | Brier [95% CI] |
+|---|---|---|---|---|---|---|---|
+| LogReg | 0.918 [0.885, 0.947] | 0.963 [0.941, 0.979] | 0.836 | 0.949 | 0.556 | 0.892 | 0.113 [0.097, 0.131] |
+| RandomForest | 0.914 [0.879, 0.945] | 0.960 [0.937, 0.978] | 0.856 | 0.944 | 0.637 | 0.903 | 0.115 [0.099, 0.133] |
+| XGBoost | 0.899 [0.860, 0.936] | 0.951 [0.923, 0.974] | 0.862 | 0.920 | 0.717 | 0.905 | 0.108 [0.083, 0.132] |
+| SVM (RBF) | 0.921 [0.887, 0.950] | 0.965 [0.944, 0.981] | 0.863 | 0.911 | 0.743 | 0.904 | 0.100 [0.078, 0.123] |
+| LightGBM | 0.901 [0.862, 0.935] | 0.951 [0.923, 0.973] | 0.861 | 0.919 | 0.717 | 0.904 | 0.115 [0.087, 0.144] |
+| Four-domain stack | 0.906 [0.872, 0.936] | 0.958 [0.936, 0.975] | 0.839 | 0.940 | 0.589 | 0.893 | 0.116 [0.098, 0.134] |
+| kNN | 0.895 [0.857, 0.929] | 0.955 [0.934, 0.973] | 0.848 | 0.914 | 0.683 | 0.895 | 0.128 [0.112, 0.144] |
+| GaussianNB | 0.821 [0.774, 0.864] | 0.907 [0.868, 0.941] | 0.720 | 0.664 | 0.860 | 0.772 | 0.253 [0.212, 0.294] |
+| MLP spec v1 (early_stopping=True fixed) | 0.668 [0.622, 0.714] | 0.826 [0.775, 0.871] | 0.717 | 0.905 | 0.253 | 0.820 | 0.194 [0.180, 0.210] |
+| MLP v2 (early stopping tuned in inner CV) | 0.913 [0.878, 0.940] | 0.962 [0.940, 0.978] | 0.846 | 0.896 | 0.722 | 0.893 | 0.124 [0.097, 0.155] |
+| Elastic-net LogReg | 0.929 [0.898, 0.954] | 0.970 [0.952, 0.984] | 0.869 | 0.932 | 0.713 | 0.910 | 0.098 [0.081, 0.117] |
+| EBM | 0.912 [0.878, 0.941] | 0.960 [0.940, 0.977] | 0.866 | 0.927 | 0.715 | 0.908 | 0.103 [0.080, 0.126] |
+
+Highest point-estimate ROC-AUC is Elastic-net LogReg at 0.929 [0.898, 0.954], but ranking by point estimate alone is not a comparison; see the paired table below.
+
+### Paired AUC comparisons vs LogReg
+
+Each difference is model minus LogReg on identical outer folds. Raw p is shown with the exact floor wording; the Holm column is adjusted across this table only, and the Nadeau-Bengio p is included for reference.
+
+| model | AUC difference [95% CI] | p (raw) | Holm p | Nadeau-Bengio p | verdict after Holm |
+|---|---|---|---|---|---|
+| RandomForest | -0.004 [-0.023, 0.014] | 0.6153 | 1 | 0.1027 | no clear difference |
+| XGBoost | -0.019 [-0.038, 0.000] | 0.07179 | 0.5025 | 0.01481 | no clear difference |
+| SVM (RBF) | 0.003 [-0.007, 0.012] | 0.5741 | 1 | 0.1193 | no clear difference |
+| LightGBM | -0.017 [-0.041, 0.003] | 0.1358 | 0.6789 | 0.01511 | no clear difference |
+| Four-domain stack | -0.012 [-0.026, 0.000] | 0.07759 | 0.5025 | 0.007738 | no clear difference |
+| kNN | -0.023 [-0.041, -0.006] | 0.006799 | 0.06119 | 4.961e-06 | no clear difference |
+| GaussianNB | -0.097 [-0.141, -0.057] | 0.0002 | 0.0022 | 8.835e-06 | lower than LogReg |
+| MLP spec v1 (early_stopping=True fixed) | -0.250 [-0.296, -0.205] | 0.0002 | 0.0022 | 1.7e-08 | lower than LogReg |
+| MLP v2 (early stopping tuned in inner CV) | -0.006 [-0.020, 0.008] | 0.4222 | 1 | 0.09131 | no clear difference |
+| Elastic-net LogReg | 0.011 [-0.001, 0.022] | 0.05399 | 0.432 | 0.6463 | no clear difference |
+| EBM | -0.006 [-0.025, 0.010] | 0.487 | 1 | 0.06126 | no clear difference |
+
+Against LogReg, 3 of 11 raw paired AUC CIs exclude zero and 2 remain clear after Holm adjustment.
+
+- GaussianNB: lower than LogReg (difference -0.097 [-0.141, -0.057], Holm p 0.0022).
+- MLP spec v1 (early_stopping=True fixed): lower than LogReg (difference -0.250 [-0.296, -0.205], Holm p 0.0022).
+
+### Exploratory all-pairs comparisons
+
+Across the 66 pairwise AUC comparisons over all 12 models, 22 survive Holm adjustment at 0.05. This table is exploratory, not confirmatory.
+
+Top-3 by point-estimate AUC (Elastic-net LogReg, SVM (RBF), LogReg) round robin:
+
+| pair | difference [95% CI] | Holm p | verdict after Holm |
+|---|---|---|---|
+| LogReg minus SVM (RBF) | -0.003 [-0.012, 0.007] | 1 | no clear difference |
+| LogReg minus Elastic-net LogReg | -0.011 [-0.022, 0.001] | 1 | no clear difference |
+| SVM (RBF) minus Elastic-net LogReg | -0.008 [-0.021, 0.004] | 1 | no clear difference |
+
+None of the top-3 point-estimate round-robin pairs is clear after Holm adjustment; point-estimate ordering is not a comparison.
+
+### Brier comparisons (secondary, exploratory)
+
+Status in the CSV: `secondary, exploratory (pre-declared)`. Negative differences favor the model. No-skill Brier = prevalence * (1 - prevalence) = 0.712871 * (1 - 0.712871) = 0.204686.
+
+| model | Brier [95% CI] | difference vs LogReg [95% CI] | p (raw) | Holm p | verdict after Holm |
+|---|---|---|---|---|---|
+| RandomForest | 0.115 [0.099, 0.133] | 0.002 [-0.005, 0.009] | 0.5969 | 1 | no clear difference |
+| XGBoost | 0.108 [0.083, 0.132] | -0.006 [-0.021, 0.010] | 0.4634 | 1 | no clear difference |
+| SVM (RBF) | 0.100 [0.078, 0.123] | -0.013 [-0.025, -0.002] | 0.0342 | 0.2394 | no clear difference |
+| LightGBM | 0.115 [0.087, 0.144] | 0.001 [-0.017, 0.020] | 0.9015 | 1 | no clear difference |
+| Four-domain stack | 0.116 [0.098, 0.134] | 0.002 [-0.003, 0.008] | 0.4794 | 1 | no clear difference |
+| kNN | 0.128 [0.112, 0.144] | 0.015 [0.006, 0.023] | 0.0002 | 0.0022 | higher Brier than LogReg |
+| GaussianNB | 0.253 [0.212, 0.294] | 0.140 [0.098, 0.179] | 0.0002 | 0.0022 | higher Brier than LogReg |
+| MLP spec v1 (early_stopping=True fixed) | 0.194 [0.180, 0.210] | 0.081 [0.067, 0.094] | 0.0002 | 0.0022 | higher Brier than LogReg |
+| MLP v2 (early stopping tuned in inner CV) | 0.124 [0.097, 0.155] | 0.011 [-0.007, 0.030] | 0.2768 | 1 | no clear difference |
+| Elastic-net LogReg | 0.098 [0.081, 0.117] | -0.015 [-0.022, -0.009] | 0.0002 | 0.0022 | lower Brier than LogReg |
+| EBM | 0.103 [0.080, 0.126] | -0.011 [-0.023, 0.002] | 0.1182 | 0.7091 | no clear difference |
+
+Brier vs LogReg: 5 of 11 raw CIs exclude zero and 4 remain clear after Holm adjustment.
+
+### Calibration (descriptive)
+
+Brier, calibration slope/intercept, 10-bin ECE and saturation rate use pooled OOF probabilities. Saturation rate is the share of OOF probabilities below 0.01 or above 0.99. Calibration was not an inner-CV objective; these columns and the reliability bins are descriptive.
+
+| model | Brier [95% CI] | slope | intercept | ECE 10-bin [95% CI] | saturation rate |
+|---|---|---|---|---|---|
+| LogReg | 0.113 [0.097, 0.131] | 1.864 | -0.542 | 0.101 [0.080, 0.137] | 0.053 |
+| RandomForest | 0.115 [0.099, 0.133] | 2.000 | -0.507 | 0.107 [0.080, 0.139] | 0.000 |
+| XGBoost | 0.108 [0.083, 0.132] | 0.673 | 0.037 | 0.043 [0.029, 0.080] | 0.291 |
+| SVM (RBF) | 0.100 [0.078, 0.123] | 0.958 | 0.207 | 0.038 [0.030, 0.072] | 0.057 |
+| LightGBM | 0.115 [0.087, 0.144] | 0.398 | 0.064 | 0.088 [0.060, 0.123] | 0.581 |
+| Four-domain stack | 0.116 [0.098, 0.134] | 1.707 | -0.404 | 0.076 [0.057, 0.110] | 0.000 |
+| kNN | 0.128 [0.112, 0.144] | 1.972 | 0.014 | 0.114 [0.083, 0.149] | 0.018 |
+| GaussianNB | 0.253 [0.212, 0.294] | 0.141 | 1.206 | 0.255 [0.212, 0.298] | 0.708 |
+| MLP spec v1 (early_stopping=True fixed) | 0.194 [0.180, 0.210] | 1.022 | 0.336 | 0.070 [0.037, 0.119] | 0.000 |
+| MLP v2 (early stopping tuned in inner CV) | 0.124 [0.097, 0.155] | 0.364 | 0.181 | 0.103 [0.077, 0.139] | 0.626 |
+| Elastic-net LogReg | 0.098 [0.081, 0.117] | 1.509 | -0.219 | 0.062 [0.044, 0.094] | 0.050 |
+| EBM | 0.103 [0.080, 0.126] | 0.863 | -0.043 | 0.031 [0.023, 0.063] | 0.208 |
+
+Figures: `figures/stage6g_calibration.png` (reliability curves with the no-skill Brier reference) and `figures/stage6g_auc_forest.png` (point-estimate AUCs with 95% CIs).
+
+### Permutation importance (outer folds)
+
+Models: 5 (Elastic-net LogReg, kNN, SVM (RBF), MLP v2 (early stopping tuned in inner CV), GaussianNB). On each outer fold, the tuned model is fitted on outer training rows only and `sklearn.inspection.permutation_importance` scores outer test rows with `scoring="roc_auc"`, `n_repeats=5`, `random_state=42` and `n_jobs=1`. One-hot column decreases are summed back to the 54 original features. Values are mean ROC-AUC decrease; intervals are 2.5-97.5 percentiles across the 25 folds; rank 1 is largest mean AUC decrease; top-10 folds counts folds where the feature is in that fold's top 10.
+
+Top 5 features per model:
+
+| model | rank | feature | domain | mean AUC decrease [fold interval] | top-10 folds |
+|---|---|---|---|---|---|
+| Elastic-net LogReg | 1 | Typical Chest Pain | symptoms_exam | 0.1377 [0.0804, 0.1802] | 25 |
+| Elastic-net LogReg | 2 | Age | demographics | 0.0365 [0.0050, 0.0574] | 24 |
+| Elastic-net LogReg | 3 | Region RWMA | lab_echo | 0.0274 [0.0085, 0.0466] | 25 |
+| Elastic-net LogReg | 4 | Tinversion | ecg | 0.0128 [-0.0067, 0.0301] | 21 |
+| Elastic-net LogReg | 5 | DM | demographics | 0.0111 [-0.0073, 0.0258] | 22 |
+| kNN | 1 | Typical Chest Pain | symptoms_exam | 0.0952 [0.0516, 0.1418] | 25 |
+| kNN | 2 | Age | demographics | 0.0238 [-0.0038, 0.0703] | 19 |
+| kNN | 3 | Region RWMA | lab_echo | 0.0128 [-0.0037, 0.0257] | 21 |
+| kNN | 4 | Current Smoker | demographics | 0.0071 [-0.0076, 0.0250] | 12 |
+| kNN | 5 | Tinversion | ecg | 0.0068 [-0.0078, 0.0319] | 11 |
+| SVM (RBF) | 1 | Typical Chest Pain | symptoms_exam | 0.0819 [0.0203, 0.1256] | 25 |
+| SVM (RBF) | 2 | Age | demographics | 0.0289 [0.0007, 0.0516] | 23 |
+| SVM (RBF) | 3 | Region RWMA | lab_echo | 0.0090 [-0.0019, 0.0215] | 18 |
+| SVM (RBF) | 4 | HTN | demographics | 0.0090 [0.0018, 0.0188] | 21 |
+| SVM (RBF) | 5 | Tinversion | ecg | 0.0086 [-0.0045, 0.0233] | 18 |
+| MLP v2 (early stopping tuned in inner CV) | 1 | Typical Chest Pain | symptoms_exam | 0.0797 [0.0246, 0.1356] | 25 |
+| MLP v2 (early stopping tuned in inner CV) | 2 | Age | demographics | 0.0361 [0.0026, 0.0750] | 22 |
+| MLP v2 (early stopping tuned in inner CV) | 3 | Region RWMA | lab_echo | 0.0243 [0.0056, 0.0521] | 24 |
+| MLP v2 (early stopping tuned in inner CV) | 4 | DM | demographics | 0.0135 [-0.0040, 0.0318] | 17 |
+| MLP v2 (early stopping tuned in inner CV) | 5 | HTN | demographics | 0.0130 [-0.0054, 0.0285] | 18 |
+| GaussianNB | 1 | Region RWMA | lab_echo | 0.0882 [0.0257, 0.1544] | 25 |
+| GaussianNB | 2 | Nonanginal | symptoms_exam | 0.0282 [-0.0002, 0.0981] | 18 |
+| GaussianNB | 3 | Q Wave | ecg | 0.0255 [-0.0005, 0.0663] | 19 |
+| GaussianNB | 4 | St Elevation | ecg | 0.0255 [-0.0006, 0.0548] | 19 |
+| GaussianNB | 5 | Poor R Progression | ecg | 0.0235 [-0.0044, 0.0742] | 14 |
+
+- **GaussianNB quality note:** weak model (AUC 0.82, 71% saturated probabilities): importances explain a poor predictor
+
+Full 54-feature tables are in `reports/stage6g_permutation_importance.csv`.
+
+### Importance agreement with Stage 5b SHAP
+
+Spearman correlation between each model's permutation importance rank (1 = largest mean AUC decrease) and Stage 5b SHAP `rank_overall` from `reports/stage5b_shap_stability.csv` (1 = largest mean |SHAP|). This is a descriptive rank-agreement check, not a comparison of model performance.
+
+| model | SHAP reference | Spearman | features | quality note |
+|---|---|---|---|---|
+| Elastic-net LogReg | LogReg | 0.709 | 54 |  |
+| Elastic-net LogReg | RandomForest | 0.515 | 54 |  |
+| kNN | LogReg | 0.376 | 54 |  |
+| kNN | RandomForest | 0.244 | 54 |  |
+| SVM (RBF) | LogReg | 0.474 | 54 |  |
+| SVM (RBF) | RandomForest | 0.225 | 54 |  |
+| MLP v2 (early stopping tuned in inner CV) | LogReg | 0.730 | 54 |  |
+| MLP v2 (early stopping tuned in inner CV) | RandomForest | 0.548 | 54 |  |
+| GaussianNB | LogReg | 0.257 | 54 | weak model (AUC 0.82, 71% saturated probabilities): importances explain a poor predictor |
+| GaussianNB | RandomForest | 0.161 | 54 | weak model (AUC 0.82, 71% saturated probabilities): importances explain a poor predictor |
+
+### EBM global term importances (single fit, not per-fold)
+
+One full-data fit on all 303 Set-D rows with `ExplainableBoostingClassifier` and `interactions=0; learning_rate=0.01; outer_bags=4; max_rounds=300; random_state=42; n_jobs=1`; there are no per-fold refits. `fit_scope` is `single fit, not per-fold`. Values are exact global term importances (`avg_weight`) with one-hot terms summed back to the original features. This is a descriptive faithfulness reference, not an out-of-fold performance estimate.
+
+| rank | feature | domain | importance |
+|---|---|---|---|
+| 1 | Typical Chest Pain | symptoms_exam | 0.6573 |
+| 2 | Atypical | symptoms_exam | 0.4886 |
+| 3 | Region RWMA | lab_echo | 0.3495 |
+| 4 | Age | demographics | 0.3088 |
+| 5 | DM | demographics | 0.2553 |
+| 6 | EF-TTE | lab_echo | 0.2459 |
+| 7 | HTN | demographics | 0.2351 |
+| 8 | TG | lab_echo | 0.2342 |
+| 9 | Dyspnea | symptoms_exam | 0.2288 |
+| 10 | Tinversion | ecg | 0.2063 |
+
+### Outputs
+
+| file | contents |
+|---|---|
+| `reports/stage6g_oof.csv` | 18180 OOF rows (12 models x 1515) |
+| `reports/stage6g_oof_<model>.csv` | per-model checkpoints; both MLP specs retained (`stage6g_oof_mlp.csv` untouched and `stage6g_oof_mlp_v2.csv`) |
+| `reports/stage6g_models.csv` | 12 model metric rows with CIs |
+| `reports/stage6g_fold_metrics.csv` | 300 fold metric rows |
+| `reports/stage6g_paired.csv` | 11 AUC comparisons vs LogReg with Holm |
+| `reports/stage6g_paired_all_pairs.csv` | 66 exploratory all-pairs AUC rows |
+| `reports/stage6g_paired_brier.csv` | 11 paired Brier comparisons vs LogReg (secondary, exploratory) |
+| `reports/stage6g_calibration.csv` | 12 calibration summary rows |
+| `reports/stage6g_reliability.csv` | 118 reliability-bin rows |
+| `reports/stage6g_permutation_importance.csv` | 270 permutation-importance rows |
+| `reports/stage6g_importance_agreement.csv` | 10 Spearman agreement rows |
+| `reports/stage6g_ebm_global_importance.csv` | 54 EBM global term rows (single fit, not per-fold) |
+| `figures/stage6g_calibration.png` | calibration/reliability figure |
+| `figures/stage6g_auc_forest.png` | ROC-AUC forest figure |
+| `reports/stage6g_versions.txt` | resolved dependency versions for Stage 6g |
+
+### Verification
+
+- `check_data_hashes()` runs at the start of `main()`; seed is 42 throughout and `n_jobs=1`.
+- OOF table: 12 x 1515 = 18180 rows, 303 unique patients, finite probabilities in [0, 1]; 25 folds per model give 300 fold rows.
+- Paired tables carry 1,000 CI draws and 10,000 p-value draws in every row; raw p-values at the floor are shown as `< 0.0002 (floor 2/(n+1))`.
+- Importance: 270 rows (5 models x 54 features), 10 agreement rows, and 54 EBM global term rows with `fit_scope = single fit, not per-fold`.
+- `tests/test_stage6g.py` recomputes metrics, paired/Holm values, calibration, importance agreement and EBM outputs from the CSVs, and checks LeakGuard plus same-seed determinism.
+
+### 5-line plain-English summary
+
+1. The highest point-estimate ROC-AUC is Elastic-net LogReg (0.929 [0.898, 0.954]), but ranking by point estimate alone is not a comparison.
+2. Against LogReg, 3 of 11 raw paired AUC CIs exclude zero and 2 remain clear after Holm adjustment (the clear results are listed above); no other model is declared different when the interval contains zero.
+3. Across all 66 exploratory pairwise comparisons, 22 survive Holm adjustment; the top-3 point-estimate round robin has no clear pair after Holm, so point-estimate ordering is not a decisive comparison.
+4. Secondary paired Brier comparisons (secondary, exploratory (pre-declared)) have 4 clear models after Holm, and the no-skill Brier reference from OOF prevalence is 0.204686.
+5. mlp_v2 was added after seeing mlp v1 and both are reported; inner CV tuned on ROC-AUC so calibration was not optimised, importance is descriptive (GaussianNB's importances explain a weak predictor), and the EBM term table is a single fit, not per-fold.
+
+### Limitations
+
+- The cohort has 303 patients and only 1515 repeated outer-test rows; the 25 folds reuse the same patients, so fold percentiles and paired intervals describe fold-to-fold variation rather than a new external sample. External validation is still required.
+- Brier, calibration slope/intercept, ECE and saturation rate were not tuned; their comparisons are secondary/exploratory. Inner CV selected hyperparameters on ROC-AUC.
+- Permutation importance is computed on encoded columns and summed back to original features: correlated features can share credit, and summing one-hot decreases can mask opposite category effects. It is a predictive attribution, not a causal effect.
+- The GaussianNB rows are flagged as a weak model: high AUC rank agreement with SHAP does not make its probabilities reliable (saturation is high).
+- EBM global term importances come from one full-data fit (single fit, not per-fold) and are a descriptive faithfulness reference only; they are not out-of-fold performance evidence.
+- mlp_v2 was added after seeing mlp v1; both specifications are reported to keep the post-hoc sensitivity check transparent, and no model is named a winner where a paired interval contains zero.
+<!-- STAGE6G_END -->
 
 ## Reproducibility
 
