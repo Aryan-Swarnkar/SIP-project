@@ -176,7 +176,7 @@ def summarise_deletion(raw: pd.DataFrame) -> pd.DataFrame:
                 {
                     "model": model,
                     "k": int(k),
-                    "strategy": strategy.replace("_auc_mean", "").replace("_auc", ""),
+                    "strategy": strategy.replace("_k_auc_mean", "").replace("_k_auc", ""),
                     "mean_auc": float(np.mean(values)),
                     "ci_low": float(low),
                     "ci_high": float(high),

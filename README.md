@@ -1,12 +1,17 @@
 # CARP - Trustworthy Multi-Domain Cardiac Risk Prediction
 
-Implementation of the research brief in `BRIEF.md`, currently through **Stage 6g**:
-Stage 1 setup and audit, Stage 2 nested-CV domain ablation, Stage 3 leakage audit,
-Stage 4 cross-hospital testing with recalibration, Stage 5a shared-feature
-direction checks, calibrated risk tiers and split-conformal uncertainty,
-Stage 5b SHAP explanations with fold-stability checks, and Stage 6g additional
-Set-D model families with nested CV, paired comparisons, calibration diagnostics
-and permutation importance.
+Implementation of the research brief in `BRIEF.md`, through **Stage 6**:
+Stage 1 setup and audit, Stage 2 nested-CV domain ablation, Stage 3 leakage
+audit, Stage 4 cross-hospital testing with recalibration, Stage 5a
+shared-feature direction checks, calibrated risk tiers and split-conformal
+uncertainty, Stage 5b SHAP explanations with fold-stability checks, Stage 6a
+patient explanations, Stage 6b AUC decomposition and leakage distance, Stage 6c
+SHAP faithfulness and stability, Stage 6d added model families (SVM RBF,
+LightGBM, four-domain stack), Stage 6e calibration/cost/tiers/uncertainty/
+subgroups, Stage 6f EDA, recommendations, readiness documents, final demo
+model, API and browser scorer, and Stage 6g additional Set-D model families
+with nested CV, paired comparisons, calibration diagnostics and permutation
+importance.
 
 Main cohort: Z-Alizadeh Sani extension (UCI 411). External cohort: Heart Disease,
 four sites (UCI 45). Task: CAD diagnosis, defined as >=50% angiographic narrowing.
@@ -17,11 +22,19 @@ four sites (UCI 45). Task: CAD diagnosis, defined as >=50% angiographic narrowin
 data/raw/            # untouched downloads (never edited)
 data/processed/      # cleaned modelling tables
 notebooks/           # exploratory work (stages 2+)
-src/                 # data.py, audit.py, versions.py, run_stage1.py, cv.py, stage2.py, stage3.py, shared.py, stage4.py, stage5a.py, stage5b.py, stage6g.py
-configs/             # feature_groups.yaml, tiers.yaml
-reports/             # audit.md, versions.txt, stage2_*, stage3_*, stage4_*, stage5_*, stage5b_*, stage6g_*, shap_examples.csv, shared_features.md, shared_feature_direction.csv
-reports/figures/     # figures (stages 2+)
+src/                 # data.py, audit.py, versions.py, run_stage1.py, cv.py, stage2.py, stage3.py, shared.py, stage4.py, stage5a.py, stage5b.py, stage6_common.py, explain.py, shap_cache.py, stage6b.py, stage6c.py, stage6d.py, stage6e.py, stage6f.py, recommend.py, final_model.py, stage6g.py
+api/                 # FastAPI service (main.py: /health, /model-info, /predict)
+models/              # final_logreg.joblib
+configs/             # feature_groups.yaml, tiers.yaml, feature_bounds.json, recommendations.yaml, tiers_api.yaml
+reports/             # audit.md, versions.txt, stage2_* ... stage6g_*, patient_explanations.csv, patient_explanation_factors.csv, patient_recommendations.csv, final_model_*, shap_examples.csv, shared_features.md, shared_feature_direction.csv, readiness checklists and model card
+reports/figures/     # figures (stages 2-5)
+figures/             # Stage 6 figures (shap_*, deletion_curve, shuffle_check, calibration_curves, eda_*, ...)
+site/                # static report site (index.html, data.js, ...) and interactive demo (demo.html, demo.css, demo.js, score_model.js, model_params.*, demo_patients.js)
+tests/               # Stage 6a-6g, final-model and API pytest coverage
 requirements.txt
+requirements.lock    # pinned environment (58 lines)
+Dockerfile
+.dockerignore
 README.md
 ```
 
@@ -35,6 +48,19 @@ uv venv --python 3.11 .venv
 uv pip install --python .venv/Scripts/python.exe -r requirements.txt
 # macOS / Linux
 uv pip install --python .venv/bin/python -r requirements.txt
+```
+
+Pinned reproduction (the environment recorded in `reports/versions.txt`):
+
+```bash
+uv pip install --python .venv/Scripts/python.exe --requirement requirements.lock
+```
+
+Docker demo service (exports the final all-303 LogReg only; see Stage 6f):
+
+```bash
+docker build -t carp-demo .
+docker run --rm -p 8000:8000 carp-demo
 ```
 
 ## Run Stage 1
@@ -726,6 +752,566 @@ uncertainty. RandomForest `TreeExplainer` assumes feature independence, and the
 interventional values can differ from conditional explanations when predictors
 are correlated.
 
+## Stage 6 - Patient explanations, decomposition, faithfulness, added models, calibration, decision support and demo
+
+Stage 6 Parts A-F reuse the Stage 2 outer splits (`RepeatedStratifiedKFold`,
+5 folds x 5 repeats, seed 42) and the same fold-local preprocessing contract:
+every data-dependent step is fitted on training rows only. Shared helpers live
+in `src/stage6_common.py`. Python 3.11; tests for each part are listed at the
+end of its section. All numbers below are copied from the CSVs in `reports/`
+and the figures are in `figures/` (root, not `reports/figures/`).
+
+### Stage 6a - Patient-level explanations
+
+Run: `.venv/Scripts/python.exe -m src.explain`. The SHAP cache is built with
+`.venv/Scripts/python.exe -m src.shap_cache`; the cache splits each outer-train
+fold 75/25 and refits only the 75% `fit_index` (`random_state=SEED+split_index`),
+which reproduces the deployed Stage 5a model.
+
+All 303 ZAS patients have a written explanation and ten ranked contributing
+factors (five raising and five lowering the model output). The wording states
+what drives the model output, never what causes disease.
+
+| tier | patients | mean calibrated risk |
+|---|---:|---:|
+| Low | 34 | 0.0767 |
+| Moderate | 45 | 0.2942 |
+| High | 224 | 0.9200 |
+
+- Overall mean calibrated risk: **0.7325**. Conformal sets: CAD only 213,
+  both classes (uncertain) 60, Normal only 30. The 60 uncertain patients have
+  mean risk 0.2941.
+- Top contributing domain: symptoms/exam 146, demographics 75, lab/echo 66,
+  ECG 16.
+- `reports/patient_explanation_factors.csv` has 3,030 rows (303 x 10 factors:
+  1,515 raising, 1,515 lowering) with feature, value, domain and SHAP value on
+  the log-odds scale. Example sentences name the strongest raising and lowering
+  factors and the top domain.
+- SHAP additivity: `reports/stage6_shap_values.csv` (3,030 rows) and
+  `reports/stage6_shap_folds.csv` (50 fold-model rows) rebuild with maximum
+  additivity gap **0.0** across all folds and reproduce Stage 5a probabilities.
+
+Figures: `figures/shap_beeswarm_logreg.png`, `figures/shap_beeswarm_rf.png`,
+and `figures/shap_waterfall_low.png`, `shap_waterfall_high.png`,
+`shap_waterfall_uncertain.png` (Low-tier low-risk, High-tier high-risk and an
+uncertain patient from repeat 0).
+
+**5-line plain-English summary**
+
+1. Every one of the 303 patients has a model explanation, a tier, a conformal set and a sentence naming the features that moved the output most.
+2. Mean calibrated risk is 73.3%; High-tier patients average 92.0% and Low-tier patients 7.7%.
+3. Symptoms/exam is the largest-contribution domain for 146 patients, followed by demographics (75), lab/echo (66) and ECG (16).
+4. Sixty patients have a conformal set containing both classes; these predictions are flagged uncertain rather than forced into one class.
+5. The factors describe how this model computes its output; they are not evidence that a feature causes disease.
+
+**What to check:** `tests/test_stage6a.py` recomputes that every patient is
+explained, that risks/conformal sets match Stage 5a repeat 0, that tiers match
+the 5-repeat mean and `configs/tiers.yaml`, that SHAP values add up to the raw
+logit, that domain sums equal factor sums, that the top five factors have the
+right sign and rank, that the wording is non-causal, that the JSON matches the
+CSV, that the fold guard raises if `fit()` sees test rows (with a deliberate
+leaky negative control), and that the export is deterministic across two runs.
+
+Outputs: `reports/patient_explanations.csv`,
+`reports/patient_explanation_factors.csv`, `site/patient_explanations.json`,
+`reports/stage6_shap_values.csv`, `reports/stage6_shap_folds.csv`, five
+figures above.
+
+### Stage 6b - AUC decomposition, core4 repeat, leakage distance and within-site ceiling
+
+Run: `.venv/Scripts/python.exe -m src.stage6b` (helpers: `--skip-figures`,
+`--reuse-internal`). Core5 = age, sex, systolic BP, high-FBS and typical chest
+pain; core5+STT adds the ST-T proxy. Core4 removes typical chest pain
+(`core5` minus `typical_cp`). External targets are the four HD sites and pooled
+HD (920 patients); Switzerland has only 8 normal patients and is marked
+unreliable throughout.
+
+**AUC decomposition (95% patient-bootstrap CI, 1,000 draws)**
+
+| model | features | full internal AUC | core internal AUC | core external AUC | feature loss | shift loss |
+|---|---|---:|---:|---:|---:|---:|
+| LogReg | core5 | 0.918 [0.885, 0.947] | 0.883 [0.840, 0.919] | 0.670 [0.632, 0.706] | -0.035 [-0.062, -0.010] | -0.213 [-0.265, -0.160] |
+| RandomForest | core5 | 0.914 [0.879, 0.945] | 0.874 [0.828, 0.913] | 0.687 [0.648, 0.721] | -0.040 [-0.067, -0.015] | -0.188 [-0.240, -0.133] |
+| LogReg | core5+STT | 0.918 [0.885, 0.947] | 0.892 [0.850, 0.928] | 0.673 [0.637, 0.708] | -0.027 [-0.051, -0.003] | -0.218 [-0.268, -0.168] |
+| RandomForest | core5+STT | 0.914 [0.879, 0.945] | 0.888 [0.849, 0.924] | 0.675 [0.638, 0.711] | -0.026 [-0.056, -0.001] | -0.213 [-0.264, -0.160] |
+
+External core5+STT LogReg AUC by site: Cleveland 0.647 [0.586, 0.710],
+Hungary 0.636 [0.571, 0.702], Switzerland 0.541 [0.261, 0.819] (unreliable),
+VA 0.585 [0.496, 0.676], pooled HD 0.673 [0.637, 0.708]. Core5 LogReg: 0.639,
+0.645, 0.575, 0.613, pooled 0.670.
+
+**Core4 chest-pain repeat (paired AUC change vs core5, 1,000 draws; all CIs
+include 0):** experiment A (ZAS-trained) LogReg site deltas range -0.013 to
++0.023; experiment B (leave-one-HD-site-out) LogReg deltas range -0.011 to
++0.012. Across both models the largest absolute delta is 0.047 (RandomForest,
+experiment B, Switzerland); no interval excludes 0. Removing typical chest pain
+did not clearly change AUC in either direction; the full 16-row table is
+`reports/stage6b_core4_deltas.csv`.
+
+**Within-site ceiling (within-HD CV AUC vs ZAS-trained AUC)**
+
+| site | site-CV AUC | ZAS-trained AUC | difference [95% CI] |
+|---|---:|---:|---:|
+| Cleveland | 0.718 [0.662, 0.772] | 0.639 [0.579, 0.701] | +0.080 [0.014, 0.141] |
+| Hungary | 0.665 [0.599, 0.729] | 0.645 [0.582, 0.710] | +0.021 [-0.022, 0.064] |
+| Switzerland (unreliable) | 0.499 [0.330, 0.640] | 0.575 [0.280, 0.829] | -0.076 [-0.372, 0.237] |
+| VA | 0.609 [0.517, 0.694] | 0.613 [0.522, 0.702] | -0.004 [-0.092, 0.091] |
+
+**Leakage distance (nearest-row distance, 432-row wrong-SMOTE pool vs global
+real; 1,000 patient bootstrap draws)**
+
+| pipeline | median distance | 95% CI |
+|---|---:|---:|
+| correct fold fit | 5.233 | [5.099, 5.395] |
+| correct global real | 5.225 | [5.092, 5.369] |
+| correct global + within-fold SMOTE | 5.119 | [5.016, 5.287] |
+| wrong SMOTE-first (all train) | 5.005 | [4.804, 5.153] |
+| wrong SMOTE-first (real train) | 5.229 | [5.105, 5.369] |
+
+Median differences: wrong-all minus correct-global **-0.0649** [-0.1011,
+-0.0293]; within-fold SMOTE minus correct-global **-0.0171** [-0.0480,
+-0.0002]; wrong-real minus correct-global 0.0000. Negative values mean the
+SMOTE-first rows sit closer to the test rows than the correct pipeline's real
+train rows do.
+
+Figure: `figures/leak_distance.png`.
+
+**5-line plain-English summary**
+
+1. Moving from all 54 features to the five shared features costs about 0.03-0.04 internal AUC, but moving to another hospital costs about 0.19-0.22 AUC.
+2. Cross-hospital AUC is roughly 0.67 for LogReg and RF core5 with or without STT; Switzerland's 0.575/0.541 and 0.499 ceiling rest on only 8 normal patients and are marked unreliable.
+3. Dropping typical chest pain (core4 repeat) changes LogReg AUC by at most 0.023 (RF up to 0.047) and every interval includes zero, so the shared-feature ceiling is not just that one variable.
+4. Within-HD cross-validation reaches 0.609-0.718 across the three reliable sites (Cleveland 0.718, Hungary 0.665, VA 0.609), against 0.613-0.645 for the ZAS-trained model, so the remaining gap is mostly cohort shift.
+5. The leaky SMOTE-first pipeline puts synthetic rows measurably closer to test rows (median -0.065); within-fold SMOTE is much closer to the correct distance (-0.017).
+
+**What to check:** `tests/test_stage6b.py` independently recomputes the
+decomposition deltas, core4 pairing, ceiling differences and leak distances
+from the saved row tables, checks row counts and finite values, checks the
+fold-fit leakage guard and its deliberate leaky negative control, and verifies
+two-run determinism. Outputs: `reports/stage6b_decomposition.csv`,
+`stage6b_core4.csv`, `stage6b_core4_deltas.csv`, `stage6b_ceiling.csv`,
+`stage6b_leak_distance.csv`, `stage6b_leak_distance_correct_rows.csv`,
+`stage6b_leak_distance_leaky_rows.csv`, `stage6b_external_auc.csv`,
+`stage6b_internal_oof.csv`, `stage6b_predictions.csv`, and
+`figures/leak_distance.png`.
+
+### Stage 6c - SHAP faithfulness and stability
+
+Run: `.venv/Scripts/python.exe -m src.stage6c` (add `--reuse` to reuse saved
+fold tables; the full first run takes tens of minutes). Deletion curves mask
+top-k, least-k and random-k SHAP features at test time without retraining, so
+they measure whether the explanation ranking points to features the fitted
+model actually uses. Label shuffling refits the full pipeline on five shuffled
+label vectors (5 shuffles x 25 folds = 125 refits per model).
+
+**Deletion curve (mean AUC across 25 folds; 95% bootstrap CI at k=10)**
+
+| model | k | top-k | random-k | least-k |
+|---|---:|---:|---:|---:|
+| LogReg | 1 | 0.870 | 0.919 | 0.921 |
+| LogReg | 5 | 0.814 | 0.912 | 0.921 |
+| LogReg | 10 | 0.759 [0.607, 0.909] | 0.903 [0.854, 0.962] | 0.921 [0.871, 0.978] |
+| RandomForest | 1 | 0.900 | 0.913 | 0.915 |
+| RandomForest | 5 | 0.741 | 0.906 | 0.914 |
+| RandomForest | 10 | 0.642 [0.473, 0.844] | 0.895 [0.823, 0.961] | 0.915 [0.843, 0.979] |
+
+At k=10, top-k minus random-k is **-0.143** for LogReg and **-0.254** for
+RandomForest: deleting the high-SHAP features hurts more than deleting random
+ones, while least-k deletion leaves AUC essentially unchanged.
+
+**Label-shuffle negative control (125 refits per model)**
+
+| model | mean shuffled AUC [95% CI] | mean Spearman vs real SHAP | mean top-10 overlap |
+|---|---:|---:|---:|
+| LogReg | 0.498 [0.303, 0.793] | 0.548 | 3.26 |
+| RandomForest | 0.486 [0.279, 0.737] | 0.567 | 2.55 |
+
+The shuffled-label AUCs include 0.5, but the two rank-similarity checks
+**failed**: the project's threshold was mean Spearman < 0.5 and the observed
+values are 0.548 and 0.567. These are kept as failed checks, not explained
+away; shuffled-label feature rankings remain moderately correlated with the
+real ranking even though discrimination is at chance.
+
+**Agreement with other importance measures (25 folds)**
+
+| model | comparison | mean Spearman [95% CI] |
+|---|---|---:|
+| LogReg | permutation importance | 0.361 [-0.122, 0.752] |
+| LogReg | standardized coefficients | 0.867 [0.726, 0.936] |
+| RandomForest | permutation importance | 0.443 [0.092, 0.750] |
+
+**Cross-site SHAP stability (9 shared features):** all 10 pairwise site-ranking
+comparisons in the table have Spearman 0.983 or 1.000 (five at 0.983, five at
+1.000); the summary check records a mean of 0.9916. Rankings are computed on
+each target site's rows, so the ZAS model's top-3 varies by target site:
+age/typical_cp/sbp on Cleveland, age/sbp/stt on Hungary and Switzerland, and
+stt/high_fbs/age on VA. The ZAS vs LOSO top-3 overlaps by 1-2 features, LOSO
+pairwise overlaps by 2-3 features (for example Cleveland LOSO top-3 is sex,
+age, high_fbs). One LOSO pair (Cleveland vs Switzerland) is 0.983 rather than
+1.000; the other five LOSO pairwise comparisons are 1.000.
+
+**Checks (`reports/stage6c_checks.csv`, 10 rows):** 8 passed, 2 failed:
+
+| check | value | passed | note |
+|---|---:|---|---|
+| deletion_top_vs_random_logreg | -0.143160 | True | top 0.759; random 0.903; least 0.921 |
+| shuffle_auc_contains_half_logreg | 0.498228 | True | mean 0.498 [0.303, 0.793] |
+| shuffle_ranking_below_real_logreg | 0.547758 | **False** | mean Spearman 0.548 |
+| agreement_logreg_permutation_importance | 0.361077 | True | mean Spearman 0.361 over 25 folds |
+| agreement_logreg_standardized_coefficients | 0.866817 | True | mean Spearman 0.867 over 25 folds |
+| deletion_top_vs_random_random_forest | -0.253668 | True | top 0.642; random 0.895; least 0.915 |
+| shuffle_auc_contains_half_random_forest | 0.486417 | True | mean 0.486 [0.279, 0.737] |
+| shuffle_ranking_below_real_random_forest | 0.566980 | **False** | mean Spearman 0.567 |
+| agreement_random_forest_permutation_importance | 0.442773 | True | mean Spearman 0.443 over 25 folds |
+| site_ranking_positive | 0.991596 | True | mean Spearman across LOSO comparisons |
+
+Figures: `figures/deletion_curve.png`, `figures/shuffle_check.png`.
+
+**5-line plain-English summary**
+
+1. Masking the top SHAP features at test time drops LogReg AUC from 0.903 (random-k) to 0.759 at k=10 and RF from 0.895 to 0.642, so the explanation ranking tracks model behaviour.
+2. Masking the least important features leaves AUC unchanged, as a faithful ranking should.
+3. Shuffling labels sends AUC to about 0.5, but the two rank-similarity checks failed (Spearman 0.548 and 0.567 vs a <0.5 target), so the negative control is only partly clean.
+4. LogReg SHAP agrees strongly with standardized coefficients (0.867) and only moderately with permutation importance (0.361); RF permutation agreement is 0.443.
+5. The small 9-feature shared set gives very stable cross-site rankings (0.983-1.000), but that is a direction check over few features, not broad explanation stability.
+
+**What to check:** `tests/test_stage6c.py` (6 tests passed) independently
+recomputes deletion, shuffle and agreement summaries from the fold tables with
+1e-6 tolerances, checks the site table shape, confirms all check values are
+booleans with recorded numeric values, exercises the single-fold leak guard
+plus a negative control, and checks two-run determinism. Outputs:
+`reports/stage6c_deletion.csv`, `stage6c_deletion_folds.csv`,
+`stage6c_shuffle.csv`, `stage6c_shuffle_folds.csv`,
+`stage6c_importance_agreement.csv`, `stage6c_agreement_folds.csv`,
+`stage6c_site_stability.csv`, `stage6c_checks.csv`, and the two figures.
+
+### Stage 6d - Added model families (SVM RBF, LightGBM, four-domain stack)
+
+Run: `.venv/Scripts/python.exe -m src.stage6d` (helper: `--skip-lightgbm`).
+Six models were compared on identical Stage 2 folds: LogReg, RandomForest,
+XGBoost, SVM (RBF), LightGBM and a four-domain stack. The pooled OOF tables
+have 1,515 rows each (303 patients; 1,080 CAD / 435 normal); all groups are
+reliable under the n>=30 rule. Every metric has a 95% patient-bootstrap CI
+(1,000 draws).
+
+**Pooled out-of-fold performance (95% CI)**
+
+| model | ROC-AUC | PR-AUC | Accuracy | Recall |
+|---|---:|---:|---:|---:|
+| LogReg | 0.918 [0.885, 0.947] | 0.963 [0.941, 0.979] | 0.836 [0.801, 0.874] | 0.949 [0.924, 0.972] |
+| RandomForest | 0.914 [0.879, 0.945] | 0.960 [0.937, 0.978] | 0.856 [0.817, 0.892] | 0.944 [0.916, 0.972] |
+| XGBoost | 0.899 [0.860, 0.936] | 0.951 [0.923, 0.974] | 0.862 [0.828, 0.896] | 0.920 [0.887, 0.953] |
+| SVM (RBF) | 0.921 [0.887, 0.950] | 0.965 [0.944, 0.981] | 0.863 [0.826, 0.898] | 0.911 [0.875, 0.945] |
+| LightGBM | 0.901 [0.862, 0.935] | 0.951 [0.923, 0.973] | 0.861 [0.829, 0.894] | 0.919 [0.889, 0.950] |
+| Four-domain stack | 0.906 [0.872, 0.936] | 0.958 [0.936, 0.975] | 0.839 [0.803, 0.873] | 0.940 [0.914, 0.963] |
+
+| model | Precision | Specificity | F1 | Brier |
+|---|---:|---:|---:|---:|
+| LogReg | 0.842 [0.798, 0.882] | 0.556 [0.469, 0.639] | 0.892 [0.865, 0.920] | 0.113 [0.097, 0.131] |
+| RandomForest | 0.866 [0.821, 0.906] | 0.637 [0.544, 0.723] | 0.903 [0.874, 0.930] | 0.115 [0.099, 0.133] |
+| XGBoost | 0.890 [0.848, 0.925] | 0.717 [0.633, 0.791] | 0.905 [0.878, 0.929] | 0.108 [0.083, 0.132] |
+| SVM (RBF) | 0.898 [0.856, 0.935] | 0.743 [0.655, 0.822] | 0.904 [0.877, 0.931] | 0.100 [0.078, 0.123] |
+| LightGBM | 0.890 [0.849, 0.926] | 0.717 [0.634, 0.798] | 0.904 [0.878, 0.928] | 0.115 [0.087, 0.144] |
+| Four-domain stack | 0.850 [0.806, 0.889] | 0.589 [0.500, 0.665] | 0.893 [0.865, 0.918] | 0.116 [0.098, 0.134] |
+
+**Paired AUC differences vs LogReg (model minus LogReg, 1,000 shared patient
+bootstrap draws)**
+
+| model | difference [95% CI] | bootstrap p | Nadeau-Bengio mean diff | NB t | NB p | verdict |
+|---|---:|---:|---:|---:|---:|---|
+| RandomForest | -0.004 [-0.023, 0.014] | 0.581 | -0.0123 | -1.70 | 0.103 | no clear difference |
+| XGBoost | -0.019 [-0.038, 0.0005] | 0.070 | -0.0237 | -2.63 | 0.0148 | no clear difference |
+| SVM (RBF) | +0.003 [-0.007, 0.012] | 0.581 | -0.0067 | -1.62 | 0.119 | no clear difference |
+| LightGBM | -0.017 [-0.041, 0.003] | 0.132 | -0.0236 | -2.62 | 0.0151 | no clear difference |
+| Four-domain stack | -0.012 [-0.026, 0.0004] | 0.064 | -0.0172 | -2.91 | 0.0077 | no clear difference |
+
+Every paired AUC difference CI contains 0, so under the pre-declared rule no
+model is named a winner. SVM has the highest point AUC (0.9207 vs LogReg
+0.9180), but the CI for the difference crosses zero. The Nadeau-Bengio test is
+reported separately (three p-values <0.05) and does not override the paired CI
+verdict.
+
+**5-line plain-English summary**
+
+1. SVM (RBF) has the highest point AUC (0.9207), but its paired difference from LogReg is +0.003 [-0.007, 0.012], so there is no clear winner.
+2. Every one of the five new-vs-LogReg paired AUC CIs contains zero; point-estimate ordering alone is not evidence of a better model.
+3. LightGBM and the four-domain stack land close to LogReg and XGBoost, while SVM trades a little sensitivity for the best specificity and Brier score among the six.
+4. The Nadeau-Bengio test flags XGBoost, LightGBM and the stack at 0.05, but with the CI rule we still do not claim a difference.
+5. These are repeated-CV comparisons on the same 303 ZAS patients, not external validation.
+
+**What to check:** `tests/test_stage6d.py` recomputes pooled metrics and CIs,
+paired bootstrap differences, Nadeau-Bengio values, OOF row/patient counts, and
+runs the leak guard plus negative control and determinism check. Outputs:
+`reports/stage6d_models.csv`, `stage6d_paired.csv`, `stage6d_fold_metrics.csv`,
+`stage6d_oof.csv`, `stage6d_oof_svm.csv`, `stage6d_oof_lightgbm.csv`,
+`stage6d_oof_stack.csv`.
+
+### Stage 6e - Calibration, cost, honest tiers, risk intervals, site conformal and subgroups
+
+Run: `.venv/Scripts/python.exe -m src.stage6e`.
+
+**Calibration (repeat 0, 1,515 OOF rows; 95% patient-bootstrap CI from 500
+draws where shown)**
+
+| variant | slope [CI] | intercept | Brier [CI] | ECE equal-width | boundary share |
+|---|---:|---:|---:|---:|---:|
+| LogReg raw | 1.864 [1.488, 2.447] | -0.542 | 0.113 [0.097, 0.130] | 0.101 | 0.0% |
+| RandomForest raw | 2.000 [1.633, 2.552] | -0.507 | 0.115 [0.099, 0.132] | 0.107 | 0.0% |
+| XGBoost raw | 0.673 [0.548, 0.863] | 0.037 | 0.108 [0.083, 0.131] | 0.043 | 0.0% |
+| LogReg fold-local isotonic (Stage 5a) | 0.213 [0.173, 0.280] | 0.338 | 0.108 [0.085, 0.130] | 0.052 | **57.8%** |
+| LogReg cross-fitted isotonic | 0.801 [0.588, 1.082] | 0.075 | 0.100 [0.079, 0.120] | 0.033 | 11.9% |
+| RandomForest cross-fitted isotonic | 0.808 [0.599, 1.101] | 0.090 | 0.107 [0.084, 0.130] | 0.035 | 13.7% |
+| XGBoost cross-fitted isotonic | 0.823 [0.623, 1.100] | 0.095 | 0.110 [0.087, 0.133] | 0.028 | 14.0% |
+
+The fold-local isotonic map saturates: **57.8%** of Stage 5a calibrated risks
+are exactly 0 or 1, which drives its slope down to 0.213. Cross-fitted isotonic
+removes most saturation (11.9-14.0% at the boundary) and gives a slope near 0.80
+for all three models (0.801 for LogReg, CI includes 1). Both results are
+reported; the poor fold-local slope is not hidden. ECE is also reported on
+quantile bins in `stage6e_calibration.csv` (LogReg fold-local 0.047,
+cross-fitted 0.030); reliability bins are in `stage6e_reliability.csv` (63 rows)
+and `figures/calibration_curves.png`.
+
+**Confusion rates at threshold 0.5 (1,000 bootstrap draws):** sensitivity 0.931
+[0.896, 0.962], specificity 0.759 [0.663, 0.843], PPV 0.905 [0.864, 0.941],
+NPV 0.815 [0.725, 0.897], accuracy 0.881 [0.845, 0.914], FPR 0.241, FNR 0.069
+(`figures/confusion_matrix.png`).
+
+**Cost-sensitive threshold:** with false negatives costing 5x false positives,
+the expected cost at threshold 0.5 is 0.317 per patient and the cost-optimal
+threshold is **0.0663** at **0.224** per patient (sensitivity 0.995, specificity
+0.276). Over 1,000 bootstrap resamples the optimal threshold's 95% interval is
+[0.0663, 0.3861] and 99.6% of draws stay below 0.5. Choosing the threshold
+honestly inside each outer fold (4/5 train, 1/5 test) gives expected cost
+**0.287** [0.205, 0.383] per patient (`figures/cost_threshold.png`).
+
+**Honest rotating tiers (cutoffs selected on 4/5, applied to the held-out 1/5;
+303 held-out predictions):**
+
+| tier | n | observed CAD rate [95% Wilson CI] | mean predicted | honest Low NPV |
+|---|---:|---:|---:|---:|
+| Low | 44 | 0.159 [0.079, 0.294] | 0.077 | 0.841 [0.706, 0.921] |
+| Moderate | 34 | 0.235 [0.124, 0.400] | 0.305 | — |
+| High | 225 | 0.893 [0.846, 0.927] | 0.906 | — |
+
+For comparison, the in-sample tiers are Low 34 (0.088), Moderate 45 (0.244),
+High 224 (0.902). The honest Low tier is larger (44), and its Low-tier NPV is
+84.1%, not a guarantee. Tier rates are descriptive bands without source CIs;
+the Wilson intervals above and the conformal table are the uncertainty
+summaries (`figures/honest_tiers.png`).
+
+**200-bootstrap risk intervals:** mean 95% interval width is **0.354** overall
+[0.321, 0.386] — Low 0.409, Moderate 0.652, High 0.286. The point estimate lies
+inside the interval for 100% of patients (303 rows in `stage6e_intervals.csv`),
+and 25.1% are flagged wide (`figures/risk_intervals.png`).
+
+**Site conformal coverage before/after local calibration (primary core5+STT;
+coverage [95% CI]):**
+
+| site | before local | after 20% local (200 repeats) | core5 before | core5 after |
+|---|---:|---:|---:|---:|
+| Cleveland | 0.901 [0.862, 0.930] | 0.921 [0.815, 1.000] | 0.871 | 0.918 |
+| Hungary | 0.952 [0.922, 0.971] | 0.936 [0.839, 1.000] | 0.891 | 0.930 |
+| Switzerland (unreliable) | 0.976 [0.931, 0.992] | 0.969 [0.879, 1.000] | 0.813 | 0.973 |
+| VA | 0.890 [0.839, 0.926] | 0.931 [0.831, 1.000] | 0.940 | 0.929 |
+
+Primary q_hat is 0.659815 for core5+STT and 0.704120 for core5
+(`figures/conformal_site.png`). After-local intervals are wide (n=99-243 per
+site) and Switzerland remains unreliable.
+
+**Subgroups (reliability rule: flagged when n<30 or fewer than 30 in either
+class; this is conservative):**
+
+| group | n | AUC [95% CI] | sensitivity | specificity | Brier | reliable |
+|---|---:|---:|---:|---:|---:|---|
+| Female | 127 | 0.963 [0.928, 0.989] | 0.953 | 0.780 | 0.077 | yes |
+| Male | 176 | 0.900 [0.846, 0.951] | 0.915 | 0.739 | 0.106 | yes |
+| Age 50-60 | 116 | 0.957 [0.919, 0.988] | 0.921 | 0.900 | 0.075 | yes |
+| Age <50 | 58 | 0.911 [0.830, 0.975] | 0.828 | 0.862 | 0.122 | **no** (29 normals) |
+| Age >60 | 129 | 0.837 [0.728, 0.926] | 0.964 | 0.278 | 0.099 | **no** (18 normals) |
+
+Full subgroup calibration slope and conformal coverage columns are in
+`stage6e_subgroups.csv` (`figures/subgroups.png`).
+
+**5-line plain-English summary**
+
+1. Fold-local isotonic calibration is saturated for 57.8% of risks (exactly 0 or 1), which produces a very low calibration slope (0.213); cross-fitted isotonic is much better behaved (slope 0.801, 11.9% saturated).
+2. At a 0.5 threshold, sensitivity is 93.1% and specificity 75.9%; a 5:1 FN:FP cost rule would lower the threshold to 0.066, trading specificity down to 27.6% for a lower expected cost.
+3. Honest rotating tiers put 44 patients in Low (15.9% CAD, NPV 84.1%), 34 in Moderate (23.5%) and 225 in High (89.3%); Low risk does not exclude disease.
+4. The 200-bootstrap risk intervals average 0.354 wide and are widest for Moderate patients; site conformal coverage before local calibration is 0.890-0.976 (Switzerland unreliable) and 0.921-0.969 after 20% local calibration.
+5. Sex and age 50-60 subgroups have at least 30 normals and are reliable here; age <50 (29 normals) and >60 (18 normals) are flagged unreliable, and >60 has especially low specificity (0.278).
+
+**What to check:** `tests/test_stage6e.py` recomputes calibration metrics,
+confusion rates, the cost threshold, honest tiers, interval summaries,
+conformal coverage and subgroup metrics, verifies the reliability flags, runs
+the leak guard and negative control, and checks two-run determinism. Outputs:
+`reports/stage6e_calibration.csv`, `stage6e_reliability.csv`,
+`stage6e_confusion_rates.csv`, `stage6e_cost_threshold.csv`,
+`stage6e_cost_stability.csv`, `stage6e_cost_honest.csv`,
+`stage6e_tier_folds.csv`, `stage6e_honest_tiers.csv`,
+`stage6e_intervals.csv`, `stage6e_interval_summary.csv`,
+`stage6e_conformal_site.csv`, `stage6e_subgroups.csv`, and the six figures
+listed above plus `subgroups.png`.
+
+### Stage 6f - EDA, recommendations, readiness, final model, API and demo site
+
+Run: `.venv/Scripts/python.exe -m src.stage6f`,
+`.venv/Scripts/python.exe -m src.recommend`,
+`.venv/Scripts/python.exe -m src.final_model`,
+`.venv/Scripts/python.exe site/build_data.py`.
+API: `uvicorn api.main:app --host 0.0.0.0 --port 8000` (or the Docker image
+described below).
+
+**EDA.** Class balance: ZAS 303 (216 CAD / 87 normal, prevalence 0.7129); HD
+Cleveland 303 (139/164, 0.4587), Hungarian 294 (106/188, 0.3605), Switzerland
+123 (115/8, 0.9350), VA 200 (149/51, 0.7450), pooled 920 (509/411, 0.5533).
+Eighteen of 34 numeric features have |skew| > 1; the highest are EX-Smoker
+5.25, Edema 4.74, ST Elevation 4.34, Q Wave 4.02, TG 3.78, PLT 2.59, FBS 2.28,
+FH 1.88. `configs/feature_bounds.json` records 55 features (54 used; Exertional
+CP is constant and dropped in-pipeline) with min/max and categorical choices
+from the training data for API/demo validation. Figures:
+`figures/eda_class_balance.png`, `eda_correlation.png`,
+`eda_distributions.png`, `eda_skew.png`.
+
+**Recommendation engine.** `configs/recommendations.yaml` defines tier, domain
+and uncertain prompts with forbidden drug/procedure/treatment terms;
+`src/recommend.py` produces 969 long suggestion rows for 303 patients (every
+patient gets 2 tier prompts + 1 domain prompt, plus an uncertainty prompt for
+the 60 uncertain patients). Coverage is 100% in every tier (High 224 = 73.9% of
+all patients, Moderate 45 = 14.9%, Low 34 = 11.2%). Lint: all 11 configured
+prompts pass; the deliberate negative control "Start aspirin 75 mg daily." fails
+as intended (`aspirin`, `start`), giving 12 lint rows in total. This is offline
+decision support only; no clinical outcome impact was tested.
+
+**Final demo model.** `src/final_model.py` fits LogReg on all 303 ZAS rows with
+54 effective features; the selected `C=0.1` comes from inner 3-fold stratified
+CV. The pipeline drops the constant column, fixes the `Fmale` sex spelling
+inside the transformer, median/mode-imputes, scales numeric features and
+one-hot encodes categorical features. The isotonic map is fitted on the
+cross-fitted Stage 5a OOF raw probabilities (mean over 5 repeats), the conformal
+q_hat is fitted on the same OOF raw probabilities at alpha=0.10, and the risk
+intervals use 200 bootstrap coefficient vectors with the preprocessing held
+fixed (preprocessing uncertainty is not included).
+
+| item | value |
+|---|---:|
+| selected C | 0.1 |
+| OOF calibrated AUC | 0.9330 |
+| conformal q_hat (alpha 0.10) | 0.5692918 |
+| OOF conformal coverage | 0.9076 |
+| Low tier | n=5, rate 0.0%, cutoff < 0.065789 |
+| Moderate tier | n=98, rate 26.5% |
+| High tier | n=200, rate 95.0%, cutoff >= 0.660985 |
+
+The Low tier has only **5** patients on the final model's OOF risks, below the
+30-patient reliability floor: treat it as descriptive, not validated. These
+tier cutoffs differ from `configs/tiers.yaml` (Stage 5a fold-local model) and
+are stored separately in `configs/tiers_api.yaml`. Cross-hospital Stage 6b
+reference: core5+STT pooled-HD AUC 0.673 [0.637, 0.708].
+
+Exports: `site/model_params.json` (coefficients, preprocessing stats, isotonic
+knots, 200 bootstrap coefficient vectors, bounds, tier cutoffs, conformal
+q_hat, labels and domain map), `site/model_params.js`,
+`site/demo_patients.js` (three fixed example patients from rows 24, 25, 27),
+`configs/tiers_api.yaml`, `models/final_logreg.joblib`,
+`reports/final_model_patients.json`, `reports/final_model_parity.csv` (20
+patients) and `reports/final_model_checks.csv`.
+
+**Parity (20 patients, tolerance 1e-6; observed max gaps):**
+
+| check | max gap | passed |
+|---|---:|---|
+| exported Python vs pipeline raw | 0.0 | True |
+| exported Python vs pipeline calibrated | 0.0 | True |
+| JavaScript vs Python calibrated | 0.0 | True |
+| JavaScript vs Python contributions | < 1e-12 | True |
+
+**API (`api/main.py`, FastAPI):**
+
+- `GET /health` -> status, model, disclaimer.
+- `GET /model-info` -> model, feature set, `best_c`, Stage 2 `cv_metrics`,
+  `oof_auc_calibrated`, `external_core5_stt_auc`, conformal settings, OOF
+  coverage, tier cutoffs, 55 feature bounds, disclaimer and method notes.
+- `POST /predict` with `{"features": {...}}` returns calibrated `risk`,
+  `risk_pct`, `raw_probability`, `tier`, `conformal_set`, `uncertain`,
+  `interval {low, high, level, method}`, `raising_factors` and
+  `lowering_factors` (top 5 each), `domain_contributions`, `top_domain`,
+  rule-based `suggestions` (never drug orders), missing-feature count/list and
+  the disclaimer. Missing features are median/mode imputed and counted; `Sex:
+  "Fmale"` is accepted as an alias and scored identically to `Female`; unknown
+  features, non-finite/non-numeric numeric values, booleans, invalid
+  categories and out-of-bounds values are rejected with HTTP 422. The interval
+  uses 200 bootstrap coefficient vectors through the final isotonic map; the
+  conformal set uses the raw probability (matching Stage 5a) while risk is
+  calibrated.
+
+**Browser demo.** `site/demo.html` (linked from the index nav and mobile menu),
+`site/demo.css`, `site/demo.js`, `site/score_model.js` (pure arithmetic shared
+with Node parity tests, including linear SHAP-style contributions) and
+`site/demo_patients.js`. It renders 54 inputs (34 numeric sliders + number
+fields, 20 categorical selects grouped by domain), calibrated risk %, tier
+chip, 95% interval bar, conformal set, raw probability, imputed-input count,
+top-5 raising/lowering contributions, domain contribution bars and the example
+patients. Out-of-bounds inputs show an error and suppress the score; Exertional
+CP is noted as dropped. Browser QA (Playwright Chromium, file://) at 1440px and
+390px: no page or console errors, no horizontal overflow, 34 ranges and 20
+selects, example patient switches correctly, and Age 999 is rejected with
+"No score: an input is outside the observed range." The page carries the
+research-prototype disclaimer.
+
+**Readiness documents:** `reports/tripod_ai_checklist.md` (TRIPOD+AI
+self-assessment), `reports/probast.md` (PROBAST risk-of-bias domains),
+`reports/reforms_leakage.md` (leakage checklist mapped to code and tests), and
+`reports/model_card.md` (intended use, data, metrics, limits, ethics,
+maintenance). The project has no prospective clinical-utility study, no
+clinician survey, no patient/public involvement, and no external prospective
+validation of the final all-data model; these are stated gaps in the documents.
+
+**Reproducibility and packaging:** `requirements.txt` adds LightGBM, FastAPI,
+uvicorn and httpx (plus interpret for Stage 6g); `requirements.lock` pins 58
+lines (56 base packages plus interpret and interpret-core) from the working
+environment; `Dockerfile` uses `python:3.11-slim`, installs `libgomp1`, serves
+`api.main:app` on port 8000 with a healthcheck, and `.dockerignore` excludes
+tests, reports, figures, models, raw/processed data and browser-only site
+assets. `tests/test_final_model.py` and `tests/test_api.py` (16 tests passed
+together) cover parity (including JS contributions), API endpoints, missing
+features, the `Fmale` alias, bounds/type rejection, disclaimers, independent
+recomputation of OOF calibration/tiers/conformal, the fold-search leak guard
+with a negative control, and the Stage 2/Stage 4 numeric anchors.
+`tests/test_stage6f.py` and `tests/test_recommend.py` cover the EDA tables,
+bounds, recommendation coverage, text lint (including the aspirin negative
+control) and determinism.
+
+**5-line plain-English summary**
+
+1. ZAS prevalence (71.3%) is much higher than most HD sites (36.1-74.5%), and Switzerland has only 8 normal patients (93.5% CAD); 18 of 34 numeric features are strongly skewed.
+2. The rule-based recommendation engine generated 969 prompts for 303 patients, with no drug or treatment wording in the configured text; the aspirin negative control failed lint as intended.
+3. The final all-data LogReg uses C=0.1 and achieves 0.933 calibrated OOF AUC with 0.5693 conformal q_hat; the exported Python and JavaScript scorers agree to 0.0 on 20 patients.
+4. The final model's Low tier has only 5 patients (0% CAD), so the tier table must be read as descriptive; the API and browser demo make the same numbers visible, with bounds rejection and a clear research-prototype disclaimer.
+5. Docker, pinned requirements, a model card, TRIPOD+AI/PROBAST/REFORMS checklists and pytest coverage are included; what is still missing is prospective clinical validation, clinician review and patient involvement.
+
+**What to check:** run `pytest tests -q` (all Stage 1-6 tests), inspect
+`reports/final_model_checks.csv` (4/4 passed) and
+`reports/final_model_parity.csv` (20 rows, all gaps 0), confirm
+`site/model_params.json` was regenerated after the final fit, and re-run the
+browser QA on `site/demo.html` at 1440px and 390px.
+
+Stage 6 outputs (new files): `reports/patient_explanations.csv`,
+`patient_explanation_factors.csv`, `patient_recommendations.csv`,
+`stage6_shap_values.csv`, `stage6_shap_folds.csv`, `stage6b_*`,
+`stage6c_*`, `stage6d_*`, `stage6e_*`, `stage6f_*`, `final_model_checks.csv`,
+`final_model_parity.csv`, `final_model_patients.json`,
+`tripod_ai_checklist.md`, `probast.md`, `reforms_leakage.md`, `model_card.md`,
+`stage6_final_report.md`; `configs/feature_bounds.json`,
+`configs/recommendations.yaml`, `configs/tiers_api.yaml`;
+`figures/` Stage 6 figures; `models/final_logreg.joblib`;
+`site/patient_explanations.json`, `patient_recommendations.json`,
+`model_params.json`, `model_params.js`, `demo_patients.js`, `score_model.js`,
+`demo.html`, `demo.css`, `demo.js`; `api/main.py`; `Dockerfile`,
+`.dockerignore`, `requirements.lock`; `tests/test_stage6a.py`,
+`test_stage6b.py`, `test_stage6c.py`, `test_stage6d.py`, `test_stage6e.py`,
+`test_stage6f.py`, `test_recommend.py`, `test_final_model.py`, `test_api.py`.
+
 <!-- STAGE6G_START -->
 ## Stage 6g - Additional model families (Set D, nested CV)
 
@@ -957,15 +1543,23 @@ One full-data fit on all 303 Set-D rows with `ExplainableBoostingClassifier` and
 
 ## Reproducibility
 
-- **Fixed random seed: 42.** Stage 1 contains no stochastic step; Stages 2-5a use
-  seed 42 for the outer/inner CV, every model, the bootstrap, the calibration
-  splits, the conformal runs and the SHAP fold loop. Later stages must do the same.
+- **Fixed random seed: 42.** Stage 1 contains no stochastic step. Stages 2-6g use
+  seed 42 for the outer/inner CV (`RepeatedStratifiedKFold`, 5 folds x 5 repeats
+  from Stage 2, reused by Stage 6), every model and refit, the patient bootstrap
+  draws (1,000 where reported), tier/conformal calibration, the SHAP fold loop,
+  local recalibration repeats, permutation/SHAP negative controls and the final
+  model's inner-CV selection. Stage 6 hashes and fold tables are deterministic
+  across two runs (see the per-stage test files).
 - **Exact versions:** `reports/versions.txt` records Python, platform, the resolved
-  version of every package in `requirements.txt`, and SHA-256 checksums of the raw
-  and processed CSVs. Code + this file are enough to detect environment drift.
+  version of every Stage 1 package, and SHA-256 checksums of the raw and processed
+  CSVs. Stage 6g records its added packages in `reports/stage6g_versions.txt`.
+  `src.stage6_common.check_data_hashes()` rechecks the four data files against
+  `reports/versions.txt`. `requirements.lock` pins the full working environment
+  for `uv`/Docker reproduction; code + these files are enough to detect drift.
 - **Raw data is immutable.** `src/data.py` refuses to overwrite `data/raw/*.csv`
   unless `--force` is passed. All cleaning is done in `src/audit.py` and written to
-  `data/processed/`.
+  `data/processed/`. Neither `data/raw` nor `data/processed` was edited in
+  Stage 6; all four SHA-256 values still match `reports/versions.txt`.
 - **Official sources only.** Both datasets come from UCI static endpoints:
   - 411: `https://archive.ics.uci.edu/static/public/411/extention+of+z+alizadeh+sani+dataset.zip`
   - 45: `https://archive.ics.uci.edu/static/public/45/heart+disease.zip`
@@ -974,10 +1568,23 @@ One full-data fit on all 303 Set-D rows with `ExplainableBoostingClassifier` and
   has 59 blank variable names and `data_url = null`. `src/data.py` probes the
   importer, prints the failure, and uses the official static zip (the published
   59-column sheet). The raw file is therefore the complete extension table.
-- **Dependency locking:** `requirements.txt` is intentionally unpinned per the
-  Stage 1 spec; the exact resolved versions are logged in `reports/versions.txt`.
-  Before the modelling stages, freeze the working set
-  (`uv pip freeze > requirements.lock.txt`) so results stay reproducible.
+- **Stage 6 reruns:** `.venv/Scripts/python.exe -m src.explain` (6a),
+  `python -m src.stage6b`, `python -m src.stage6c` (`--reuse` to reuse saved
+  fold tables), `python -m src.stage6d`, `python -m src.stage6e`,
+  `python -m src.stage6f`, `python -m src.recommend`, `python -m src.final_model`,
+  `python site/build_data.py`. The full pytest suite is
+  `.venv/Scripts/python.exe -m pytest tests -q`; check `reports/stage6c_checks.csv`
+  (2 of 10 checks genuinely fail) and `reports/stage6f_lint.csv` (11 configured
+  prompts pass; the deliberate aspirin negative control fails) when interpreting
+  "all tests pass".
+- **Demo and API:** `site/demo.html` opens from disk with the generated
+  `site/model_params.js`/`site/demo_patients.js`; the API runs with
+  `uvicorn api.main:app --host 0.0.0.0 --port 8000` or `Dockerfile`
+  (`python:3.11-slim`). Docker's `build` command was documented but could not
+  be verified in this environment because the Docker daemon was not running.
+- **Pin workflow:** `uv pip freeze > requirements.lock` (or `uv pip install
+  --python .venv/Scripts/python.exe --requirement requirements.lock` to
+  recreate the environment).
 
 ## Data notes (verified, deliberately not "fixed")
 

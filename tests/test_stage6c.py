@@ -112,12 +112,12 @@ def test_checks_record_are_booleans_and_report_failures():
 def test_fold_fit_leak_guard_and_negative_control(monkeypatch, zas, splits):
     X, y, _ = zas
     train_index, test_index = splits[0]
-    folds = read("stage6c_shap_folds.csv")
+    folds = read("stage6_shap_folds.csv")
     fold = folds[(folds["model"] == "logreg") & (folds["split_index"] == 0)].iloc[0]
     params = json.loads(fold["best_params"]) if isinstance(fold["best_params"], str) else fold["best_params"]
     fit_index = stage6c.fit_rows_for(train_index, y, 0)
     assert set(fit_index).isdisjoint(set(test_index))
-    assert len(fit_index) == int(round(len(train_index) * 0.75))
+    assert len(fit_index) == int(len(train_index) * 0.75)
 
     original = stage6c.build_pipeline
     monkeypatch.setattr(

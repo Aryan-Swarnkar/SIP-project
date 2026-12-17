@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import json
 import math
+import subprocess
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
@@ -75,6 +77,48 @@ def test_exported_scorer_matches_independent_arithmetic():
         if patient.get("Sex") == "Fmale":
             fixed = {**patient, "Sex": "Female"}
             assert final_model.score_raw(params, patient) == final_model.score_raw(params, fixed)
+
+
+def test_javascript_contributions_match_python(tmp_path):
+    params = load_params()
+    payload = json.loads(open("reports/final_model_patients.json", encoding="utf-8").read())
+    score_path = str(Path("site/score_model.js").resolve()).replace("\\", "/")
+    script = tmp_path / "contrib_parity.js"
+    script.write_text(
+        f"""
+const fs = require('fs');
+require({json.dumps(score_path)});
+const params = JSON.parse(fs.readFileSync(process.argv[2], 'utf8'));
+const payload = JSON.parse(fs.readFileSync(process.argv[3], 'utf8'));
+const out = payload.patients.map((record) => {{
+  const patient = Object.assign({{}}, record);
+  const rowId = patient.row_id;
+  delete patient.row_id;
+  return {{row_id: rowId, rows: globalThis.CARP_SCORE.contributions(params, patient)}};
+}});
+fs.writeFileSync(process.argv[4], JSON.stringify(out));
+""",
+        encoding="utf-8",
+    )
+    output = tmp_path / "contrib_scores.json"
+    subprocess.run(
+        ["node", str(script), "site/model_params.json", "reports/final_model_patients.json", str(output)],
+        check=True,
+    )
+    js_rows = {
+        int(item["row_id"]): {row["feature"]: float(row["contribution"]) for row in item["rows"]}
+        for item in json.loads(output.read_text(encoding="utf-8"))
+    }
+    for record in payload["patients"]:
+        patient = dict(record)
+        row_id = int(patient.pop("row_id"))
+        python_rows = {
+            row["feature"]: float(row["contribution"])
+            for row in final_model.patient_contributions(params, patient)
+        }
+        assert set(python_rows) == set(js_rows[row_id])
+        for feature, value in python_rows.items():
+            assert abs(value - js_rows[row_id][feature]) < 1e-12
 
 
 def test_parity_and_javascript_gaps_are_within_tolerance():

@@ -1,0 +1,11 @@
+check,value,passed,note
+deletion_top_vs_random_logreg,-0.143159842,True,top 0.759; random 0.903; least 0.921
+shuffle_auc_contains_half_logreg,0.498227667,True,"mean 0.498 [0.303, 0.793]"
+shuffle_ranking_below_real_logreg,0.547758338,False,mean Spearman 0.548
+agreement_logreg_permutation_importance,0.361077345,True,mean Spearman 0.361 over 25 folds
+agreement_logreg_standardized_coefficients,0.866817440,True,mean Spearman 0.867 over 25 folds
+deletion_top_vs_random_random_forest,-0.253668442,True,top 0.642; random 0.895; least 0.915
+shuffle_auc_contains_half_random_forest,0.486417402,True,"mean 0.486 [0.279, 0.737]"
+shuffle_ranking_below_real_random_forest,0.566979652,False,mean Spearman 0.567
+agreement_random_forest_permutation_importance,0.442773213,True,mean Spearman 0.443 over 25 folds
+site_ranking_positive,0.991596040,True,mean Spearman across LOSO comparisons

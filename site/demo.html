@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CARP · score one patient</title>
+  <meta name="description" content="Interactive research demo of the final CARP logistic-regression model: calibrated risk, conformal set, bootstrap interval and per-patient contributions. Not clinical advice.">
+  <meta name="theme-color" content="#F7F4EE">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="demo.css">
+  <script src="model_params.js" defer></script>
+  <script src="demo_patients.js" defer></script>
+  <script src="score_model.js" defer></script>
+  <script src="demo.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="notice" role="note">
+    <div class="wrap notice-inner">
+      <span>Research prototype, not clinical advice. Do not use for diagnosis or treatment.</span>
+      <span class="notice-meta">AI&amp;DS · MITS Gwalior</span>
+    </div>
+  </div>
+
+  <header class="site-head">
+    <div class="wrap nav-inner">
+      <a class="brand" href="index.html" aria-label="CARP report">
+        <svg class="brand-mark" viewBox="0 0 52 20" aria-hidden="true" focusable="false">
+          <path d="M0 11h10l2-1 2 2 2-8 3 13 2-6 2 1h9l2-1 1 2 2-6 2 9 2-4 1 1h8" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="brand-text">CARP</span>
+        <span class="brand-sub">demo scorer</span>
+      </a>
+
+      <nav class="nav-desktop" aria-label="Contents">
+        <a href="index.html">Report</a>
+        <a href="index.html#results">Results</a>
+        <a href="index.html#explanations">SHAP</a>
+        <a href="index.html#limits">Limits</a>
+        <a href="demo.html" aria-current="page">Demo</a>
+      </nav>
+
+      <details class="nav-mobile">
+        <summary>Contents</summary>
+        <nav aria-label="Contents">
+          <a href="index.html">Report</a>
+          <a href="index.html#results">Results</a>
+          <a href="index.html#explanations">SHAP</a>
+          <a href="index.html#limits">Limits</a>
+          <a href="demo.html" aria-current="page">Demo</a>
+        </nav>
+      </details>
+    </div>
+  </header>
+
+  <main id="main" class="wrap demo-main">
+    <section class="demo-intro" aria-labelledby="demo-title">
+      <p class="kicker"><span>Interactive</span> · final model</p>
+      <h1 id="demo-title">Score one patient</h1>
+      <p class="lede">The final logistic regression is fitted on all 303 ZAS patients. Move an input and the calibrated risk, the 90% conformal set, a bootstrap interval and the model's contributions update in the browser.</p>
+      <p class="demo-caveat">This is a research prototype. It is not a diagnosis, not a treatment recommendation, and it has not been validated for clinical use. The cross-hospital AUC is about 0.67, so the same inputs can mean something different in another hospital.</p>
+    </section>
+
+    <div class="demo-layout">
+      <form id="patient-form" class="patient-form" novalidate>
+        <div class="form-toolbar">
+          <span class="toolbar-label">Example</span>
+          <button type="button" class="btn" data-example="0">Patient A</button>
+          <button type="button" class="btn" data-example="1">Patient B</button>
+          <button type="button" class="btn" data-example="2">Patient C</button>
+          <button type="button" class="btn" id="reset-medians">Reset to medians</button>
+        </div>
+        <div id="fields"></div>
+        <p class="form-error" id="form-error" hidden></p>
+      </form>
+
+      <aside class="result-panel" aria-live="polite" aria-label="Model output">
+        <div class="result-head">
+          <p class="figure-label">Calibrated risk</p>
+          <span class="tier-chip" id="tier-chip">—</span>
+        </div>
+
+        <div class="risk-line">
+          <span class="risk-big" id="risk-pct">—</span>
+          <span class="risk-unit">%</span>
+        </div>
+        <p class="result-note" id="risk-note">Waiting for inputs.</p>
+
+        <div class="interval-block">
+          <p class="result-note">95% bootstrap interval</p>
+          <div class="interval-track" aria-hidden="true">
+            <span class="interval-fill" id="interval-fill"></span>
+          </div>
+          <div class="interval-labels">
+            <span id="interval-low">—</span>
+            <span id="interval-high">—</span>
+          </div>
+        </div>
+
+        <dl class="result-grid">
+          <div class="result-cell">
+            <dt>Conformal set</dt>
+            <dd id="conformal-set">—</dd>
+          </div>
+          <div class="result-cell">
+            <dt>Raw probability</dt>
+            <dd id="raw-pct">—</dd>
+          </div>
+          <div class="result-cell">
+            <dt>Imputed inputs</dt>
+            <dd id="imputed-count">—</dd>
+          </div>
+          <div class="result-cell">
+            <dt>Model</dt>
+            <dd id="model-name">—</dd>
+          </div>
+        </dl>
+
+        <div class="factor-block">
+          <p class="factor-title"><span>Raising the output</span><span>log-odds</span></p>
+          <div id="raising-factors"></div>
+        </div>
+
+        <div class="factor-block">
+          <p class="factor-title"><span>Lowering the output</span><span>log-odds</span></p>
+          <div id="lowering-factors"></div>
+        </div>
+
+        <div class="factor-block">
+          <p class="factor-title"><span>Domain contributions</span><span>log-odds</span></p>
+          <div id="domain-factors"></div>
+        </div>
+
+        <p class="result-note" id="tier-context" style="margin-top:14px"></p>
+      </aside>
+    </div>
+
+    <footer class="demo-foot">
+      <p>Arithmetic: <code>site/score_model.js</code>, the same scorer used by the FastAPI service and the parity tests. Parameters: <code>site/model_params.json</code>, generated by <code>src/final_model.py</code> from the all-303 fit. Nothing on this page is a clinical result.</p>
+      <p style="margin-top:8px"><a href="index.html">Back to the report</a> · <a href="index.html#limits">Limits</a></p>
+    </footer>
+  </main>
+
+  <noscript>
+    <p class="noscript">This page needs JavaScript to compute the model output. The exported parameters and scorer are in the repository.</p>
+  </noscript>
+</body>
+</html>

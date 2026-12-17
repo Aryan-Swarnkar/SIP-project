@@ -41,6 +41,7 @@ TIERS_API_PATH = CONFIGS / "tiers_api.yaml"
 MODEL_PATH = MODELS / "final_logreg.joblib"
 PARITY_PATH = REPORTS / "final_model_checks.csv"
 PATIENTS_PATH = REPORTS / "final_model_patients.json"
+DEMO_PATIENTS_PATH = SITE / "demo_patients.js"
 
 # Raw-data quirks applied inside every pipeline; the exported scorers must
 # reproduce them or raw `Fmale` rows will silently fall back to the mode.
@@ -510,6 +511,13 @@ def run_parity(params: dict, pipeline, X: pd.DataFrame) -> pd.DataFrame:
             record[column] = None if pd.isna(value) else value.item() if hasattr(value, "item") else value
         patients.append(record)
     json_dump({"n": len(patients), "patients": patients}, PATIENTS_PATH)
+    demo_records = [dict(patient) for patient in patients[:3]]
+    DEMO_PATIENTS_PATH.write_text(
+        "window.DEMO_PATIENTS = "
+        + json.dumps(demo_records, ensure_ascii=False, separators=(",", ":"))
+        + ";\n",
+        encoding="utf-8",
+    )
 
     rows = []
     python_scores = {}
@@ -628,6 +636,7 @@ def main() -> None:
     print(checks.to_string(index=False))
     print(f"[saved] {PARAMS_PATH.relative_to(SITE.parent)}")
     print(f"[saved] {PARAMS_JS_PATH.relative_to(SITE.parent)}")
+    print(f"[saved] {DEMO_PATIENTS_PATH.relative_to(SITE.parent)}")
     print(f"[saved] {TIERS_API_PATH.relative_to(CONFIGS.parent)}")
     print(f"[saved] {MODEL_PATH.relative_to(MODELS.parent)}")
     print(
