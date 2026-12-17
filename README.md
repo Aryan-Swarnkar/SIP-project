@@ -1648,6 +1648,139 @@ The screen clears 3/54 LogReg features and 9/54 RandomForest features. Stage 5b 
 Run the full analysis with `.venv/Scripts/python.exe -m src.stage6i`, regenerate this section with `--write-readme`, and run `--smoke` first for timings. Tests recompute the tables from the saved CSVs.
 <!-- STAGE6I_END -->
 
+<!-- STAGE6H_START -->
+## Stage 6h - Cross-fit post-hoc calibration of all 12 models
+
+Run: `.venv/Scripts/python.exe -m src.stage6h` (helpers: `--predeclare`, `--smoke`, `--write-readme`; `--strict-check` is reserved and not implemented or run).
+
+### Pre-declared questions (written before results were generated)
+
+- Q1 (primary): after cross-fitted calibration, does elastic-net's Brier advantage over LogReg (raw: -0.0154) persist? Evaluate separately for Platt and isotonic, vs LogReg calibrated the same way.
+- Q2 (secondary): does the Brier spread (max-min and SD) across the ten models that tie on AUC (logreg, random_forest, xgboost, svm, lightgbm, stack, knn, mlp_v2, elasticnet, ebm) shrink after calibration? gnb and mlp v1 are excluded from this family; say so and why (they are clearly worse on AUC).
+- Q3 (descriptive): which models are NOT rescued? Pre-declared rule: "not rescued" = after calibration ECE > 0.05 OR saturation share (share of p<0.01 or p>0.99) > 0.20. These thresholds are fixed now and are not to be changed after seeing results.
+
+All Brier comparisons, Q2 and Q3 are **secondary, exploratory**; Q3 is descriptive.
+
+### Protocol
+
+- Input: `reports/stage6g_oof.csv` with 18,180 rows (12 models x 1515 rows = 303 patients x 5 repeats; 1080 event rows). The pooled OOF prevalence is 0.712871, so the no-skill Brier reference prevalence x (1 - prevalence) is 0.204686.
+- For each repeat `r` in 0..4, the 303 patients are split into 5 calibration folds with `StratifiedKFold(5, shuffle=True, random_state=42+r)` on `y_true`; the same patient-to-fold assignment (`cal_fold`) is used for every model and calibrator. For each calibration fold `k` and model, the calibrator is fit on the OOF predictions of the other folds' patients in that repeat and applied to fold `k`. Every patient is calibrated exactly once per repeat per calibrator and never by a calibrator that saw that patient's row.
+- Calibrators, reported separately: `none` (raw, kept for reference); Platt (`LogisticRegression(C=1e6, solver="lbfgs")` on `logit(clip(p, 1e-6, 1-1e-6))`); Isotonic (`IsotonicRegression(out_of_bounds="clip", y_min=0, y_max=1)`). `stage6h_oof_calibrated.csv` contains 54,540 rows (12 models x 3 calibrators x 1515 rows).
+- **Caveat:** The OOF predictions used to fit each calibrator come from models whose training folds may have contained the evaluated patient, so this is cross-fitted post-hoc recalibration, not fully nested calibration; strict nesting would need refits (EBM alone took 75 min).
+- `--strict-check` is OFF by default and was not run. The flag is reserved only: if passed it prints `not implemented: Stage 6h is cross-fitted post-hoc calibration, not fully nested` and exits non-zero; no nested refits were implemented.
+
+### Calibration metrics by model and calibrator
+
+Pooled OOF calibration metrics; bootstrap 95% CIs use 1,000 patient-cluster draws (seed 42). Brier, calibration slope/intercept, ECE (10 equal-width bins), saturation share (p<0.01 or p>0.99), pooled ROC-AUC before and after, and distinct calibrated probability counts are all reported in `reports/stage6h_calibration.csv`; the table shows Brier [95% CI] and point values for the other metrics.
+
+| Calibrator | Model | Brier [95% CI] | Slope | Intercept | ECE | Saturation | ROC-AUC raw -> cal | Distinct p raw -> cal |
+|---|---|---|---|---|---|---|---|---|
+| None (raw) | LogReg | 0.1134 [0.0969, 0.1312] | 1.864 | -0.542 | 0.101 | 0.053 | 0.918 -> 0.918 | 1513 -> 1513 |
+| None (raw) | RandomForest | 0.1154 [0.0994, 0.1330] | 2.000 | -0.507 | 0.107 | 0.000 | 0.914 -> 0.914 | 935 -> 935 |
+| None (raw) | XGBoost | 0.1077 [0.0828, 0.1324] | 0.673 | 0.037 | 0.043 | 0.291 | 0.899 -> 0.899 | 1503 -> 1503 |
+| None (raw) | SVM (RBF) | 0.1003 [0.0784, 0.1229] | 0.958 | 0.207 | 0.038 | 0.057 | 0.921 -> 0.921 | 1513 -> 1513 |
+| None (raw) | LightGBM | 0.1147 [0.0870, 0.1438] | 0.398 | 0.064 | 0.088 | 0.581 | 0.901 -> 0.901 | 1514 -> 1514 |
+| None (raw) | Four-domain stack | 0.1156 [0.0983, 0.1342] | 1.707 | -0.404 | 0.076 | 0.000 | 0.906 -> 0.906 | 1515 -> 1515 |
+| None (raw) | kNN | 0.1283 [0.1121, 0.1438] | 1.972 | 0.014 | 0.114 | 0.018 | 0.895 -> 0.895 | 1265 -> 1265 |
+| None (raw) | GaussianNB | 0.2531 [0.2116, 0.2940] | 0.141 | 1.206 | 0.255 | 0.708 | 0.821 -> 0.821 | 989 -> 989 |
+| None (raw) | MLP spec v1 (early_stopping=True fixed) | 0.1943 [0.1798, 0.2101] | 1.022 | 0.336 | 0.070 | 0.000 | 0.668 -> 0.668 | 1515 -> 1515 |
+| None (raw) | MLP v2 (early stopping tuned in inner CV) | 0.1241 [0.0967, 0.1549] | 0.364 | 0.181 | 0.103 | 0.626 | 0.913 -> 0.913 | 1459 -> 1459 |
+| None (raw) | Elastic-net LogReg | 0.0980 [0.0811, 0.1167] | 1.509 | -0.219 | 0.062 | 0.050 | 0.929 -> 0.929 | 1515 -> 1515 |
+| None (raw) | EBM | 0.1026 [0.0804, 0.1261] | 0.863 | -0.043 | 0.031 | 0.208 | 0.912 -> 0.912 | 1515 -> 1515 |
+| Platt | LogReg | 0.1021 [0.0816, 0.1238] | 0.943 | 0.034 | 0.039 | 0.192 | 0.918 -> 0.916 | 1513 -> 1515 |
+| Platt | RandomForest | 0.1037 [0.0820, 0.1273] | 0.964 | 0.015 | 0.029 | 0.126 | 0.914 -> 0.910 | 935 -> 1392 |
+| Platt | XGBoost | 0.1086 [0.0865, 0.1307] | 0.961 | 0.019 | 0.032 | 0.080 | 0.899 -> 0.895 | 1503 -> 1515 |
+| Platt | SVM (RBF) | 0.1021 [0.0799, 0.1245] | 0.967 | 0.022 | 0.035 | 0.067 | 0.921 -> 0.918 | 1513 -> 1515 |
+| Platt | LightGBM | 0.1082 [0.0862, 0.1307] | 0.955 | 0.029 | 0.031 | 0.093 | 0.901 -> 0.896 | 1514 -> 1473 |
+| Platt | Four-domain stack | 0.1095 [0.0896, 0.1313] | 0.963 | 0.025 | 0.019 | 0.059 | 0.906 -> 0.902 | 1515 -> 1515 |
+| Platt | kNN | 0.1175 [0.0944, 0.1402] | 0.972 | 0.018 | 0.024 | 0.092 | 0.895 -> 0.892 | 1265 -> 1384 |
+| Platt | GaussianNB | 0.1468 [0.1265, 0.1690] | 0.939 | 0.048 | 0.044 | 0.000 | 0.821 -> 0.820 | 989 -> 899 |
+| Platt | MLP spec v1 (early_stopping=True fixed) | 0.1912 [0.1704, 0.2131] | 0.908 | 0.088 | 0.030 | 0.000 | 0.668 -> 0.662 | 1515 -> 1515 |
+| Platt | MLP v2 (early stopping tuned in inner CV) | 0.1073 [0.0872, 0.1289] | 0.978 | 0.010 | 0.023 | 0.157 | 0.913 -> 0.911 | 1459 -> 1382 |
+| Platt | Elastic-net LogReg | 0.0946 [0.0738, 0.1167] | 0.968 | 0.012 | 0.021 | 0.202 | 0.929 -> 0.926 | 1515 -> 1515 |
+| Platt | EBM | 0.1052 [0.0839, 0.1273] | 0.946 | 0.031 | 0.029 | 0.138 | 0.912 -> 0.907 | 1515 -> 1514 |
+| Isotonic | LogReg | 0.1026 [0.0812, 0.1251] | 0.554 | 0.183 | 0.034 | 0.272 | 0.918 -> 0.907 | 1513 -> 161 |
+| Isotonic | RandomForest | 0.1096 [0.0857, 0.1359] | 0.585 | 0.205 | 0.044 | 0.202 | 0.914 -> 0.899 | 935 -> 180 |
+| Isotonic | XGBoost | 0.1118 [0.0883, 0.1355] | 0.590 | 0.256 | 0.030 | 0.195 | 0.899 -> 0.888 | 1503 -> 179 |
+| Isotonic | SVM (RBF) | 0.1052 [0.0831, 0.1289] | 0.595 | 0.163 | 0.027 | 0.230 | 0.921 -> 0.907 | 1513 -> 181 |
+| Isotonic | LightGBM | 0.1105 [0.0874, 0.1343] | 0.578 | 0.249 | 0.031 | 0.224 | 0.901 -> 0.889 | 1514 -> 190 |
+| Isotonic | Four-domain stack | 0.1129 [0.0926, 0.1360] | 0.479 | 0.277 | 0.032 | 0.281 | 0.906 -> 0.896 | 1515 -> 176 |
+| Isotonic | kNN | 0.1213 [0.0973, 0.1449] | 0.606 | 0.149 | 0.031 | 0.263 | 0.895 -> 0.882 | 1265 -> 184 |
+| Isotonic | GaussianNB | 0.1435 [0.1211, 0.1680] | 0.807 | 0.130 | 0.041 | 0.012 | 0.821 -> 0.817 | 989 -> 161 |
+| Isotonic | MLP spec v1 (early_stopping=True fixed) | 0.1945 [0.1735, 0.2174] | 0.219 | 0.674 | 0.043 | 0.039 | 0.668 -> 0.646 | 1515 -> 178 |
+| Isotonic | MLP v2 (early stopping tuned in inner CV) | 0.1108 [0.0904, 0.1321] | 0.575 | 0.180 | 0.034 | 0.254 | 0.913 -> 0.900 | 1459 -> 190 |
+| Isotonic | Elastic-net LogReg | 0.0992 [0.0771, 0.1225] | 0.565 | 0.150 | 0.036 | 0.308 | 0.929 -> 0.916 | 1515 -> 164 |
+| Isotonic | EBM | 0.1085 [0.0852, 0.1328] | 0.613 | 0.174 | 0.035 | 0.271 | 0.912 -> 0.898 | 1515 -> 182 |
+
+Raw bootstrap p-values below use shared patient-bootstrap draws (10,000 draws); the two-sided resolution floor is 2/(10000+1) = 0.0002, displayed as `< 0.0002 (floor 2/(n+1))`. Holm adjustment is over 11 comparisons within each calibrator; the Holm resolution floor is 11 x 2/(10000+1) = 0.0022.
+
+### Q1 (primary) - Elastic-net Brier advantage vs LogReg
+
+All Brier differences are **secondary, exploratory** and are model minus LogReg calibrated the same way (negative favors the model).
+
+| Calibrator | Brier diff vs LogReg [95% CI] | Raw bootstrap p | Holm p | Holm verdict |
+|---|---|---|---|---|
+| None (raw) | -0.0154 [-0.0215, -0.0093] | < 0.0002 (floor 2/(n+1)) | 0.0022 | lower Brier than LogReg |
+| Platt | -0.0075 [-0.0143, -0.0003] | 0.0464 | 0.3712 | no clear difference |
+| Isotonic | -0.0034 [-0.0111, 0.0045] | 0.4248 | 1.0000 | no clear difference |
+
+Q1 answer: after calibration, the Brier advantage does not persist as a clear difference after Holm adjustment under either Platt or isotonic calibration. None (raw) reference: before calibration the advantage is clear (difference -0.0154, 95% CI -0.0215 to -0.0093, clear after Holm); Platt: the point estimate still favors elastic-net (difference -0.0075) but it is not clear after Holm; Isotonic: the point estimate still favors elastic-net (difference -0.0034) but the 95% CI includes 0, so the advantage is not clear.
+
+### Q2 (secondary, exploratory) - Brier spread across the ten AUC-tied models
+
+The pre-declared ten-model family is `logreg, random_forest, xgboost, svm, lightgbm, stack, knn, mlp_v2, elasticnet, ebm`. gnb and mlp v1 are excluded from this family because they are clearly worse on AUC.
+
+| Calibrator | n models | Min Brier | Max Brier | Max-min | SD | Excluded |
+|---|---|---|---|---|---|---|
+| None (raw) | 10 | 0.0980 | 0.1283 | 0.0303 | 0.0099 | gnb,mlp |
+| Platt | 10 | 0.0946 | 0.1175 | 0.0228 | 0.0060 | gnb,mlp |
+| Isotonic | 10 | 0.0992 | 0.1213 | 0.0222 | 0.0061 | gnb,mlp |
+
+Q2 answer: relative to raw, the max-min Brier spread shrinks under both Platt and isotonic calibration, and the SD shrinks under both. Platt: max-min 0.0303 -> 0.0228 (shrinks); SD 0.0099 -> 0.0060 (shrinks); Isotonic: max-min 0.0303 -> 0.0222 (shrinks); SD 0.0099 -> 0.0061 (shrinks). Excluded models: gnb, mlp (clearly worse on AUC). Q2 is secondary, exploratory.
+
+### Q3 (descriptive; secondary, exploratory) - Which models are NOT rescued?
+
+Pre-declared rule: not rescued = ECE > 0.05 OR saturation share (p<0.01 or p>0.99) > 0.20. This rule and its thresholds are fixed and were not changed after seeing results; Q3 is secondary, exploratory.
+
+Q3 answer: Platt: 1 model(s) not rescued - Elastic-net LogReg (saturation > 0.20); Isotonic: 9 model(s) not rescued - LogReg (saturation > 0.20); RandomForest (saturation > 0.20); SVM (RBF) (saturation > 0.20); LightGBM (saturation > 0.20); Four-domain stack (saturation > 0.20); kNN (saturation > 0.20); MLP v2 (early stopping tuned in inner CV) (saturation > 0.20); Elastic-net LogReg (saturation > 0.20); EBM (saturation > 0.20).
+
+| Calibrator | Model | ECE | Saturation | Not rescued | Reason |
+|---|---|---|---|---|---|
+| Platt | Elastic-net LogReg | 0.021 | 0.202 | True | saturation > 0.20 |
+| Isotonic | LogReg | 0.034 | 0.272 | True | saturation > 0.20 |
+| Isotonic | RandomForest | 0.044 | 0.202 | True | saturation > 0.20 |
+| Isotonic | SVM (RBF) | 0.027 | 0.230 | True | saturation > 0.20 |
+| Isotonic | LightGBM | 0.031 | 0.224 | True | saturation > 0.20 |
+| Isotonic | Four-domain stack | 0.032 | 0.281 | True | saturation > 0.20 |
+| Isotonic | kNN | 0.031 | 0.263 | True | saturation > 0.20 |
+| Isotonic | MLP v2 (early stopping tuned in inner CV) | 0.034 | 0.254 | True | saturation > 0.20 |
+| Isotonic | Elastic-net LogReg | 0.036 | 0.308 | True | saturation > 0.20 |
+| Isotonic | EBM | 0.035 | 0.271 | True | saturation > 0.20 |
+
+Full model x calibrator flags (including raw reference) are in `reports/stage6h_not_rescued.csv`.
+
+### Limitations
+
+- **Cross-fitted post-hoc recalibration, not fully nested calibration:** The OOF predictions used to fit each calibrator come from models whose training folds may have contained the evaluated patient, so this is cross-fitted post-hoc recalibration, not fully nested calibration; strict nesting would need refits (EBM alone took 75 min).
+- The OOF rows reuse the same 303 patients across 5 repeats and 25 outer folds; patient-cluster bootstraps account for within-patient correlation but do not create a new external sample. External validation is still required.
+- Platt and isotonic calibrators use fixed settings (Platt `C=1e6`; default isotonic); they were not tuned, and calibration quality was not an inner-CV selection criterion. All Brier comparisons, Q2 and Q3 are secondary, exploratory.
+- gnb and mlp v1 are excluded from the Q2 spread family by the pre-declared rule because they are clearly worse on AUC; their calibration results are still reported in the full tables.
+- `--strict-check` is reserved only; strict nested refits were not implemented and not run.
+- No new data were collected; this is a re-analysis of the same 303 ZAS patients.
+
+### Outputs
+
+- `reports/stage6h_oof_calibrated.csv` - cross-fitted calibrated OOF rows (`model, calibrator, row_id, repeat, fold, cal_fold, y_true, p_raw, p_cal`).
+- `reports/stage6h_calibration.csv` - per model x calibrator calibration metrics and patient-bootstrap 95% CIs.
+- `reports/stage6h_paired_brier.csv` - paired Brier differences vs LogReg by calibrator, Holm-adjusted; Q1 rows flagged.
+- `reports/stage6h_spread.csv` - Q2 Brier spread across the ten-model family.
+- `reports/stage6h_not_rescued.csv` - Q3 pre-declared rule flags per model x calibrator.
+- `figures/stage6h_before_after.png` - Brier dumbbell before and after Platt/isotonic calibration with the no-skill line.
+- `figures/stage6h_reliability_after.png` - Platt-calibrated reliability panels with thin predicted-probability histograms.
+
+Tests recompute the tables from `stage6h_oof_calibrated.csv`; figures use one blue accent for LogReg and no red.
+<!-- STAGE6H_END -->
+
 ## Reproducibility
 
 - **Fixed random seed: 42.** Stage 1 contains no stochastic step. Stages 2-6g use

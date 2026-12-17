@@ -1,0 +1,4 @@
+calibrator,calibrator_label,n_models,min_brier,max_brier,max_minus_min,mean_brier,sd_brier,excluded_models,excluded_reason,status,note
+none,None (raw),10,0.0980062931516147,0.128294742221222,0.0302884490696072,0.112026379557707,0.00991896140332455,"gnb,mlp",clearly worse on AUC (pre-declared exclusion),"secondary, exploratory","Brier spread across the pre-declared ten-model AUC-tied family; secondary, exploratory"
+platt,Platt,10,0.0946262362984669,0.11747351415476,0.0228472778562936,0.105876664121758,0.00599065149378396,"gnb,mlp",clearly worse on AUC (pre-declared exclusion),"secondary, exploratory","Brier spread across the pre-declared ten-model AUC-tied family; secondary, exploratory"
+isotonic,Isotonic,10,0.0991567283804848,0.1213335017064,0.0221767733259151,0.109234772035275,0.00608068403670906,"gnb,mlp",clearly worse on AUC (pre-declared exclusion),"secondary, exploratory","Brier spread across the pre-declared ten-model AUC-tied family; secondary, exploratory"
