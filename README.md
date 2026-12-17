@@ -1541,6 +1541,113 @@ One full-data fit on all 303 Set-D rows with `ExplainableBoostingClassifier` and
 - mlp_v2 was added after seeing mlp v1; both specifications are reported to keep the post-hoc sensitivity check transparent, and no model is named a winner where a paired interval contains zero.
 <!-- STAGE6G_END -->
 
+<!-- STAGE6I_START -->
+## Stage 6i - Null reference for SHAP rankings
+
+**This section was added after seeing the two Stage 6c shuffle-ranking failures. It does not reclassify them.** The Stage 6c checks `shuffle_ranking_below_real_logreg = 0.547758338` and `shuffle_ranking_below_real_random_forest = 0.566979652` both recorded `passed = False` against the unchanged `< 0.5` threshold and seed 42. **Both remain failed.** No Stage 6c threshold, seed, check, source file, or output was changed by Stage 6i.
+
+**Pre-declaration amended before results, after the Holm floor was found (min Holm p = 54/101).** The original plan used 100 null draws, empirical p-values and a Holm adjustment over 54 features. With 100 null draws the smallest attainable raw p was 1/101 and the smallest attainable Holm p was 54/101, so no feature could ever clear 0.05. Before any Stage 6i result existed, Part B was replaced by the descriptive screen below (no p-values, no Holm), H2 was strengthened to require adjusted R2 >= 0.10 **and** an overall regression F-test p < 0.05, and H1 was changed to 10 full replicates with a replicate-level verdict rule. These amendments are recorded here, not presented as pre-registration.
+
+### Protocol
+
+- 10 full label-shuffle replicates per model x 25 outer folds = 250 fold-shuffles per model (500 total). One shuffle seed per replicate is applied to the fit rows of every outer fold; test rows and test labels are never shuffled or fitted.
+- The fit subset, per-fold best parameters, pipeline, SHAP extraction and one-hot aggregation are the Stage 6c protocol: 75% of each outer training fold, fixed fold parameters, mean absolute SHAP on the fold's test rows, and the same 25 repeated stratified outer splits.
+- Stage 6c's 0.548 / 0.567 are means of 125 fold-level Spearman correlations (25 folds x 5 shuffles), not global ranking correlations. Stage 6i reports the same fold-level statistic over 250 fold-shuffles and a new replicate-level statistic: the replicate-mean ranking across all 25 folds versus the real 25-fold mean ranking.
+- Feature space: 54 effective features (23 numeric continuous, 11 numeric binary, 20 one-hot categorical), 77 encoded columns after label-free one-hot encoding. `Exertional CP` remains dropped as constant.
+
+### H1 - Is the failed check a shuffle artifact?
+
+| Model | Level | n | Mean | SD | Min | Max | Share < 0.5 | Stage 6c / verdict |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| LogReg | fold | 250 | 0.549 | 0.086 | 0.250 | 0.749 | 28.0% | 0.548 (Stage 6c) |
+| LogReg | replicate | 10 | 0.758 | 0.041 | 0.677 | 0.807 | 0.0% | failure is reproducible |
+| RandomForest | fold | 250 | 0.553 | 0.072 | 0.370 | 0.715 | 23.6% | 0.567 (Stage 6c) |
+| RandomForest | replicate | 10 | 0.656 | 0.026 | 0.619 | 0.707 | 0.0% | failure is reproducible |
+
+The pre-declared H1 rule: the failure is a shuffle artifact **only if more than 50% of replicate-level Spearmans are below 0.5**; otherwise it is reproducible. The failure is reproducible in both models. The Stage 6i fold-level mean (0.549 LogReg, 0.553 RandomForest) is the statistic directly comparable to Stage 6c's 0.548 / 0.567 and closely matches it. The replicate-level mean (0.758 LogReg, 0.656 RandomForest) is a new, lower-noise statistic and is the one used for the pre-declared verdict. It remains above 0.5 in every replicate of both models.
+
+### H2 - Label-free property baseline
+
+The property baseline uses **no labels**. For every feature it records: kind (numeric continuous, numeric binary, or one-hot categorical); the number of encoded columns; the variance of the scaled column (1 for standardized numeric columns by construction, and the mean of p(1-p) over one-hot levels); binary prevalence (positive level documented, zero-filled for non-binary features); and the mean absolute Pearson correlation with columns of other features. The response is the feature rank; continuous predictors are rank-transformed, kind enters as two dummies with numeric continuous as the reference, and prevalence is paired with a binary indicator.
+
+| Ranking | Model | n | k | R2 | Adjusted R2 | F | F p | H2 rule met |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| shuffled | LogReg | 54 | 7 | 0.751 | 0.713 | 19.797 | 6.12e-12 | True |
+| shuffled | RandomForest | 54 | 7 | 0.868 | 0.848 | 43.252 | 3.81e-18 | True |
+| real | LogReg | 54 | 7 | 0.678 | 0.629 | 13.845 | 1.73e-09 |  |
+| real | RandomForest | 54 | 7 | 0.577 | 0.513 | 8.965 | 6.36e-07 |  |
+
+Dropped predictors (constant or perfectly collinear in the design): LogReg: none; RandomForest: none.
+
+H2 is **confirmed**: adjusted R2 = 0.713 (LogReg) and 0.848 (RandomForest), with overall F-test p = 6.12e-12 and 3.81e-18. Both models meet the pre-declared rule. The shuffled ranking is strongly associated with coarse label-free properties; the strongest univariate associations with it are LogReg prevalence_binary = 0.891 (n=29); RandomForest prevalence_binary = 0.910 (n=29). Because the real ranking shows a similar association (H3 below), the Stage 6c failure is consistent with both rankings being shaped by structural feature properties rather than by label-specific signal alone. This is an association from 54 features, not proof of cause; the Stage 6c check was not changed.
+
+H3 is descriptive only. On the **real** ranking, adjusted R2 = 0.629 (LogReg) and 0.513 (RandomForest), with F-test p = 1.73e-09 and 6.36e-07. The same coarse properties are therefore compared with the ranking the explanation is meant to recover; no pass/fail rule is attached.
+
+Property Spearman correlations (real and shuffled rankings):
+
+| Model | Ranking | n encoded cols | Scaled variance | Binary prevalence | Mean abs corr other |
+| --- | --- | --- | --- | --- | --- |
+| LogReg | real | -0.590 | 0.705 | 0.864 | 0.585 |
+| LogReg | shuffled | -0.560 | 0.691 | 0.891 | 0.569 |
+| RandomForest | real | -0.439 | 0.555 | 0.824 | 0.601 |
+| RandomForest | shuffled | -0.504 | 0.616 | 0.910 | 0.454 |
+
+### Part B - Null-importance screen (added after seeing the shuffle failures)
+
+**Screening, not a significance test; conservative because a 25-fold mean is compared with single-fold null values.** For each model and feature, the table reports the real mean absolute SHAP (mean over 25 folds), the null mean, the null 95th percentile over the single-fold null values, n_null, and `clears_null = real_mean > null_p95`. It also reports how many of the 25 real fold-level importances exceed the null 95th percentile. There are no p-values and no Holm adjustment.
+
+| Model | Features | Clear null | Stage 5b top-10 | Top-10 not clearing | Top-10 features not clearing | Clear but not Stage 5b top-10 |
+| --- | --- | --- | --- | --- | --- | --- |
+| LogReg | 54 | 3 | 10 | 7 | DM, Tinversion, HTN, TG, FH, EF-TTE, Dyspnea | none |
+| RandomForest | 54 | 9 | 10 | 3 | FBS, TG, BP | Tinversion, DM |
+
+Top five features by real importance in each model (full table in `reports/stage6i_null_importance.csv`):
+
+| Model | Feature | Real mean | Null mean | Null p95 | Clears null | Stage 5b rank |
+| --- | --- | --- | --- | --- | --- | --- |
+| LogReg | Typical Chest Pain | 0.5950 | 0.0953 | 0.3883 | True | 1 |
+| LogReg | Age | 0.3154 | 0.0615 | 0.2249 | True | 2 |
+| LogReg | Region RWMA | 0.3001 | 0.0623 | 0.2261 | True | 3 |
+| LogReg | DM | 0.2573 | 0.0834 | 0.3316 | False | 5 |
+| LogReg | Tinversion | 0.2470 | 0.0769 | 0.3145 | False | 6 |
+| RandomForest | Typical Chest Pain | 0.0669 | 0.0033 | 0.0094 | True | 1 |
+| RandomForest | Atypical | 0.0638 | 0.0052 | 0.0154 | True | 2 |
+| RandomForest | Age | 0.0332 | 0.0100 | 0.0207 | True | 3 |
+| RandomForest | EF-TTE | 0.0270 | 0.0067 | 0.0145 | True | 4 |
+| RandomForest | Region RWMA | 0.0205 | 0.0043 | 0.0088 | True | 5 |
+
+The screen clears 3/54 LogReg features and 9/54 RandomForest features. Stage 5b top-10 features that do **not** clear the null 95th percentile: LogReg = DM, Tinversion, HTN, TG, FH, EF-TTE, Dyspnea; RandomForest = FBS, TG, BP. Survivor comparison with the Stage 5b top-10 lists: LogReg survivors in Stage 5b top-10 = Typical Chest Pain, Age, Region RWMA; survivors not in Stage 5b top-10 = none; RandomForest survivors in Stage 5b top-10 = Typical Chest Pain, Atypical, Age, EF-TTE, Region RWMA, HTN, Nonanginal; survivors not in Stage 5b top-10 = Tinversion, DM. Because a 25-fold mean is compared with single-fold null values, this screen is conservative and is not evidence that the remaining features are unimportant.
+
+### Five-line summary
+
+1. The Stage 6c shuffle-ranking checks failed (0.547758 LogReg, 0.566980 RandomForest) and remain failed; the `< 0.5` threshold, seed 42, check code and Stage 6c outputs are unchanged.
+2. H1: over 10 replicates per model, fold-level mean Spearman was 0.549 (LogReg) and 0.553 (RandomForest); replicate-level share below 0.5 was 0.0% and 0.0%, so the failure is reproducible in both models.
+3. H2 is confirmed: adjusted R2 = 0.713 (LogReg) and 0.848 (RandomForest), with overall F-test p = 6.12e-12 and 3.81e-18; the shuffled ranking is strongly associated with coarse label-free properties, and the real ranking shows a similar association.
+4. Part B is a descriptive screen, not a significance test: 3/54 LogReg and 9/54 RandomForest features clear the null 95th percentile; 7 LogReg and 3 RandomForest Stage 5b top-10 features do not clear it.
+5. Stage 6i is post-hoc and additive; no Stage 6c file, threshold, seed or check was changed, and no Stage 6i result is a significance test.
+
+### Limitations
+
+- Post-hoc: this analysis was added after the Stage 6c failures were seen, so it cannot reclassify those checks.
+- Replicate-level Spearman is a global ranking correlation over 25 folds; fold-level values are not independent.
+- Part B compares a 25-fold mean with single-fold null values, which is deliberately conservative. It has no p-values and no multiplicity adjustment.
+- The property baseline is coarse and label-free; an association is not a causal explanation.
+- Stage 5b top-10 membership is used only for comparison. Real Stage 6i rankings come from the Stage 6c SHAP cache, whose mean absolute SHAP differs slightly from Stage 5b.
+- No new data were collected; this is a re-analysis of the same 303 ZAS rows.
+
+### Outputs
+
+- `reports/stage6i_shuffle_distribution.csv` - H1 fold-level and replicate-level distributions.
+- `reports/stage6i_property_baseline.csv` - label-free properties and real/shuffled ranks.
+- `reports/stage6i_property_associations.csv` - property Spearman correlations.
+- `reports/stage6i_rank_regression.csv` and `stage6i_rank_coefficients.csv` - H2/H3 rank regressions.
+- `reports/stage6i_null_importance.csv` - Part B screen, including the Stage 5b top-10 comparison.
+- `reports/stage6i_shuffle_folds.csv`, `stage6i_null_folds.csv` and `stage6i_replicate_spearman.csv` - raw audit tables.
+- `figures/stage6i_null_importance.png` - real importance versus the null 95th percentile band.
+
+Run the full analysis with `.venv/Scripts/python.exe -m src.stage6i`, regenerate this section with `--write-readme`, and run `--smoke` first for timings. Tests recompute the tables from the saved CSVs.
+<!-- STAGE6I_END -->
+
 ## Reproducibility
 
 - **Fixed random seed: 42.** Stage 1 contains no stochastic step. Stages 2-6g use
@@ -1605,3 +1712,6 @@ One full-data fit on all 303 Set-D rows with `ExplainableBoostingClassifier` and
   145) is a possible Cleveland duplicate and must not be used as independent
   validation (BRIEF Section 4).
 # SIP-project
+
+
+

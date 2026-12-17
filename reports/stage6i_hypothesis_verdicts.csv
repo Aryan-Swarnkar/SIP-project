@@ -1,0 +1,7 @@
+hypothesis,model,statistic,threshold,met,verdict,note
+H1,logreg,0.000000000,> 0.50,False,failure is reproducible,share of replicate-level Spearmans below 0.5; more than half means the failure is a shuffle artifact
+H1,random_forest,0.000000000,> 0.50,False,failure is reproducible,share of replicate-level Spearmans below 0.5; more than half means the failure is a shuffle artifact
+H2,both,0.712861037,adjusted R2 >= 0.10 and F p < 0.05 in both models,True,confirmed,minimum adjusted R2 across the two shuffled-ranking models
+H3,both,0.512674515,descriptive,,descriptive,real-ranking regression is reported without a pass/fail rule
+Part B,logreg,3.000000000,descriptive screen,,descriptive,3 of 54 features have real mean above the null 95th percentile; screening only
+Part B,random_forest,9.000000000,descriptive screen,,descriptive,9 of 54 features have real mean above the null 95th percentile; screening only

@@ -1,0 +1,17 @@
+model,model_label,property,ranking,n_features,spearman
+logreg,LogReg,mean_abs_corr_other,real,54,0.585363065
+logreg,LogReg,n_encoded_columns,real,54,-0.589979120
+logreg,LogReg,prevalence_binary,real,29,0.863586116
+logreg,LogReg,variance_scaled,real,54,0.705347640
+logreg,LogReg,mean_abs_corr_other,shuffled,54,0.568667810
+logreg,LogReg,n_encoded_columns,shuffled,54,-0.560378638
+logreg,LogReg,prevalence_binary,shuffled,29,0.890696411
+logreg,LogReg,variance_scaled,shuffled,54,0.690739067
+random_forest,RandomForest,mean_abs_corr_other,real,54,0.601143511
+random_forest,RandomForest,n_encoded_columns,real,54,-0.439043735
+random_forest,RandomForest,prevalence_binary,real,29,0.823660045
+random_forest,RandomForest,variance_scaled,real,54,0.554905745
+random_forest,RandomForest,mean_abs_corr_other,shuffled,54,0.453935582
+random_forest,RandomForest,n_encoded_columns,shuffled,54,-0.503930158
+random_forest,RandomForest,prevalence_binary,shuffled,29,0.909673617
+random_forest,RandomForest,variance_scaled,shuffled,54,0.615848133

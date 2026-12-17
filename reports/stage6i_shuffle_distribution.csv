@@ -1,0 +1,5 @@
+model,model_label,level,n,mean_spearman,sd_spearman,median_spearman,min_spearman,max_spearman,share_below_0.5,stage6c_reference_mean_spearman,verdict
+logreg,LogReg,fold,250,0.549429693,0.085804221,0.548427673,0.250466933,0.749266247,0.280000000,0.547758338,
+logreg,LogReg,replicate,10,0.757606251,0.040703507,0.770306842,0.677377549,0.807127883,0.000000000,,failure is reproducible
+random_forest,RandomForest,fold,250,0.553181122,0.071557710,0.555187051,0.369884686,0.715331250,0.236000000,0.566979652,
+random_forest,RandomForest,replicate,10,0.656100629,0.026410628,0.656184486,0.618753573,0.707489994,0.000000000,,failure is reproducible

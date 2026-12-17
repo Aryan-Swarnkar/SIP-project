@@ -1,0 +1,9 @@
+key,value
+replicates_used,10
+fold_shuffles_per_model,250
+models,"logreg,random_forest"
+seed,42
+shuffle_seed_base,6042
+replicate_selection,10 replicates selected after the smoke timing was within the 30 min/model limit
+runtime_seconds,104.619
+n_features,54

@@ -1,0 +1,5 @@
+model,model_label,ranking,n,k_predictors,r2,adjusted_r2,f_statistic,f_p_value,h2_rule_met,dropped_predictors,predictors
+logreg,LogReg,real,54,7,0.678123740007,0.629142570009,13.8445802749,1.73236210182e-09,,,intercept; kind_numeric_binary; kind_categorical_onehot; is_binary; prevalence_binary_filled; n_encoded_columns_rank; variance_scaled_rank; mean_abs_corr_other_rank
+random_forest,RandomForest,real,54,7,0.577038258547,0.512674515283,8.96526878767,6.35677162496e-07,,,intercept; kind_numeric_binary; kind_categorical_onehot; is_binary; prevalence_binary_filled; n_encoded_columns_rank; variance_scaled_rank; mean_abs_corr_other_rank
+logreg,LogReg,shuffled,54,7,0.750785051263,0.712861037325,19.797088264,6.12379463339e-12,True,,intercept; kind_numeric_binary; kind_categorical_onehot; is_binary; prevalence_binary_filled; n_encoded_columns_rank; variance_scaled_rank; mean_abs_corr_other_rank
+random_forest,RandomForest,shuffled,54,7,0.868105130448,0.848034172038,43.2518025652,3.80651763419e-18,True,,intercept; kind_numeric_binary; kind_categorical_onehot; is_binary; prevalence_binary_filled; n_encoded_columns_rank; variance_scaled_rank; mean_abs_corr_other_rank
